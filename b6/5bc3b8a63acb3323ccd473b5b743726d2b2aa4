@@ -1,0 +1,28 @@
+spec.md
+  s_42f134a75d5d7d::t_fb5fb4aaa40f15 229-232,239-242,251,253-254
+  s_42f134a75d5d7d::t_976f79e22f2f17 233-238
+  s_42f134a75d5d7d::t_9ccdfcfde2d3db 107-109
+  s_42f134a75d5d7d::t_3d29965c10edb0 220-225
+  s_42f134a75d5d7d::t_6008b23f7e83af 252
+HANDOFF.md
+  s_42f134a75d5d7d::t_fcba5a302ce029 61-65
+  s_42f134a75d5d7d::t_68f850cb30f5c3 42-45
+  s_42f134a75d5d7d::t_3735a360b8e6f8 49-55,60,66
+  s_42f134a75d5d7d::t_ae0913c78e7a86 56-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b65bc3b8a63acb3323ccd473b5b743726d2b2aa4",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
