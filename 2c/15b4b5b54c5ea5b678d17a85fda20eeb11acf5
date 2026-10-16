@@ -1,0 +1,23 @@
+AGENTS.md
+  s_42f134a75d5d7d::t_ffdf6cf077e069 3-4,9-12,17-23
+HANDOFF.md
+  s_42f134a75d5d7d::t_ff2e98592e4fa1 8-15,17,20-21
+.roborev.toml
+  s_42f134a75d5d7d::t_7d373ae4fa7267 10-13,17-18,20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2c15b4b5b54c5ea5b678d17a85fda20eeb11acf5",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
