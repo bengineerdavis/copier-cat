@@ -1,0 +1,22 @@
+.roborev.toml
+  s_42f134a75d5d7d::t_4155676c8c6b18 1-2,25-331
+  s_42f134a75d5d7d::t_808b11ff16e6e4 3-24
+.gitignore
+  s_42f134a75d5d7d::t_4155676c8c6b18 7-8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "015603def759dd130899e60c1302dbe595296a5b",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
