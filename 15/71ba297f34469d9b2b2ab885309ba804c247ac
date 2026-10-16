@@ -1,0 +1,21 @@
+AGENTS.md
+  s_42f134a75d5d7d::t_fd93e73f1c9a32 16-18
+HANDOFF.md
+  s_42f134a75d5d7d::t_ffb6b20cc8b7f5 123-137
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1571ba297f34469d9b2b2ab885309ba804c247ac",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
