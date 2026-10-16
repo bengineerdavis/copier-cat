@@ -1,0 +1,31 @@
+tests/test_smoke.py
+  s_42f134a75d5d7d::t_0fcaa22ad9b395 1-17
+pyproject.toml
+  s_42f134a75d5d7d::t_c59025e02f1c1c 1-24
+prek.toml
+  s_42f134a75d5d7d::t_6b494e26af167c 1-28
+mise.toml
+  s_42f134a75d5d7d::t_717953f1666bf6 1-33
+.gitignore
+  s_42f134a75d5d7d::t_109d7763519f2d 9-10
+src/copier_cat/__init__.py
+  s_42f134a75d5d7d::t_4a2dc9abb2df8f 1-6
+uv.lock
+  s_42f134a75d5d7d::t_06c7e865169974 1-603
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "13e200cbbacde031e4d822b42d948f17ad2782b7",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
