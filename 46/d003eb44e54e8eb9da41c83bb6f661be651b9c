@@ -1,0 +1,21 @@
+docs/adr/0001-merger-registry-as-git-merge-drivers.md
+  s_42f134a75d5d7d::t_bf4361003370d5 1-24
+docs/adr/0002-adopt-baseline-is-an-empty-tree.md
+  s_42f134a75d5d7d::t_6335257794b4db 1-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "46d003eb44e54e8eb9da41c83bb6f661be651b9c",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
