@@ -1,0 +1,21 @@
+spec.md
+  s_42f134a75d5d7d::t_8051a66b3b6e78 260
+ROADMAP.md
+  s_42f134a75d5d7d::t_f07421e360c017 14-16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7da7e68e51e8eab5f2632ba3a28c1dfaad335f3c",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
