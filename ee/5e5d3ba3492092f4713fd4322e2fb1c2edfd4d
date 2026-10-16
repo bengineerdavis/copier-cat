@@ -1,0 +1,21 @@
+.roborev.toml
+  s_42f134a75d5d7d::t_99889d25fd71c2 6
+HANDOFF.md
+  s_42f134a75d5d7d::t_dfb69d9b0e70cb 38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ee5e5d3ba3492092f4713fd4322e2fb1c2edfd4d",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
