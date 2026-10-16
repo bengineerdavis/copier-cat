@@ -1,0 +1,25 @@
+"backlog/tasks/cc-1 - Extract-the-merger-registry-from-the-agentic-project-template-prototype.md"
+  s_42f134a75d5d7d::t_eb7f2ae7bc8926 1-32
+backlog/config.yml
+  s_42f134a75d5d7d::t_05409252fb7dd9 1-17
+"backlog/tasks/cc-2 - Study-copier-uv-bleeding-marked-region-preservation.md"
+  s_42f134a75d5d7d::t_eb7f2ae7bc8926 1-32
+"backlog/tasks/cc-3 - Adopt-CLI-flow-MVP.md"
+  s_42f134a75d5d7d::t_eb7f2ae7bc8926 1-32
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "26e483d9c2de078d178560aeb127155df002218b",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
