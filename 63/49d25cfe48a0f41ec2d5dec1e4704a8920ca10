@@ -1,0 +1,19 @@
+docs/adr/0002-adopt-merge-base-and-recorded-baseline.md
+  s_42f134a75d5d7d::t_2874572276200a 1-26
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "6349d25cfe48a0f41ec2d5dec1e4704a8920ca10",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
