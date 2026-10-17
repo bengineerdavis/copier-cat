@@ -1,0 +1,32 @@
+"backlog/decisions/decision-1 - Merger-registry-shaped-as-git-merge-drivers.md"
+  s_42f134a75d5d7d::t_ad33d5b6ffd4b5 10-16,20-25,28-32
+  s_42f134a75d5d7d::t_a8c042317438af 1-9,17-19,26-27
+backlog/docs/prior-art.md
+  s_42f134a75d5d7d::t_63edec80b98417 7
+  s_42f134a75d5d7d::t_a8c042317438af 1-6
+  s_42f134a75d5d7d::t_85ce23b1e347fa 8-101
+"backlog/decisions/decision-2 - Adopt-merge-base-is-an-empty-tree-recorded-baseline-is-the-answers-file.md"
+  s_42f134a75d5d7d::t_a8c042317438af 1-9,17-19,26,35
+  s_42f134a75d5d7d::t_448b0d6b75a934 10-16,20-25,27-34,36-39
+"backlog/drafts/draft-1 - N-template-answers-file-coexistence-1738.md"
+  s_42f134a75d5d7d::t_a8c042317438af 1-32
+backlog/docs/decision-log.md
+  s_42f134a75d5d7d::t_a8c042317438af 1-6
+  s_42f134a75d5d7d::t_974675833a86c7 7-38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "079d44b0e0af27372c9b5b1244a8f687724d4b43",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
