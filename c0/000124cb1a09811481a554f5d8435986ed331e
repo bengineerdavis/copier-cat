@@ -1,0 +1,32 @@
+.roborev.toml
+  s_42f134a75d5d7d::t_234bcfe8e8c228 24
+  s_42f134a75d5d7d::t_aa8adbcb233bae 5
+README.md
+  s_42f134a75d5d7d::t_a72671211e2d8b 11-16
+HANDOFF.md
+  s_42f134a75d5d7d::t_1c9bdd96da1837 11-13
+"backlog/tasks/cc-3 - Adopt-CLI-flow-MVP.md"
+  s_42f134a75d5d7d::t_0f90786ff9ccf8 11
+tests/test_smoke.py
+  s_42f134a75d5d7d::t_391e0569d0cb1b 14-15
+src/copier_cat/__init__.py
+  s_42f134a75d5d7d::t_addeb4e6b54865 3,5-6
+"backlog/tasks/cc-1 - Extract-the-merger-registry-from-the-agentic-project-template-prototype.md"
+  s_42f134a75d5d7d::t_0f90786ff9ccf8 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c0000124cb1a09811481a554f5d8435986ed331e",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
