@@ -1,0 +1,28 @@
+backlog/docs/decision-log.md
+  s_42f134a75d5d7d::t_76934aee610ed8 41-42
+  s_42f134a75d5d7d::t_1aa4089ae8767a 14-16
+spec.md
+  s_42f134a75d5d7d::t_9345310ab4aaac 67-72
+"backlog/decisions/decision-3 - Chooser-approach-cc-invokes-collection-templates-by-local-path.md"
+  s_42f134a75d5d7d::t_a594780eac38f4 10-18,22-26,29-33
+  s_42f134a75d5d7d::t_964475820a14af 1-9,19-21,27-28
+"backlog/decisions/decision-4 - Shared-data-builds-on-copier-s-sanctioned-primitives.md"
+  s_42f134a75d5d7d::t_9fb460c332841b 10-17,21-25,28-33
+  s_42f134a75d5d7d::t_964475820a14af 1-9,18-20,26-27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e689e67061232b713619432e9047f5be11a612c7",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
