@@ -1,0 +1,19 @@
+HANDOFF.md
+  s_42f134a75d5d7d::t_23a215ac06e12a 252-255
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "fffa7b8160b147d0ef63fab52b10b32350190bba",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
