@@ -1,0 +1,22 @@
+backlog/docs/decision-log.md
+  s_42f134a75d5d7d::t_01ef72b29fb7c3 41
+PRINCIPLES.md
+  s_42f134a75d5d7d::t_551afa63f3e395 60-62
+  s_42f134a75d5d7d::t_76bb03670b9193 35-36
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2ba437d047d5de7bca8d05bbaff54f6f6de206b8",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
