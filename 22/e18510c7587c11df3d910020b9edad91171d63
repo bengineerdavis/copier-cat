@@ -1,0 +1,20 @@
+pyproject.toml
+  h_3789f648fd203c 12,25-27,31-35
+src/copier_cat/cli.py
+  h_3789f648fd203c 1-134
+tests/test_cli.py
+  h_3789f648fd203c 1-145
+uv.lock
+  h_3789f648fd203c 5-13,64,79,144-155,269-277,561-573,599-607,617-631
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "22e18510c7587c11df3d910020b9edad91171d63",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
