@@ -1,0 +1,29 @@
+src/copier_cat/cli.py
+  s_f7d57fffe73a3c::t_fd8439c6ad972a 17
+  s_f7d57fffe73a3c::t_99f723f0e5e225 319,328-335
+  s_f7d57fffe73a3c::t_97588111115d2e 23-32
+  s_f7d57fffe73a3c::t_f15cc4b8e047d3 161-310,336-338,340-341,357
+  s_f7d57fffe73a3c::t_f8735993413c96 311-318
+  s_f7d57fffe73a3c::t_af4814392da928 339,342-356
+  s_f7d57fffe73a3c::t_3dec3c15a17897 320-327
+  s_f7d57fffe73a3c::t_e3198e1d5fbafc 1,5,7-9,14,19
+tests/test_adopt_cli.py
+  s_f7d57fffe73a3c::t_307a3c9e99ee49 27-29,33,46-62
+  s_f7d57fffe73a3c::t_6021519b58ae11 1-26,30-32,34-45,63-160
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3008d191a73eacefcd1d20fbdb5bfadb450593d6",
+  "prompts": {},
+  "sessions": {
+    "s_f7d57fffe73a3c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eb070f630ffeB8wyVQFG2j54gk",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
