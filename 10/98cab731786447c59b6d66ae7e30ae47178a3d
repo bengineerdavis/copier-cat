@@ -1,0 +1,25 @@
+tests/conftest.py
+  s_f7d57fffe73a3c::t_e4d53f2d05b372 1-18,21-67
+  s_f7d57fffe73a3c::t_050c9e65843962 19-20
+tests/test_adopt.py
+  s_f7d57fffe73a3c::t_9570fa0956a6f4 1-7,11-16,28-143
+  s_f7d57fffe73a3c::t_a35a3e485ffd14 8-10,17-27
+src/copier_cat/adopt.py
+  s_f7d57fffe73a3c::t_1bf456740744cf 1-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1098cab731786447c59b6d66ae7e30ae47178a3d",
+  "prompts": {},
+  "sessions": {
+    "s_f7d57fffe73a3c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eb070f630ffeB8wyVQFG2j54gk",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
