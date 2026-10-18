@@ -1,0 +1,16 @@
+HANDOFF.md
+  h_3789f648fd203c 167-204
+"backlog/tasks/cc-1 - Extract-the-merger-registry-from-the-agentic-project-template-prototype.md"
+  h_3789f648fd203c 4,6,17-25,32-33,38
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "281ad0eee91a0def5653067d87f41540842b8fcc",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
