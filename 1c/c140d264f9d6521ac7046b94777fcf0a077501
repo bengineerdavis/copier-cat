@@ -1,0 +1,16 @@
+src/copier_cat/cli.py
+  h_3789f648fd203c 34-40,70,87-91,93-94,110-113,117-124
+tests/test_cli.py
+  h_3789f648fd203c 77-142
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1cc140d264f9d6521ac7046b94777fcf0a077501",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
