@@ -1,0 +1,16 @@
+"backlog/tasks/cc-2 - Study-copier-uv-bleeding-marked-region-preservation.md"
+  h_3789f648fd203c 6,17-21,38-39
+"backlog/tasks/cc-3 - Adopt-CLI-flow-MVP.md"
+  h_3789f648fd203c 6,17-23,40-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3f48f6233db06848271dcca9921b34b4a31c8098",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
