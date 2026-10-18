@@ -1,0 +1,30 @@
+GLOSSARY.md
+  h_3789f648fd203c 44,67
+HANDOFF.md
+  h_3789f648fd203c 167-184
+ROADMAP.md
+  h_3789f648fd203c 28,30-32
+"backlog/decisions/decision-5 - Marked-region-preservation-is-a-merger-provider-not-a-rival-architecture.md"
+  h_3789f648fd203c 1-47
+backlog/docs/decision-log.md
+  h_3789f648fd203c 44
+backlog/docs/prior-art.md
+  h_3789f648fd203c 102-137
+"backlog/drafts/draft-2 - Name-bearing-markers-and-region-orientation-for-marked-region-providers.md"
+  h_3789f648fd203c 1-34
+"backlog/tasks/cc-2 - Study-copier-uv-bleeding-marked-region-preservation.md"
+  h_3789f648fd203c 4,6,17-21,27,29-33,35-36,40,44-45
+spec.md
+  h_3789f648fd203c 33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "94b95f44ced16927e88d60e10f1f5471955126d8",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
