@@ -1,0 +1,42 @@
+pyproject.toml
+  h_3789f648fd203c 8-12
+src/copier_cat/merge/__init__.py
+  h_3789f648fd203c 1-29
+src/copier_cat/merge/fallback.py
+  h_3789f648fd203c 1-76
+src/copier_cat/merge/marked_section.py
+  h_3789f648fd203c 1-117
+src/copier_cat/merge/registry.py
+  h_3789f648fd203c 1-55
+src/copier_cat/merge/struct_merge.py
+  h_3789f648fd203c 1-58
+src/copier_cat/merge/toml_merger.py
+  h_3789f648fd203c 1-55
+src/copier_cat/merge/types.py
+  h_3789f648fd203c 1-47
+src/copier_cat/merge/yaml_merger.py
+  h_3789f648fd203c 1-51
+tests/test_fallback.py
+  h_3789f648fd203c 1-46
+tests/test_marked_section.py
+  h_3789f648fd203c 1-104
+tests/test_mergers.py
+  h_3789f648fd203c 1-116
+tests/test_registry.py
+  h_3789f648fd203c 1-52
+tests/test_struct_merge.py
+  h_3789f648fd203c 1-42
+uv.lock
+  h_3789f648fd203c 53-54,65-69,554-562
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e2fb4bc527d45ef146cb84072e56dccbf44c19c3",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
