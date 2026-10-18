@@ -1,0 +1,16 @@
+src/copier_cat/merge/fallback.py
+  h_3789f648fd203c 32-34,44-66
+tests/test_fallback.py
+  h_3789f648fd203c 3-7,51-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "cc30071e1406af6facbd1c0cd3a4be630ba12d31",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
