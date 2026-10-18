@@ -1,0 +1,16 @@
+src/copier_cat/merge/registry.py
+  h_3789f648fd203c 35-40,42
+tests/test_registry.py
+  h_3789f648fd203c 43-54
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "67c216f63075fa8a152abb7e47c2c4ea50b7a45b",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
