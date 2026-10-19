@@ -1,0 +1,22 @@
+HANDOFF.md
+  s_88e9ce79d0799f::t_3c2307a7ec472d 31-40
+  s_88e9ce79d0799f::t_5b826ab5ac2bf9 330,333-340,356-358
+ROADMAP.md
+  s_88e9ce79d0799f::t_723ce4126f4198 23,27-28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "01185889ab2ffdff5d826b713b825e29269ac76a",
+  "prompts": {},
+  "sessions": {
+    "s_88e9ce79d0799f": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eb32d662fffeC0ZeZW3p1QL58a",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
