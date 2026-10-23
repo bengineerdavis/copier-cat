@@ -1,0 +1,25 @@
+AGENTS.md
+  s_42f134a75d5d7d::t_7478640104ae1d 32-34
+src/copier_cat/__init__.py
+  s_42f134a75d5d7d::t_ba9486183b0b58 3-8
+.roborev.toml
+  s_42f134a75d5d7d::t_fbb9487a14bdf0 4-8,29-31
+README.md
+  s_42f134a75d5d7d::t_05de4261f41e62 11-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e7ebe6850353a8d100c746da01626a7f9c846bf3",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
