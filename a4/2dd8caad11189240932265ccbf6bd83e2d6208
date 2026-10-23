@@ -1,0 +1,39 @@
+tests/test_adopt_cli.py
+  s_42f134a75d5d7d::t_6f145949379609 256-258
+  s_42f134a75d5d7d::t_6db86d1bf0aa2a 177,191,210
+  s_42f134a75d5d7d::t_4f66700cc8981c 161,163-176,179-190,192,194-203,205-209,211-216,223-224,226-227,229,232-234
+  s_42f134a75d5d7d::t_d562b20b82d2d9 162,178,193,204,217,236
+  s_42f134a75d5d7d::t_59ef709ed4aebe 218-222,225,228,230-231,235,237-255,259-261
+tests/conftest.py
+  s_42f134a75d5d7d::t_f6a96c5ac86a81 25-28,30-31,33,36-39,59-64,67
+  s_42f134a75d5d7d::t_2639beda3b2340 68-82
+  s_42f134a75d5d7d::t_921dcac543a1e4 65-66
+src/copier_cat/cli.py
+  s_42f134a75d5d7d::t_283e660baad35e 348
+  s_42f134a75d5d7d::t_2c4798a19935a5 301-308
+  s_42f134a75d5d7d::t_00936943d4f4c5 319-329
+src/copier_cat/adopt.py
+  s_42f134a75d5d7d::t_593a5d0335b9cf 256-262,267-270,274-280
+  s_42f134a75d5d7d::t_d321c233cbfcd3 144-146
+  s_42f134a75d5d7d::t_7607a40e3abe19 77-82,91
+  s_42f134a75d5d7d::t_299b2b1f8e65cc 26-35
+  s_42f134a75d5d7d::t_f0c47608e65507 147-182,187-193
+  s_42f134a75d5d7d::t_d562b20b82d2d9 183-186
+  s_42f134a75d5d7d::t_3cfb2bd39a070b 204-208,218,220-232
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a42dd8caad11189240932265ccbf6bd83e2d6208",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
