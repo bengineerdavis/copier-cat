@@ -1,0 +1,30 @@
+src/copier_cat/cli.py
+  s_42f134a75d5d7d::t_da560cbab1a6a2 37-44,52-99
+  s_42f134a75d5d7d::t_523650242396a7 331
+  s_42f134a75d5d7d::t_0a326db455fd66 126,198
+  s_42f134a75d5d7d::t_b6a7f1386f832a 100
+tests/test_cli.py
+  s_42f134a75d5d7d::t_d0896724d34f86 13-17,26-33
+  s_42f134a75d5d7d::t_629a1f8b728d4f 18-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "ef53e864cb2163893a2122f86ab72c2c5b714472",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
