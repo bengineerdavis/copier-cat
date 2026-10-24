@@ -1,0 +1,21 @@
+"backlog/decisions/decision-5 - Marked-region-preservation-is-a-merger-provider-not-a-rival-architecture.md"
+  s_42f134a75d5d7d::t_05ce55b13b80e6 40-44
+"backlog/completed/cc-2 - Study-copier-uv-bleeding-marked-region-preservation.md"
+  s_42f134a75d5d7d::t_8959ff2c6f6b77 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e392a4eb98c95dbad88b05a56f6a2b5175814926",
+  "prompts": {},
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
