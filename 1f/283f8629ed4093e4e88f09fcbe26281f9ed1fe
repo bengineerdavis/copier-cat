@@ -1,0 +1,29 @@
+"backlog/decisions/decision-6 - C6-s-enforcement-mechanism-is-per-command-copier-equivalents-in---help-enforced-by-a-test.md"
+  s_42f134a75d5d7d::t_f25e51c0b8805b 11-41
+  s_42f134a75d5d7d::t_07a0a9940de984 8-10
+backlog/docs/decision-log.md
+  s_42f134a75d5d7d::t_eb9e6a7239b669 45
+spec.md
+  s_42f134a75d5d7d::t_f88f7285d5c8ec 103-106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1f283f8629ed4093e4e88f09fcbe26281f9ed1fe",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
