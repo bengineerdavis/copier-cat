@@ -1,0 +1,24 @@
+"backlog/completed/cc-4 - CLI-reference-and-copier-equivalent-help-texts.md"
+  s_c83d13e08141d4::t_daad05f80828cf 1-39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c4b28df48856587958f0245583ca995bd1f296e4",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_c83d13e08141d4": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eab5f9c77ffe9lTGIpPn25XMgS",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
