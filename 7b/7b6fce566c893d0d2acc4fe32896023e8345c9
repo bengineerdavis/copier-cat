@@ -1,0 +1,97 @@
+pyproject.toml
+  s_42f134a75d5d7d::t_c43bf383a67e3c 23
+  s_42f134a75d5d7d::t_ce944bff58ba1f 53
+  s_42f134a75d5d7d::t_f99bf1f0ed01ad 22
+  s_42f134a75d5d7d::t_da8b5a1415677d 24-26
+  s_42f134a75d5d7d::t_fbed8de3f87923 54-56
+  h_3789f648fd203c 14-19,27-31,34-36,40-42,48-50,57-153
+prek.toml
+  s_42f134a75d5d7d::t_cb4a6d20949ffe 32-70
+  s_42f134a75d5d7d::t_286ca2e3297933 31
+  s_42f134a75d5d7d::t_92d123a84cfd8f 71
+mise.toml
+  h_3789f648fd203c 7-8,11
+  s_2660ecb98dff35::t_e8f4a45755495f 9-10,12-13,17,30-69
+ROADMAP.md
+  s_42f134a75d5d7d::t_56668a9c825958 43-49
+HANDOFF.md
+  s_42f134a75d5d7d::t_f1b3c3e0d5fca5 38-68
+tests/conftest.py
+  s_42f134a75d5d7d::t_3182b48d90e43b 10
+  s_42f134a75d5d7d::t_d20e39159504ec 127-143
+.yamllint.yaml
+  s_42f134a75d5d7d::t_440043e54866d6 7,10,15-19
+  s_42f134a75d5d7d::t_573ae279f0aa53 14
+  s_42f134a75d5d7d::t_f4eb83b54cdfd4 4-6
+  s_42f134a75d5d7d::t_bbaf5ac38fbbd1 8-9
+  s_42f134a75d5d7d::t_63d57ec02ce151 11-13
+  s_42f134a75d5d7d::t_b47d5e1afe039f 20-22
+  h_3789f648fd203c 1-3,23-24
+.copier-answers.copier-template.yml
+  s_2660ecb98dff35::t_59350eb021729c 1-13
+.gitattributes
+  s_2660ecb98dff35::t_556c715d0f91ae 1-3
+.github/workflows/pre-commit.yml
+  s_2660ecb98dff35::t_2dc1345e2dc453 1-16
+.github/workflows/release.yml
+  s_2660ecb98dff35::t_14e18068d09765 1-57
+.github/workflows/test.yml
+  s_2660ecb98dff35::t_689389f66b5ab0 1-63
+.gitignore
+  s_2660ecb98dff35::t_7319d92f562004 11-190
+CONTRIBUTING.md
+  s_2660ecb98dff35::t_7871d604e1d106 1-52
+copier.yml
+  s_2660ecb98dff35::t_6c38761c48c89c 1-12
+renovate.json
+  s_2660ecb98dff35::t_6ce090b7c3e850 1-138
+template/{{_copier_conf.answers_file}}.jinja
+  s_2660ecb98dff35::t_2276601586fd50 1-2
+tests/README.md
+  s_2660ecb98dff35::t_9b370be7dea3ca 1-5
+tests/sub_project/README.md
+  s_2660ecb98dff35::t_907b59e5f5901c 1-7
+uv.lock
+  s_2660ecb98dff35::t_94c0f7ee636f8d 23-183,230-231,234-235,250-251,253-255,260-280,302-334,551-567,745-792,851-877,925-933,965-973,1010-1018,1054-1128
+"backlog/drafts/draft-3 - TOML-merger-array-semantics-dedupe-and-dependency-aware-merge.md"
+  h_3789f648fd203c 1-34
+tests/helpers.py
+  h_3789f648fd203c 1-46
+tests/sub_project/conftest.py
+  h_3789f648fd203c 1-96
+tests/sub_project/test_cmds.py
+  h_3789f648fd203c 1-19
+tests/sub_project/test_cmds_plumbum.py
+  h_3789f648fd203c 1-17
+tests/test_template.py
+  h_3789f648fd203c 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7b7b6fce566c893d0d2acc4fe32896023e8345c9",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_2660ecb98dff35": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e8b859d57ffe174ZZbwo3KKsTe",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    },
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
