@@ -1,0 +1,29 @@
+tests/conftest.py
+  s_42f134a75d5d7d::t_a72b3f78ee90c3 84-108
+  s_42f134a75d5d7d::t_611de9ff55e5f8 83
+src/copier_cat/adopt.py
+  s_42f134a75d5d7d::t_de1a7f40f890ed 138-142
+tests/test_adopt.py
+  s_42f134a75d5d7d::t_91ef6396637d25 128-150
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "bdaf190514bbbf376c79d58f899638118cd8817f",
+  "prompts": {},
+  "humans": {
+    "h_3789f648fd203c": {
+      "author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
