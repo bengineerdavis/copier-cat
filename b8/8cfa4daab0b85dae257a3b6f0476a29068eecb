@@ -1,0 +1,59 @@
+tests/test_cli.py
+  s_42f134a75d5d7d::t_9fad7461442788 21
+pyproject.toml
+  s_42f134a75d5d7d::t_43451b6c147564 9
+  s_77d3b692985a60::t_74556b1910d7d7 15-32,35-41,44-46,50-52,56-68,71-73,76-84
+HANDOFF.md
+  s_42f134a75d5d7d::t_738303fefd836a 38-66
+src/copier_cat/cli.py
+  s_42f134a75d5d7d::t_406ae0062188b9 268
+  s_42f134a75d5d7d::t_2df0d1528b1f18 21
+  s_42f134a75d5d7d::t_40f09ead8f93fc 369-372
+ROADMAP.md
+  s_42f134a75d5d7d::t_36ced2112f1d06 43-48
+tests/conftest.py
+  s_42f134a75d5d7d::t_babe32440366bc 9
+  s_42f134a75d5d7d::t_d3134db2ba0c68 63
+  s_42f134a75d5d7d::t_19f86969762e5d 32
+prek.toml
+  s_42f134a75d5d7d::t_77ead79764a90c 63-65
+  s_77d3b692985a60::t_3cff17b27c27c2 1-6,11-17,22-30,32-62
+src/copier_cat/merge/marked_section.py
+  s_42f134a75d5d7d::t_5d097ca890fbf7 85-86
+"backlog/drafts/draft-3 - TOML-merger-array-semantics-dedupe-and-dependency-aware-merge.md"
+  s_77d3b692985a60::t_938c42a90029fc 1-34
+uv.lock
+  s_07e376d5dd450a::t_d870772471f9bc 4-7,27-99,138,147,156,165,227-327,462-524
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b88cfa4daab0b85dae257a3b6f0476a29068eecb",
+  "prompts": {},
+  "sessions": {
+    "s_07e376d5dd450a": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e8b89f271ffewbuLDMbwO4nFLB",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    },
+    "s_42f134a75d5d7d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_eca33e122ffe5xwvwYU2xe6h4B",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    },
+    "s_77d3b692985a60": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e8740494fffeKeLAPc4yoUweyC",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
