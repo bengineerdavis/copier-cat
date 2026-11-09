@@ -1,0 +1,29 @@
+HANDOFF.md
+  s_da2fd4e71193f6::t_e9d8395dd7d822 50-66
+prototype/cc-composition-cli.html
+  s_da2fd4e71193f6::t_02bc4b68924e64 1-78
+prototype/cc-composition-cli.check.js
+  s_da2fd4e71193f6::t_7485eead8251fe 4-6,8,11
+  s_da2fd4e71193f6::t_61924873b5ae93 1-3,7,9-10,12-121
+"backlog/drafts/draft-4 - Composition-and-phone-home-CLI-prototype.md"
+  s_da2fd4e71193f6::t_4f55c2a8049452 43-49
+  s_da2fd4e71193f6::t_1dc5b65c53fe5e 13-33
+  s_da2fd4e71193f6::t_6fe507f6fbeb57 1-12,34-42,51,66-76
+  s_da2fd4e71193f6::t_fc68d4ed0ee739 50,52-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "3856959f7a383a3ddf2d3294cc4080b80932a4eb",
+  "prompts": {},
+  "sessions": {
+    "s_da2fd4e71193f6": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e86d1355bffeIiHb9VjxLygveu",
+        "model": "unknown"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
