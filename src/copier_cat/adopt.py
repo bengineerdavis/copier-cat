@@ -37,6 +37,7 @@ goes through the registry — adopt carries no merge logic of its own
 
 from __future__ import annotations
 
+import json
 import shutil
 from dataclasses import dataclass
 from pathlib import Path
@@ -286,6 +287,123 @@ def apply(
         return target
     target.write_text(edited if edited is not None else plan.proposed, encoding="utf-8")
     return target
+
+
+def detect_stamped(rendered: Rendered, project: Path) -> dict[str, Any] | None:
+    """The project's existing stamp for this template, when one exists.
+
+    Decision-11's stamp-once rule: adopt stamps a project once, then
+    refuses a second stamp and points at upgrade — the refusal IS the
+    convergence principle 6 requires (same inputs, same refusal, zero
+    state change). A stamp is detected from the answers file's
+    ``_src_path``, the only template identity cc writes; a different
+    template's stamp or a hand-made answers file without that key is
+    not a second stamp of THIS template.
+    """
+    answers_file = project / rendered.answers_relpath
+    if not answers_file.is_file():
+        return None
+    try:
+        existing = yaml.safe_load(answers_file.read_text(encoding="utf-8"))
+    except (yaml.YAMLError, UnicodeDecodeError):
+        return None
+    if not isinstance(existing, dict):
+        return None
+    stamped_src = existing.get("_src_path")
+    if stamped_src is None:
+        return None
+    current_src = _answers_src_path(rendered)
+    if current_src is not None and Path(stamped_src) == Path(current_src):
+        return {"answers_file": rendered.answers_relpath, "_src_path": stamped_src}
+    if current_src is None and stamped_src == str(rendered.src):
+        return {"answers_file": rendered.answers_relpath, "_src_path": stamped_src}
+    return None
+
+
+def _answers_src_path(rendered: Rendered) -> str | None:
+    """The template identity cc stamps: the render's own source path.
+
+    For a git template the rendered answers file's `_src_path` is the
+    resolved git+ URL or absolute path; for a plain directory it is the
+    source as given. Comparing resolved paths tolerates relative and
+    absolute spellings of the same location.
+    """
+    native = rendered.root / rendered.answers_relpath
+    if native.is_file():
+        try:
+            native_record = yaml.safe_load(native.read_text(encoding="utf-8"))
+        except (yaml.YAMLError, UnicodeDecodeError):
+            return None
+        if isinstance(native_record, dict):
+            src = native_record.get("_src_path")
+            if isinstance(src, str):
+                return src
+    return str(rendered.src)
+
+
+BACKUP_DIRNAME = ".ccc-backup"
+
+
+def backup_before_overwrite(
+    rendered: Rendered, plans: list[FilePlan], project: Path
+) -> Path | None:
+    """Record the pre-write content adopt is about to overwrite (principle 7).
+
+    Principle 7: cc never destroys the project's working state without a
+    restorable backup taken before the write. Overwrites happen when an
+    accepted plan lands over existing content (conflicts, binary
+    replacements, merges) and when the stamp replaces the answers file.
+    The backup records each threatened path's CURRENT bytes under
+    ``.ccc-backup/`` with a manifest naming the answers file; restore is
+    copying those bytes back. A backup of nothing (no overwrites) is
+    skipped: adopt then only added new files.
+    """
+    threatened: list[str] = []
+    for plan in plans:
+        # Only content that will CHANGE is threatened: an identical file
+        # is not overwritten, and a new file destroys nothing.
+        if plan.classification != IDENTICAL and (project / plan.path).exists():
+            threatened.append(plan.path)
+    answers_file = project / rendered.answers_relpath
+    if answers_file.exists():
+        threatened.append(rendered.answers_relpath)
+    if not threatened:
+        return None
+    backup = project / BACKUP_DIRNAME
+    files_dir = backup / "files"
+    files_dir.mkdir(parents=True, exist_ok=True)
+    manifest: dict[str, Any] = {
+        "answers_file": rendered.answers_relpath,
+        "files": sorted(threatened),
+    }
+    for relpath in sorted(threatened):
+        source = project / relpath
+        destination = files_dir / relpath
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, destination)
+    (backup / "manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=False) + "\n", encoding="utf-8"
+    )
+    return backup
+
+
+def restore_backup(backup: Path, project: Path) -> list[str]:
+    """Copy every backed-up path back; return the restored paths.
+
+    The restorable side of ``backup_before_overwrite``: copying recorded
+    bytes over the working tree is the whole operation, so restore needs
+    no cc at all — the manifest documents itself.
+    """
+    manifest = json.loads((backup / "manifest.json").read_text(encoding="utf-8"))
+    files_dir = backup / "files"
+    restored: list[str] = []
+    for relpath in manifest["files"]:
+        recorded = files_dir / relpath
+        target = project / relpath
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(recorded, target)
+        restored.append(relpath)
+    return restored
 
 
 def stamp(rendered: Rendered, project: Path) -> Path:

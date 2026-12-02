@@ -27,7 +27,9 @@ from .adopt import (
     FilePlan,
     Rendered,
     apply,
+    backup_before_overwrite,
     classify,
+    detect_stamped,
     render,
     stamp,
 )
@@ -404,6 +406,22 @@ def adopt(
             )
             raise typer.Exit(EXIT_ERROR) from error
         try:
+            stamped = detect_stamped(rendered, dst)
+            if stamped is not None:
+                message = (
+                    f"{dst} is already stamped with this template "
+                    f"(answers file {stamped['answers_file']}, _src_path "
+                    f"{stamped['_src_path']}); adopt stamps once — move "
+                    f"versions with plain `copier update -a "
+                    f"{stamped['answers_file']}`"
+                )
+                if json_output:
+                    typer.echo(
+                        json.dumps({"stage": "stamp", "error": message}, indent=2)
+                    )
+                else:
+                    typer.secho(f"error: {message}", fg=typer.colors.RED, err=True)
+                raise typer.Exit(EXIT_ERROR)
             plans = classify(rendered, dst)
             decisions = _review(
                 plans,
@@ -412,6 +430,7 @@ def adopt(
                 reject_all=reject_all,
                 json_output=json_output,
             )
+            backup_before_overwrite(rendered, plans, dst)
             for plan, accepted, edited in decisions:
                 if accepted:
                     apply(plan, dst, rendered=rendered, edited=edited)

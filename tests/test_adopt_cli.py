@@ -162,6 +162,65 @@ def test_adopt_human_mode_reports_every_file(template, project):
     assert "stamped: .copier-answers.yml" in lines
 
 
+def test_adopt_second_stamp_refuses_and_points_at_upgrade(template, project):
+    """AC1 (CCC-39, decision-13): stamp-once; refusal IS convergence."""
+    (project / "notes.txt").unlink()  # conflict-free first run: exit 0
+    first = invoke(template, project, "--trust", "--accept-all", "--json")
+    assert first.exit_code == 0, first.output + first.stderr
+    answers_before = (project / ".copier-answers.yml").read_text()
+    tree_before = sorted(str(p.relative_to(project)) for p in project.rglob("*"))
+    content_before = {
+        p.relative_to(project): p.read_text(encoding="utf-8")
+        for p in project.rglob("*")
+        if p.is_file()
+    }
+
+    second = invoke(template, project, "--trust", "--accept-all", "--json")
+    assert second.exit_code == 2, second.output + second.stderr
+    payload = json.loads(second.output)
+    assert payload["stage"] == "stamp"
+    # The pointer is the copier-native upgrade mechanism (decision-6:
+    # upgrade -> copier update -a ANSWERS_FILE).
+    assert "copier update -a .copier-answers.yml" in payload["error"]
+    # Zero state change: same files, same content, same answers.
+    tree_after = sorted(str(p.relative_to(project)) for p in project.rglob("*"))
+    assert tree_after == tree_before
+    for path, text in content_before.items():
+        assert (project / path).read_text(encoding="utf-8") == text
+    assert (project / ".copier-answers.yml").read_text() == answers_before
+
+
+def test_adopt_takes_a_restorable_backup_before_overwriting(template, project):
+    """AC2 (CCC-39, principle 7): the pre-overwrite content is restorable."""
+    (project / "notes.txt").unlink()
+    result = invoke(template, project, "--trust", "--accept-all", "--json")
+    assert result.exit_code == 0, result.output + result.stderr
+    # The accepted-conflict and merge overwrites must have left a restorable
+    # record of what the project carried BEFORE the write.
+    backups = sorted((project / ".ccc-backup").rglob("*"))
+    assert backups, "no backup directory was created"
+    backup_root = project / ".ccc-backup"
+    manifest = json.loads((backup_root / "manifest.json").read_text())
+    assert manifest["answers_file"] == ".copier-answers.yml"
+    # Every changed path is recorded in the manifest with restorable content.
+    # (The stamp creates the answers file fresh — there was nothing to lose.)
+    for path in ("extra.toml",):
+        assert path in manifest["files"], manifest
+    assert ".copier-answers.yml" not in manifest["files"]
+    # Restore is real: the recorded bytes match the pre-adopt project state.
+    restored = backup_root / "files" / "extra.toml"
+    assert restored.read_text(encoding="utf-8") == '[project]\nown = "keep"\n'
+    # And restore() actually works: run it and check the content comes back.
+    from copier_cat.adopt import restore_backup
+
+    (project / "extra.toml").write_text("[project]\nown = 'overwritten'\n")
+    restored_paths = restore_backup(backup_root, project)
+    assert restored_paths == ["extra.toml"]
+    assert (project / "extra.toml").read_text(encoding="utf-8") == (
+        '[project]\nown = "keep"\n'
+    )
+
+
 def test_adopt_supports_two_sequential_native_updates(template, project):
     (project / "notes.txt").unlink()  # conflict-free project: exit 0
     result = invoke(template, project, "--trust", "--accept-all", "--json")
