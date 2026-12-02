@@ -1,8 +1,9 @@
 ---
 id: CCC-37
 title: Migrate the CLI verb from assemble to copy
-status: To Do
+status: Done
 created_date: 2026-11-22 21:25
+updated_date: 2026-12-02 04:43
 ---
 
 ## Description
@@ -24,9 +25,8 @@ decision-11 (accepted with maintainer 2026-11-22, Q17/Q18) reverses decision-7 i
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-
+Closed 2026-11-24 (commit c537e3c): CLI verb renamed to copy with epilog/docstring; refusal of existing destinations points at ccc adopt (the one behavior delta); assemble retired as a CLI verb, pinned by test_assemble_is_retired_as_a_cli_verb; adopt-pointer pinned by test_copy_refuses_an_existing_destination_and_points_at_adopt. Documented surface updated in same change: spec.md C8+C5, ROADMAP (copy shipped, Phase 2 renamed), docs/stack-protocol.md, docs/copier-cat-vs-copier.md, dated addenda on the two historical backlog docs, CHANGELOG. 152 tests, Ruff, pyrefly, backlog audit all pass on main.
 <!-- SECTION:FINAL_SUMMARY:END -->
-
 ## Definition of Done
 <!-- DOD:BEGIN -->
 <!-- DOD:END -->
