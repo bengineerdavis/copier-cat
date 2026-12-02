@@ -19,12 +19,11 @@ a specific command is named.
 | --- | --- |
 | `ccc merge`, `ccc mergers` | Shipped |
 | `ccc adopt` | Shipped (single template) |
-| `ccc assemble` | Shipped (single-member named stacks) |
+| `ccc copy` | Shipped (single-member named stacks); refuses existing destinations and points at adopt ([decision-11](backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md), [CCC-37](backlog/tasks/ccc-37%20-%20Migrate-the-CLI-verb-from-assemble-to-copy.md)) |
 | `ccc stack list`, `ccc stack show` | Shipped |
-| `ccc copy` | **Designed, not built** — replaces `assemble`; refuses existing destinations ([decision-11](backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md), [CCC-37](backlog/tasks/ccc-37%20-%20Migrate-the-CLI-verb-from-assemble-to-copy.md)) |
 | `ccc upgrade` | **Designed, not built** |
 | `ccc stack new`, `ccc stack edit` | **Designed, not built** |
-| Multi-member stack composition | In progress ([CCC-25](backlog/tasks/ccc-25%20-%20Compose-the-independent-agentic-overlay.md)) |
+| Multi-member stack composition | Shipped ([CCC-25](backlog/completed/ccc-25%20-%20Compose-the-independent-agentic-overlay.md)) |
 | Stack specification and protocol | Draft, unverified — [specification](docs/stack-specification.md), [protocol](docs/stack-protocol.md) |
 | No-lock-in boundary promises | Requirements under test ([CCC-38](backlog/tasks/ccc-38%20-%20Prove-the-no-lock-in-boundary-on-dummy-projects.md)) |
 | Idempotent re-runs | Principle, not yet enforced by tests ([CCC-35 on the idempotency branch](https://github.com/bengineerdavis/copier-cat/blob/docs/idempotency-immutability-principle/backlog/tasks/ccc-35%20-%20Test-that-repeated-operations-converge.md)) |
@@ -74,7 +73,7 @@ a specific command is named.
   (bdaf190), and the TOML merger's array-concatenation produced a
   duplicate requirement — recorded as a registry-semantics draft.
 
-## Phase 2 — assemble and converse (C8, C5, C6)
+## Phase 2 — copy and converse (C8, C5, C6)
 
 - Settle the smallest stack-definition schema, local catalog, and CLI grammar.
   Use `stack` for reusable configuration and `copy` for project creation

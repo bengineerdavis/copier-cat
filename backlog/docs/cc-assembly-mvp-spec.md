@@ -213,6 +213,12 @@ Implementation tickets should reference the applicable ADRs explicitly.
 
 ### CLI and machine contracts
 
+> 2026-11-24 addendum: the CLI verb shipped in this milestone was `assemble`;
+> [decision-11](../decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md)
+> later retired it in favor of `copy` (landed by CCC-37). Read `assemble`
+> below as `copy`. The refusal of existing destinations, added with the
+> rename, points at `ccc adopt`.
+
 - The first real workflow is `assemble DESTINATION --stack STACK`, with
   read-only `--dry-run` and `--json` previews, optional `--guided` answer
   review, and explicit `--yes` destination approval.

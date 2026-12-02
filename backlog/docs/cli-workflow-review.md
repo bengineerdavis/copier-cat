@@ -5,6 +5,12 @@ title: CLI workflow review for human and agent use
 
 # CLI workflow review
 
+> 2026-11-24 addendum: the `assemble` command examples below were shipped
+> as reviewed and later renamed to `copy` by
+> [decision-11](../decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md)
+> (landed by CCC-37). The reviewed workflow shape is unchanged; read
+> `assemble` as `copy`.
+
 ## Review question
 
 Does the proposed `ccc` CLI map to the way the maintainer wants to work? Start

@@ -50,7 +50,7 @@ def invoke(catalog: Path, destination: Path, *extra: str, input: str | None = No
     return runner.invoke(
         app,
         [
-            "assemble",
+            "copy",
             str(destination),
             "--stack",
             "python",
@@ -60,6 +60,38 @@ def invoke(catalog: Path, destination: Path, *extra: str, input: str | None = No
         ],
         input=input,
     )
+
+
+def test_copy_refuses_an_existing_destination_and_points_at_adopt(
+    catalog: Path, destination: Path
+):
+    destination.mkdir()
+    marker = destination / "keep.txt"
+    marker.write_text("keep\n")
+    result = invoke(catalog, destination, "--yes", "--json")
+    assert result.exit_code == 2
+    payload = json_payload(result)
+    assert payload["stage"] == "approval"
+    assert "ccc adopt" in payload["error"]
+    assert marker.read_text() == "keep\n"
+    assert not (destination / ".copier-answers.yml").exists()
+
+
+def test_assemble_is_retired_as_a_cli_verb(catalog: Path, destination: Path):
+    result = runner.invoke(
+        app,
+        [
+            "assemble",
+            str(destination),
+            "--stack",
+            "python",
+            "--catalog",
+            str(catalog),
+            "--yes",
+        ],
+    )
+    assert result.exit_code == 2, result.output + result.stderr
+    assert "Unknown command" in result.output or "No such command" in result.output
 
 
 def test_json_preview_is_real_read_only_render_and_native_update(
@@ -289,7 +321,7 @@ def test_catalog_and_template_errors_are_structured(catalog: Path, destination: 
     unknown = runner.invoke(
         app,
         [
-            "assemble",
+            "copy",
             str(destination),
             "--stack",
             "unknown",
@@ -303,7 +335,7 @@ def test_catalog_and_template_errors_are_structured(catalog: Path, destination: 
     multi = runner.invoke(
         app,
         [
-            "assemble",
+            "copy",
             str(destination),
             "--stack",
             "agentic-python",
@@ -323,7 +355,7 @@ def test_stack_artifact_name_cannot_escape_the_destination(catalog: Path):
     result = runner.invoke(
         app,
         [
-            "assemble",
+            "copy",
             "example-project",
             "--stack",
             "../outside",

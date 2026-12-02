@@ -8,6 +8,12 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The CLI verb for new-project creation is `ccc copy`; `assemble` is retired
+  as a CLI verb ([decision-11](backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md),
+  [CCC-37](backlog/tasks/ccc-37%20-%20Migrate-the-CLI-verb-from-assemble-to-copy.md)).
+  Behavior is unchanged apart from the rename: `copy` refuses an existing
+  destination and points at `ccc adopt`, and "assembly" survives as the
+  internal composition-stage capability name (spec C8).
 - Assembly writes one `<stack name>.stack.yml` containing the stack definition
   and its application state, rather than `.copier-cat-stack.yml` and a separate
   stamp record. Copier's native per-template answers files remain separate.

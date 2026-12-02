@@ -8,8 +8,8 @@ one defines behavior, consent scope, and failure semantics. The user-facing
 [copier-cat vs copier](copier-cat-vs-copier.md) derives from both.
 
 Nothing here is implemented unless the [command surface](#command-surface)
-marks it shipped. The verified baseline: `adopt`, `assemble`, `merge`,
-`mergers`, `stack list`, and `stack show` exist; `copy`, `upgrade`,
+marks it shipped. The verified baseline: `copy`, `adopt`, `merge`,
+`mergers`, `stack list`, and `stack show` exist; `upgrade`,
 `stack new`, and `stack edit` are designed, not built.
 
 ## Operations
@@ -39,7 +39,7 @@ local alias. `cc` is never used — it is the system C compiler.
 
 | Command | Target | Native equivalent | Status |
 | --- | --- | --- | --- |
-| `ccc copy DESTINATION (--template SOURCE \| --stack STACK)` | A **new** project | `copier copy` | Designed |
+| `ccc copy DESTINATION (--template SOURCE \| --stack STACK)` | A **new** project | `copier copy` | Shipped (`--stack`); `--template` designed |
 | `ccc adopt [PROJECT] (--template SOURCE \| --stack STACK)` | Existing project, first stamp | copier#2486 (does not exist upstream) | `adopt` shipped; `--stack` designed |
 | `ccc upgrade [PROJECT] [--stack STACK]` | One already-stamped subproject | `copier update -a ANSWERS_FILE` | Designed |
 | `ccc stack new/edit/show/list` | Reusable definitions and catalog | None; Copier has no stack concept | `show`/`list` shipped |

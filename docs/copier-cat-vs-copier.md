@@ -11,13 +11,14 @@ alias. `cc` is never used — that is the system C compiler.
 
 > **Read this first: what exists today.** This document describes the target
 > design, and some commands below are **not built yet**. Shipped today:
-> `adopt`, `assemble`, `merge`, `mergers`, `stack list`, `stack show`.
-> **Designed, not built:** `copy`, `upgrade`, `stack new`, `stack edit`.
-> The shipped new-project command is still `ccc assemble`; `copy` is its
-> planned replacement ([decision-11](../backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md)).
+> `copy`, `adopt`, `merge`, `mergers`, `stack list`, `stack show`.
+> **Designed, not built:** `upgrade`, `stack new`, `stack edit`.
+> The new-project command is `ccc copy`; `assemble` is retired as a CLI
+> verb and survives only as the internal composition-stage capability name
+> ([decision-11](../backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md),
+> landed by [CCC-37](../backlog/tasks/ccc-37%20-%20Migrate-the-CLI-verb-from-assemble-to-copy.md)).
 > [ROADMAP.md](../ROADMAP.md) is the authoritative shipped-versus-planned
-> surface, and the migration is tracked in
-> [Migrate the CLI verb from assemble to copy](../backlog/tasks/ccc-37%20-%20Migrate-the-CLI-verb-from-assemble-to-copy.md).
+> surface.
 > The promises in "What still works if you stop using `ccc`" are requirements
 > under test, not yet demonstrated — that evidence is
 > [Prove the no-lock-in boundary on dummy projects](../backlog/tasks/ccc-38%20-%20Prove-the-no-lock-in-boundary-on-dummy-projects.md).

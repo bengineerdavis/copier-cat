@@ -441,7 +441,7 @@ def adopt(
     raise typer.Exit(EXIT_CONFLICTED if conflicted else EXIT_CLEAN)
 
 
-_ASSEMBLE_EPILOG = """\
+_COPY_EPILOG = """\
 Copier equivalent: `copier copy TEMPLATE DESTINATION` renders one
 ordinary template. cc resolves that template from a named local stack,
 previews and validates it in isolation, and writes only after approval.
@@ -449,16 +449,16 @@ Plain `copier update -a ANSWERS_FILE` continues the resulting project;
 the disposable <stack name>.stack.yml artifact is not required.
 
 Examples:
-  copier-cat assemble example-project --stack python --catalog catalog.yml
-  copier-cat assemble example-project --stack python --dry-run --json
-  copier-cat assemble example-project --stack python --yes
+  copier-cat copy example-project --stack python --catalog catalog.yml
+  copier-cat copy example-project --stack python --dry-run --json
+  copier-cat copy example-project --stack python --yes
 
 DESTINATION is the new project directory, not a stack name. --dry-run and
 --json without --yes never write the destination. --yes approves only the
 displayed new-destination write; it does not authorize source changes,
 publication, telemetry, agent installation, or updates to an existing project.
 
-Exit codes: 0 preview or approved assembly; 1 validation failure; 2 error.
+Exit codes: 0 preview or approved copy; 1 validation failure; 2 error.
 """
 
 _STACK_EPILOG = """\
@@ -500,8 +500,8 @@ def _assembly_payload(plan: Any, *, wrote: bool) -> dict[str, Any]:
     }
 
 
-@app.command(epilog=_ASSEMBLE_EPILOG)
-def assemble(
+@app.command(epilog=_COPY_EPILOG)
+def copy(
     destination: Path = typer.Argument(..., help="New project directory to create"),
     stack: str = typer.Option(..., "--stack", help="Named stack in the local catalog"),
     catalog: Path = typer.Option(
@@ -526,7 +526,7 @@ def assemble(
         False, "--json", help="Emit one structured preview or assembly result"
     ),
 ) -> None:
-    """Assemble a real Python project from a named local stack."""
+    """Copy a named local stack into a new project."""
     try:
         selected = load_catalog(catalog, stack)
         overrides = _parse_answers(answers or [])

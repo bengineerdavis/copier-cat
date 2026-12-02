@@ -59,7 +59,10 @@ Gates: none — design is settled; implementation is Phase 2.
 ## C8 — stack assembly
 
 Create one project from one or more ordinary Copier project templates without
-introducing template inheritance. A single template is a valid one-template
+introducing template inheritance. The shipped CLI verb is `ccc copy`
+([decision-11](backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md));
+"assembly" survives as the internal capability name for the composition stage.
+A single template is a valid one-template
 stack. The agentic overlay remains independent of Python and reusable with
 TypeScript, Rust, and other bases.
 
@@ -133,7 +136,7 @@ Assembly MUST:
   a well-formatted interactive form are both acceptable; the CLI must not impose
   an unnecessary interview when answers are already known;
 - reject unknown commands without executing a fuzzy correction. Suggest the
-  closest command or stack and preserve an explicit `assemble` form for literal
+  closest command or stack and preserve an explicit `copy` form for literal
   project names. Ambiguous input never becomes a destination by inference;
 - treat help as a first-class human-and-agent interface. Every command MUST
   name its operands and effects (`DESTINATION` for a new project directory,

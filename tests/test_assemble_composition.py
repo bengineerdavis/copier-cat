@@ -219,7 +219,7 @@ def assemble(
     return runner.invoke(
         app,
         [
-            "assemble",
+            "copy",
             str(destination),
             "--stack",
             stack,

@@ -394,7 +394,9 @@ def _assert_new_destination(destination: Path) -> None:
     if destination.exists():
         raise AssemblyError(
             "approval",
-            f"destination already exists: {destination}; refusing to update it",
+            f"destination already exists: {destination}; refusing to update it "
+            f"— bringing an existing project under a template is `ccc adopt` "
+            f"(cc copy only creates new projects)",
         )
     if not destination.parent.is_dir():
         raise AssemblyError(
