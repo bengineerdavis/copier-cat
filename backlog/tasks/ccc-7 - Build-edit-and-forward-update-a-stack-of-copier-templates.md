@@ -55,7 +55,7 @@ Current maintainer decisions 2026-11-14 (CCC-15 / decision-7):
 - Same-key scalar conflicts require a declared precedence policy or review. Stack order alone is not permission to silently override. Existing TOML deep_merge currently retains earlier scalar values with warnings; any later-wins behavior requires an explicit tested decision.
 - The reusable stack recipe lives with its catalog/stack definition and is not required project residue. Generated projects retain native answers files and update commands.
 - Initial previews are cc-owned and automatically cleaned up after success/failure unless explicitly retained; retained previews report their path and cleanup command.
-- Stack-wide forward-update orchestration is the next increment after the first assembly milestone. Each individual template must still have a verified native copier update -a path.
+- Stack-wide forward-update orchestration is the next increment after the first assembly milestone. Each individual template must still have a verified native copier update -a path. Implementation is owned by CCC-44 (`ccc upgrade`), which follows the operations defined in docs/stack-protocol.md; this task keeps the composition and stack-definition surface.
 - CCC-11 no longer owns settling these product decisions; CCC-15 and decision-7 carry them. Reconcile CCC-7 and CCC-11 into one assembly implementation path during /to-spec and /to-tickets.
 
 Superseded notes from the earlier pre-render-only exploration are retained below as evidence, not current requirements.
