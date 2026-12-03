@@ -26,9 +26,22 @@ Adopt MUST:
 - write the answers file in copier's per-template naming pattern, with
   the adopted template's current version as the recorded update
   baseline;
+- surface the migrations the adopted template declares for the version
+  being adopted, and require the same per-file review for their
+  effects that merges get. A merge cannot express a removal, a rename,
+  or a path move; an adopted project that receives only merges keeps
+  both the old and the new shape, which is a state the template never
+  intended;
 - change nothing a template or project did not already produce: no
   marker conventions, no cc residue (decision log: Classification
   ownership, Proposal state).
+
+A migration is not a merge and the two are not interchangeable. Copier
+runs migrations from `_migrations` on update, gated by version
+(`new >= declared > old`), so a project adopted at version N owes every
+migration in `(N, current]`. Adopt MUST NOT leave that debt implicit:
+either run what it owes or report it as owed, and never claim an
+adopted project is current while migrations remain unapplied.
 
 Gates: N-template coexistence (draft-1).
 

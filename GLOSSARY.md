@@ -177,12 +177,21 @@ _Avoid_: managed project, template-ed project
 Bringing an existing subproject under a project template so it becomes a
 stamped project, without data loss and with every change reviewable. Stamps
 a template once; a second stamp of the same template points at **upgrade**.
-_Avoid_: onboard, import, migrate
+_Avoid_: onboard, import
 
 **Upgrade**:
 Moving a stamped subproject to the versions its stack resolves, with no-op
 detection and reviewable changes. Native equivalent:
 `copier update -a ANSWERS_FILE`.
+
+**Migration**:
+A template-declared transition that a merge cannot express — a removal, a
+rename, a path move, or a format change — run once when an update crosses the
+version that declares it. Copier runs entries from `_migrations`, gated by
+version (`new >= declared > old`), so a subproject adopted at version N owes
+every migration in `(N, current]`. Distinct from a merge, which adds or
+reconciles content that exists on both sides.
+_Avoid_: upgrade step, port, transform
 
 **Copy**:
 Creating a new subproject from a project template or stack. Refuses an
