@@ -63,6 +63,14 @@ Copier's side, and `adopt` retains a distinct purpose.
 
 ### Target discovery
 
+Templates come from the local catalog. Pin a `ref:` per template when the
+recorded version matters: an untagged template composed without a pin records
+its HEAD sha, and a later native `copier update` without an explicit ref
+selects HEAD again — the answers file moves with the template's live state
+rather than holding a version. Tagged templates are pinned to their latest
+tag by Copier's own selection (decision-14); a checkout ahead of that tag is
+warned about at composition time, never silently included.
+
 `PROJECT` is optional. When omitted, `ccc` selects the nearest unambiguous
 stamped project at or above the current directory (Q15, 2026-11-22).
 

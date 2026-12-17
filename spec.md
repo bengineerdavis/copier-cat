@@ -107,6 +107,11 @@ Assembly MUST:
   `<stack name>.stack.yml` artifact containing the stack definition and its
   application state, not a separate stamp file. Removing cc or that artifact
   must not impair any template's native `copier update -a` lifecycle;
+- stamp each template with the ref Copier's own version selection records
+  (latest tag, else HEAD — decision-14), never a ref cc computes itself. A
+  recorded ref that does not resolve in the source checkout MUST refuse the
+  assembly with the remedy named, and selection-skipped checkout work MUST
+  be surfaced as a warning, never silently composed or silently dropped;
 - always validate rendered structure, assembly invariants and attribution, and
   the generated project's own tests, without asking whether to validate. Guided
   mode presents the validation results so the user can see how choices affect
