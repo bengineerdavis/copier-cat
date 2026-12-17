@@ -1,11 +1,14 @@
 # Workflow map
 
-The documented lifecycle in one picture. `ccc workflow` prints this map
-in any directory; this page is the repo copy, kept byte-identical to the
-CLI rendering by [a sync test](../tests/test_cli.py).
+The documented project lifecycle in one picture. `ccc workflow` prints
+this map in any directory; this page is the repo copy, kept
+byte-identical to the CLI rendering by [a sync test](../tests/test_cli.py).
 
 ```
-     author templates + catalog.yml
+  ====== STACK WORKFLOW - a separate lifecycle (see: ccc stack workflow) ======
+  produces and maintains catalog.yml (today: hand-authored;
+  stack new / stack edit are designed, not built)
+  ================ interaction point: catalog.yml ============================
                   |
                   v
      ccc stack list / ccc stack show                 (inspect)
@@ -39,13 +42,17 @@ CLI rendering by [a sync test](../tests/test_cli.py).
      updated project - cc never needed again
 ```
 
+## The boundary with the stack workflow
+
+Stack authoring is **its own workflow** — this map starts where a stack
+definition already exists. The stack lifecycle (create, edit, verify) has
+its own map: [stack workflow](stack-workflow.md), printable with
+`ccc stack workflow`. The two workflows interact at exactly one point:
+**`catalog.yml`** — the stack workflow produces and maintains it, this
+lifecycle consumes it.
+
 ## The stages, and where each is specified
 
-- **Author** — templates are ordinary Copier templates; a hand-authored
-  `catalog.yml` names templates and stacks
-  ([spec C8](../spec.md), [stack protocol](stack-protocol.md)).
-  `ccc stack new` / `ccc stack edit` are designed, not built
-  ([ROADMAP](../ROADMAP.md)).
 - **Inspect** — `ccc stack list` / `ccc stack show` read the catalog and
   template metadata (spec C5).
 - **Copy** — new project from a stack; Copier's own version selection is
@@ -65,7 +72,7 @@ CLI rendering by [a sync test](../tests/test_cli.py).
 | Stage | State |
 | --- | --- |
 | copy, adopt, stack list/show, merge, mergers, workflow | Shipped |
-| stack new / stack edit | Designed, not built |
+| stack new / stack edit | Designed, not built — see the [stack workflow map](stack-workflow.md) |
 | upgrade | Designed, not built |
 
 [ROADMAP.md](../ROADMAP.md) is the authoritative shipped-versus-planned

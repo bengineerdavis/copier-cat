@@ -238,8 +238,29 @@ def test_mergers_human_output() -> None:
 def test_workflow_command_prints_the_documented_map() -> None:
     result = runner.invoke(app, ["workflow"])
     assert result.exit_code == 0, result.output
-    # The three verbs and the no-lock-in boundary, in one picture.
-    for marker in ("ccc copy", "ccc adopt", "copier update", "ESCAPE HATCH"):
+    # The three verbs, the no-lock-in boundary, and the boundary with the
+    # separate stack workflow (CCC-50), in one picture.
+    for marker in (
+        "ccc copy",
+        "ccc adopt",
+        "copier update",
+        "ESCAPE HATCH",
+        "ccc stack workflow",
+    ):
+        assert marker in result.output, marker
+
+
+def test_stack_workflow_command_prints_the_lifecycle_map() -> None:
+    result = runner.invoke(app, ["stack", "workflow"])
+    assert result.exit_code == 0, result.output
+    # Built stages, designed stages, and the interaction point.
+    for marker in (
+        "catalog.yml",
+        "stack new",
+        "stack edit",
+        "DESIGNED, NOT BUILT",
+        "ccc copy",
+    ):
         assert marker in result.output, marker
 
 
@@ -253,3 +274,17 @@ def test_workflow_doc_embeds_the_cli_map_verbatim() -> None:
         encoding="utf-8"
     )
     assert _WORKFLOW_MAP.strip() in doc, "docs/workflow.md drifted from the CLI map"
+
+
+def test_stack_workflow_doc_embeds_the_cli_map_verbatim() -> None:
+    """CCC-50: the stack lifecycle doc and its CLI rendering are one map."""
+    from pathlib import Path
+
+    from copier_cat.cli import _STACK_WORKFLOW_MAP
+
+    doc = (Path(__file__).parent.parent / "docs" / "stack-workflow.md").read_text(
+        encoding="utf-8"
+    )
+    assert _STACK_WORKFLOW_MAP.strip() in doc, (
+        "docs/stack-workflow.md drifted from the CLI map"
+    )

@@ -608,7 +608,10 @@ def copy(
 
 
 _WORKFLOW_MAP = """\
-     author templates + catalog.yml
+  ====== STACK WORKFLOW - a separate lifecycle (see: ccc stack workflow) ======
+  produces and maintains catalog.yml (today: hand-authored;
+  stack new / stack edit are designed, not built)
+  ================ interaction point: catalog.yml ============================
                   |
                   v
      ccc stack list / ccc stack show                 (inspect)
@@ -642,6 +645,50 @@ _WORKFLOW_MAP = """\
      updated project - cc never needed again
 """
 
+_STACK_WORKFLOW_MAP = """\
+  STACK WORKFLOW LIFECYCLE - definitions, not projects
+  (the project lifecycle that consumes stacks: ccc workflow)
+
+  SHIPPED today:
+    hand-author catalog.yml
+        -> ccc stack list / ccc stack show   (inspect, verify)
+        -> ccc copy DEST --stack NAME        (project workflow consumes it)
+
+  DESIGNED, NOT BUILT:
+    ccc stack new NAME    scaffold a stack definition into the catalog
+    ccc stack edit NAME   modify an existing definition
+
+  lifecycle once stack new / stack edit land:
+
+      ccc stack new NAME
+            |  define members: template ids, roles, sources,
+            |  refs, answers
+            v
+      ccc stack edit NAME <--------- iterate as templates evolve
+            |                       |
+            v                       |
+      ccc stack list / show --------+  (verify resolution, metadata)
+            |
+            v
+      INTERACTION POINT: catalog.yml is the contract between
+      the two workflows - the stack workflow produces and
+      maintains it, the project workflow consumes it
+            |
+            v
+      ccc copy DEST --stack NAME
+
+  the stack artifact (<stack>.stack.yml) that ccc copy writes is a
+  disposable record of ONE application - never a definition source;
+  native updates never read it
+"""
+
+_STACK_WORKFLOW_EPILOG = """\
+Copier equivalent: none — this map is cc-only orientation for the stack
+definition lifecycle; Copier has no stack concept.
+
+Exit codes: 0. The command is read-only: no arguments, no writes.
+"""
+
 _WORKFLOW_EPILOG = """\
 Copier equivalent: none — this map is cc-only orientation. The verbs it
 teaches map to native Copier: copy -> `copier copy`, adopt -> copier#2486
@@ -661,6 +708,12 @@ stack_app = typer.Typer(
     help="Inspect the local template and stack catalog.", epilog=_STACK_EPILOG
 )
 app.add_typer(stack_app, name="stack")
+
+
+@stack_app.command("workflow", epilog=_STACK_WORKFLOW_EPILOG)
+def stack_workflow() -> None:
+    """Show the stack definition lifecycle and its interaction with projects."""
+    typer.echo(_STACK_WORKFLOW_MAP, nl=False)
 
 
 @stack_app.command("list")
