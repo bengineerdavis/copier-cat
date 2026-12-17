@@ -178,3 +178,43 @@ def python_template(tmp_path: Path) -> Path:
             ".gitignore": ".python-version\n.shared-cache/\n",
         },
     )
+
+
+def tagged_dirty_template(root: Path, *, tag: str | None) -> Path:
+    """A git template with a tagged commit, a later commit, and tracked dirt.
+
+    The shape the dogfood run hit: Copier's version selection renders the
+    tag (skipping the later commit and the uncommitted change), while a
+    no-tag checkout renders dirty HEAD through a synthetic cache commit.
+    """
+    template = git_template(
+        root,
+        {
+            "copier.yml": ("project_name:\n  type: str\n  default: Example project\n"),
+            "{{ _copier_conf.answers_file }}.jinja": (
+                "{{ _copier_answers|to_nice_yaml }}"
+            ),
+            "hello.txt.jinja": "{{ project_name }}\n",
+        },
+    )
+    if tag:
+        subprocess.run(["git", "tag", tag], cwd=template, check=True)
+    (template / "second.txt.jinja").write_text("second\n")
+    subprocess.run(["git", "add", "-A"], cwd=template, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.email=tests@example.com",
+            "-c",
+            "user.name=tests",
+            "commit",
+            "-qm",
+            "second commit",
+        ],
+        cwd=template,
+        check=True,
+    )
+    # A tracked, uncommitted modification: the real-template shape.
+    (template / "hello.txt.jinja").write_text("{{ project_name }} DIRTY\n")
+    return template

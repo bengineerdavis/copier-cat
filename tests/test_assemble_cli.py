@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 import yaml
-from conftest import git_template
+from conftest import git_template, tagged_dirty_template
 from typer.testing import CliRunner
 
 from copier_cat.cli import app
@@ -522,46 +522,12 @@ def test_stack_inspection_uses_template_metadata(catalog: Path):
     assert "Human-readable project name" in shown.output
 
 
-def _tagged_dirty_template(root: Path, *, tag: str | None) -> Path:
-    """A template with a tagged commit, a later commit, and tracked dirt."""
-    template = git_template(
-        root,
-        {
-            "copier.yml": ("project_name:\n  type: str\n  default: Example project\n"),
-            "{{ _copier_conf.answers_file }}.jinja": (
-                "{{ _copier_answers|to_nice_yaml }}"
-            ),
-            "hello.txt.jinja": "{{ project_name }}\n",
-        },
-    )
-    subprocess.run(["git", "tag", tag or "v0.1.0"], cwd=template, check=True)
-    (template / "second.txt.jinja").write_text("second\n")
-    subprocess.run(["git", "add", "-A"], cwd=template, check=True)
-    subprocess.run(
-        [
-            "git",
-            "-c",
-            "user.email=tests@example.com",
-            "-c",
-            "user.name=tests",
-            "commit",
-            "-qm",
-            "second commit",
-        ],
-        cwd=template,
-        check=True,
-    )
-    # A tracked, uncommitted modification: the shape the dogfood run hit.
-    (template / "hello.txt.jinja").write_text("{{ project_name }} DIRTY\n")
-    return template
-
-
 def test_dirty_tagged_template_stamps_a_byte_stable_native_ref(
     tmp_path: Path, destination: Path
 ):
     """AC1 (CCC-46): the dirty checkout still copies, and the stamped ref
     survives a native update byte-for-byte."""
-    template = _tagged_dirty_template(tmp_path / "tpl", tag="v0.1.0")
+    template = tagged_dirty_template(tmp_path / "tpl", tag="v0.1.0")
     catalog = tmp_path / "catalog.yml"
     catalog.write_text(
         "templates:\n"
@@ -651,9 +617,7 @@ def test_dirty_untagged_template_is_refused_with_advise(
     tmp_path: Path, destination: Path
 ):
     """CCC-46 refuse-and-advise: no stable ref exists, so nothing ships."""
-    template = _tagged_dirty_template(tmp_path / "tpl", tag=None)
-    # Make the dirt visible to Copier's dirty-apply path: a tracked change.
-    subprocess.run(["git", "tag", "-d", "v0.1.0"], cwd=template, check=True)
+    template = tagged_dirty_template(tmp_path / "tpl", tag=None)
     catalog = tmp_path / "catalog.yml"
     catalog.write_text(
         "templates:\n"
