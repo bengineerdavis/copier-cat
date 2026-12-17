@@ -33,8 +33,9 @@ description = "Mypy over src"
 run = "uv run mypy src"
 
 [tasks.quality]
-description = "All code-quality gates (lint, format, types)"
+description = "All code-quality gates (tests, lint, format, types)"
 depends = [
+    "test",
     "lint",
     "format-check",
     "type-check",

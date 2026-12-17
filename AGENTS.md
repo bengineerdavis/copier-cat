@@ -48,10 +48,15 @@ escalate conflicts, and never let a diff carry a governance change.
   `copier update -a .copier-answers.copier-cat.yml`.
 - Before merging any branch: `mise run quality` passes on the merged
   result AND the branch review has a recorded disposition. Tests passing
-  alone is not a merge signal.
+  alone is not a merge signal. Run gates on a committed tree — gates on a
+  dirty tree prove nothing. After every push to main, check
+  `gh run list --limit 1` and fix any red run before further work: a red
+  run means the pushed commit is broken regardless of local gates.
 - Backlog records live on the branch that created them. Before editing a
   task from another worktree, check the branch that owns it — the CLI
-  will report `Task not found` in worktrees predating the record.
+  will report `Task not found` in worktrees predating the record. Task
+  ids are claimed across all branches; after `task create`, run
+  `scripts/audit_backlog.py --refs` to catch a collision.
 
 <!-- This section is maintained by the coding agent via lore (https://github.com/BYK/loreai) -->
 ## Long-term Knowledge
