@@ -100,7 +100,7 @@ def render(
     *,
     defaults: bool = False,
     trust: bool = False,
-    vcs_ref: str = "HEAD",
+    vcs_ref: str | None = "HEAD",
 ) -> Rendered:
     """Render the template at its current version into `dst`.
 
@@ -110,7 +110,9 @@ def render(
     prompt interactively unless `defaults` takes the template's
     defaults; `trust` passes copier's unsafe flag for templates with
     jinja extensions. Template tasks are skipped: adopt renders, it does
-    not run the template's update-time machinery.
+    not run the template's update-time machinery. `vcs_ref=None` asks
+    Copier for its own version selection (latest tag, else HEAD) — the
+    selection whose recorded ref native updates resolve byte-stably.
     """
     worker = copier.run_copy(
         src,

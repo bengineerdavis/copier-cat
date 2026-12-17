@@ -95,6 +95,7 @@ class AssemblyPlan:
     update_commands: tuple[str, ...]
     checks: tuple[str, ...]
     retained: bool
+    warnings: tuple[str, ...] = ()
 
 
 def _mapping(value: Any, label: str) -> dict[str, Any]:
@@ -109,18 +110,14 @@ def _is_git_template(source: str) -> bool:
     return path.is_dir() and (path / ".git").exists()
 
 
-def _git_head(source: Path) -> str:
-    return subprocess.run(
-        ["git", "rev-parse", "HEAD"],
-        cwd=source,
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
-
-
 def _native_answers_source(source: Path | None, rendered: Rendered) -> Rendered:
-    """Record a resolvable Git source and committed baseline for native update."""
+    """Record a resolvable Git source for native update.
+
+    The recorded commit stays exactly what Copier selected and wrote: with
+    Copier's own version selection (CCC-46) that ref is already resolvable
+    and byte-stable, and rewriting it here would misstate the baseline the
+    project was actually rendered from.
+    """
     if source is None or rendered.commit is None:
         return rendered
     dirty = subprocess.run(
@@ -130,10 +127,69 @@ def _native_answers_source(source: Path | None, rendered: Rendered) -> Rendered:
         capture_output=True,
         text=True,
     ).stdout
-    return replace(
-        rendered,
-        src=f"git+{source.resolve()}",
-        commit=_git_head(source)[:7] if dirty else rendered.commit,
+    if not dirty:
+        return rendered
+    return replace(rendered, src=f"git+{source.resolve()}")
+
+
+def _require_resolvable_ref(member: Member, source: Path, rendered: Rendered) -> None:
+    """Refuse a stamp whose ref a fresh native update cannot resolve (CCC-46).
+
+    Copier's dirty-local mode commits uncommitted template work as a synthetic
+    commit inside its cache clone and records that commit in the answers
+    file's `_commit:`. The ref exists nowhere else, so the native update path
+    the project advertises fails with `Unknown revision` — on the user's
+    machine and everywhere else. Refusing with the remedy is the honest
+    behavior; the user's checkout is never modified to make validation pass.
+    """
+    resolved = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", f"{rendered.commit}^{{commit}}"],
+        cwd=source,
+        capture_output=True,
+        text=True,
+    )
+    if resolved.returncode == 0:
+        return
+    raise AssemblyError(
+        "stamp",
+        f"template {member.name!r} recorded ref {rendered.commit!r}, which does "
+        f"not resolve in {source}: the checkout has uncommitted changes Copier "
+        "can only stamp synthetically. Commit or stash the template checkout, "
+        "tag the state you want, or pin an explicit ref in the catalog",
+    )
+
+
+def _selection_warning(member: Member, source: Path, rendered: Rendered) -> str:
+    """Say what Copier's version selection skipped in the checkout.
+
+    Copier renders the latest tag when one exists, silently ignoring later
+    commits and uncommitted work. The composed project is correct for the
+    recorded ref; the user should still know their checkout carried more.
+    """
+    ahead = subprocess.run(
+        ["git", "rev-list", "--count", f"{rendered.commit}..HEAD"],
+        cwd=source,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    dirty = subprocess.run(
+        ["git", "status", "--porcelain"],
+        cwd=source,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    skipped: list[str] = []
+    if ahead and ahead != "0":
+        skipped.append(f"{ahead} commit(s) after {rendered.commit}")
+    if dirty:
+        skipped.append("uncommitted changes")
+    if not skipped:
+        return ""
+    return (
+        f"template {member.name!r}: Copier selected {rendered.commit}; the "
+        f"checkout also has {' and '.join(skipped)}, which this project does "
+        "not include — tag or pin a ref to compose them"
     )
 
 
@@ -164,7 +220,9 @@ def _validation_source(
         capture_output=True,
         text=True,
     )
-    return f"git+{clean.resolve()}", _git_head(local)[:7]
+    # The recorded ref is what the stamp advertises; the update must run at
+    # exactly that ref for the answers file to round-trip byte-stably.
+    return f"git+{clean.resolve()}", rendered.commit
 
 
 def _local_git_source(source: str) -> Path | None:
@@ -213,6 +271,12 @@ def load_catalog(path: Path, stack_name: str) -> Stack:
             raise AssemblyError("catalog", f"template {name!r} needs a source")
         ref = data.get("ref")
         if ref is not None and not isinstance(ref, str):
+            if isinstance(ref, int) and not isinstance(ref, bool):
+                raise AssemblyError(
+                    "catalog",
+                    f"template {name!r} ref {ref} parsed as a YAML integer — "
+                    'quote it (ref: "your-ref") to keep the literal string',
+                )
             raise AssemblyError("catalog", f"template {name!r} ref must be a string")
         if ref is not None and Path(source).is_dir() and not _is_git_template(source):
             raise AssemblyError(
@@ -765,6 +829,7 @@ def assemble(
     try:
         try:
             renders: list[tuple[Member, Rendered, Path]] = []
+            member_warnings: list[str] = []
             for member in stack.members:
                 member_preview = _member_preview_path(preview, "render", member)
                 local_source = _local_git_source(member.source)
@@ -780,9 +845,20 @@ def assemble(
                         answers[member.name],
                         defaults=True,
                         trust=member.trust,
-                        vcs_ref=member.ref or "HEAD",
+                        # None asks Copier for its own selection (latest tag,
+                        # else HEAD): the selection whose recorded ref native
+                        # updates resolve byte-stably. Forcing HEAD here stamped
+                        # past-tag and synthetic dirty refs that native updates
+                        # cannot round-trip (CCC-46, dogfood 2026-12-16).
+                        vcs_ref=member.ref,
                     )
                 rendered = _native_answers_source(local_source, rendered)
+                if local_source is not None and rendered.commit is not None:
+                    _require_resolvable_ref(member, local_source, rendered)
+                    if member.ref is None:
+                        member_warnings.append(
+                            _selection_warning(member, local_source, rendered)
+                        )
                 if rendered.src != render_source:
                     native_answers = member_preview / rendered.answers_relpath
                     original_text = native_answers.read_text(encoding="utf-8")
@@ -860,6 +936,7 @@ def assemble(
             update_command=commands[0],
             update_commands=commands,
             checks=checks,
+            warnings=tuple(member_warnings),
             retained=retain_preview,
         )
     finally:

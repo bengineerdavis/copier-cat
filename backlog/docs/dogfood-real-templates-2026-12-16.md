@@ -107,7 +107,7 @@ Native Copier behavior, not a cc defect; worth a doc note.
 
 ## Findings
 
-- **FINDING 1 (task filed: CCC-40):** dirty-template renders stamp a
+- **FINDING 1 (task filed: CCC-46):** dirty-template renders stamp a
   synthetic cache-clone ref into `_commit:` that native updates cannot
   resolve byte-stably. cc's validation catches it, but the shipped
   project is impossible for dirty templates without pinned refs. Needs
@@ -119,3 +119,33 @@ Native Copier behavior, not a cc defect; worth a doc note.
 - **FINDING 3 (papercut):** YAML 1.1 parses an unquoted leading-zero
   sha ref (`ref: 0703106`) as an octal int; the catalog error says
   "ref must be a string" without hinting at the quoting fix.
+
+## Fix verification (2026-12-16, CCC-46 landed)
+
+Root cause refined during the fix: the instability came from cc forcing
+`vcs_ref="HEAD"` on every unpinned render, bypassing Copier's own version
+selection (latest tag, else HEAD) — the only selection whose recorded ref
+native updates resolve byte-stably. Empirical matrix established with
+controlled fixtures:
+
+| template state | Copier selection | recorded `_commit` | native update |
+|---|---|---|---|
+| clean, tagged | latest tag | tag name | stable |
+| dirty (untracked), tagged | latest tag | tag name | stable |
+| clean, no tags | HEAD | real short sha | stable |
+| dirty (tracked), no tags | HEAD+dirty | synthetic sha | `Unknown revision` — Copier cannot round-trip its own dirty render |
+
+The fix: unpinned renders use Copier's native selection; a stamp whose
+recorded ref does not resolve in the source checkout is refused with the
+remedy (commit/stash, tag, or pin a ref); the user is warned when tag
+selection skips checkout work. Re-running this log's original unpinned
+scenario after the fix:
+
+- `ccc copy --stack python` (tagged, dirty base template): **exit 0**,
+  `_commit: v0.1.0`, warning "Copier selected v0.1.0; the checkout also
+  has 8 commit(s) after v0.1.0 and uncommitted changes, which this
+  project does not include — tag or pin a ref to compose them".
+- `ccc copy --stack agentic-python` (agentic template dirty and
+  untagged): **exit 2, stage "stamp"**, refusing with the remedy — the
+  honest outcome; plain Copier cannot round-trip that checkout either
+  (`Unknown revision` in the standalone probe).

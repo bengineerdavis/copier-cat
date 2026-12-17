@@ -395,9 +395,12 @@ def test_plain_directory_template_assembles_without_git(
     assert not destination.exists()
 
 
-def test_no_ref_git_template_uses_its_current_working_tree(
+def test_no_ref_dirty_template_run_never_touches_the_template_checkout(
     catalog: Path, python_template: Path, destination: Path
 ):
+    """CCC-46: an untagged dirty checkout has no stable ref, so the copy is
+    refused — and the user's template checkout is never modified to make
+    validation pass."""
     (python_template / "README.md.jinja").write_text("# Working tree change\n")
     before = subprocess.run(
         ["git", "status", "--porcelain"],
@@ -407,9 +410,10 @@ def test_no_ref_git_template_uses_its_current_working_tree(
         text=True,
     ).stdout
     result = invoke(catalog, destination, "--retain-preview", "--json")
-    assert result.exit_code == 0, result.output + result.stderr
-    preview = Path(json_payload(result)["preview"])
-    assert (preview / "README.md").read_text() == "# Working tree change\n"
+    assert result.exit_code == 2, result.output + result.stderr
+    payload = json_payload(result)
+    assert payload["stage"] == "stamp"
+    assert "tag" in payload["error"] or "commit" in payload["error"]
     assert not destination.exists()
     assert (
         subprocess.run(
@@ -516,3 +520,184 @@ def test_stack_inspection_uses_template_metadata(catalog: Path):
     assert shown.exit_code == 0, shown.output + shown.stderr
     assert "Project name" in shown.output
     assert "Human-readable project name" in shown.output
+
+
+def _tagged_dirty_template(root: Path, *, tag: str | None) -> Path:
+    """A template with a tagged commit, a later commit, and tracked dirt."""
+    template = git_template(
+        root,
+        {
+            "copier.yml": ("project_name:\n  type: str\n  default: Example project\n"),
+            "{{ _copier_conf.answers_file }}.jinja": (
+                "{{ _copier_answers|to_nice_yaml }}"
+            ),
+            "hello.txt.jinja": "{{ project_name }}\n",
+        },
+    )
+    subprocess.run(["git", "tag", tag or "v0.1.0"], cwd=template, check=True)
+    (template / "second.txt.jinja").write_text("second\n")
+    subprocess.run(["git", "add", "-A"], cwd=template, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.email=tests@example.com",
+            "-c",
+            "user.name=tests",
+            "commit",
+            "-qm",
+            "second commit",
+        ],
+        cwd=template,
+        check=True,
+    )
+    # A tracked, uncommitted modification: the shape the dogfood run hit.
+    (template / "hello.txt.jinja").write_text("{{ project_name }} DIRTY\n")
+    return template
+
+
+def test_dirty_tagged_template_stamps_a_byte_stable_native_ref(
+    tmp_path: Path, destination: Path
+):
+    """AC1 (CCC-46): the dirty checkout still copies, and the stamped ref
+    survives a native update byte-for-byte."""
+    template = _tagged_dirty_template(tmp_path / "tpl", tag="v0.1.0")
+    catalog = tmp_path / "catalog.yml"
+    catalog.write_text(
+        "templates:\n"
+        "  python:\n"
+        "    role: base\n"
+        f"    source: {template}\n"
+        "    answers:\n"
+        "      project_name: dirty-probe\n"
+        "stacks:\n"
+        "  python:\n"
+        "    templates: [python]\n",
+        encoding="utf-8",
+    )
+    result = invoke(catalog, destination, "--yes", "--json")
+    assert result.exit_code == 0, result.output + result.stderr
+    payload = json_payload(result)
+    answers_file = destination / payload["answers_file"]
+    record = yaml.safe_load(answers_file.read_text(encoding="utf-8"))
+    # The stamp records the ref Copier itself selected (the latest tag), not
+    # a synthetic dirty commit or a bare HEAD sha.
+    assert record["_commit"] == "v0.1.0"
+    # The checkout's uncommitted work is not silently pretended into the
+    # project: the user is told what the selection skipped.
+    assert payload["warnings"], "expected a warning about skipped checkout work"
+    assert any("v0.1.0" in warning for warning in payload["warnings"])
+    # The escape hatch, exercised exactly as a user would: delete cc's
+    # artifact, run only the recorded native update, and demand byte-stability.
+    subprocess.run(["git", "init", "-q", "."], cwd=destination, check=True)
+    subprocess.run(["git", "add", "-A"], cwd=destination, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.email=tests@example.com",
+            "-c",
+            "user.name=tests",
+            "commit",
+            "-qm",
+            "composed",
+        ],
+        cwd=destination,
+        check=True,
+    )
+    (destination / payload["stack_artifact"]).unlink()
+    subprocess.run(["git", "add", "-A"], cwd=destination, check=True)
+    subprocess.run(
+        [
+            "git",
+            "-c",
+            "user.email=tests@example.com",
+            "-c",
+            "user.name=tests",
+            "commit",
+            "-qm",
+            "escape hatch: remove the stack artifact",
+        ],
+        cwd=destination,
+        check=True,
+    )
+    update = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "copier",
+            "update",
+            "--defaults",
+            "-a",
+            payload["answers_file"],
+        ],
+        cwd=destination,
+        capture_output=True,
+        text=True,
+    )
+    assert update.returncode == 0, update.stdout + update.stderr
+    assert (
+        subprocess.run(
+            ["git", "status", "--porcelain"],
+            cwd=destination,
+            capture_output=True,
+            text=True,
+        ).stdout
+        == ""
+    ), "the native update modified the composed project"
+
+
+def test_dirty_untagged_template_is_refused_with_advise(
+    tmp_path: Path, destination: Path
+):
+    """CCC-46 refuse-and-advise: no stable ref exists, so nothing ships."""
+    template = _tagged_dirty_template(tmp_path / "tpl", tag=None)
+    # Make the dirt visible to Copier's dirty-apply path: a tracked change.
+    subprocess.run(["git", "tag", "-d", "v0.1.0"], cwd=template, check=True)
+    catalog = tmp_path / "catalog.yml"
+    catalog.write_text(
+        "templates:\n"
+        "  python:\n"
+        "    role: base\n"
+        f"    source: {template}\n"
+        "    answers:\n"
+        "      project_name: refused-probe\n"
+        "stacks:\n"
+        "  python:\n"
+        "    templates: [python]\n",
+        encoding="utf-8",
+    )
+    result = invoke(catalog, destination, "--yes", "--json")
+    assert result.exit_code == 2, result.output + result.stderr
+    payload = json_payload(result)
+    assert payload["stage"] == "stamp"
+    assert "commit" in payload["error"] or "tag" in payload["error"]
+    assert not destination.exists()
+
+
+def test_unquoted_leading_zero_ref_names_the_quoting_fix(
+    tmp_path: Path, destination: Path
+):
+    """CCC-46 papercut: YAML 1.1 reads ref: 0703106 as an octal int."""
+    template = tmp_path / "tpl"
+    template.mkdir()
+    (template / "copier.yml").write_text(
+        "project_name:\n  type: str\n  default: x\n", encoding="utf-8"
+    )
+    catalog = tmp_path / "catalog.yml"
+    catalog.write_text(
+        "templates:\n"
+        "  python:\n"
+        "    role: base\n"
+        f"    source: {template}\n"
+        "    ref: 0703106\n"
+        "stacks:\n"
+        "  python:\n"
+        "    templates: [python]\n",
+        encoding="utf-8",
+    )
+    result = invoke(catalog, destination, "--yes", "--json")
+    assert result.exit_code == 2, result.output + result.stderr
+    payload = json_payload(result)
+    assert payload["stage"] == "catalog"
+    assert "quote" in payload["error"]
