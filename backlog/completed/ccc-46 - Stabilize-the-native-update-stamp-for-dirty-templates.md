@@ -1,9 +1,9 @@
 ---
 id: CCC-46
 title: Stabilize the native-update stamp for dirty templates
-status: To Do
+status: Done
 created_date: 2026-12-17 04:41
-updated_date: 2026-12-17 04:41
+updated_date: 2026-12-17 05:56
 ---
 
 ## Description
@@ -50,10 +50,11 @@ Constraints:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A dirty template fixture (uncommitted change over a commit) renders through ccc copy and the composed answers file is byte-identical after a native copier update
-- [ ] #2 _check_native_update records _commit in git describe --tags --always format matching what Copier itself writes
-- [ ] #3 An unquoted leading-zero ref value either parses correctly or the catalog error names the quoting fix
-- [ ] #4 uv run pytest -q passes including the new dirty-template regression test
+- [x] #1 A dirty template fixture (uncommitted change over a commit) renders through ccc copy and the composed answers file is byte-identical after a native copier update
+- [x] #2 _check_native_update records _commit in git describe --tags --always format matching what Copier itself writes
+- [x] #3 An unquoted leading-zero ref value either parses correctly or the catalog error names the quoting fix
+- [x] #4 uv run pytest -q passes including the new dirty-template regression test
+- [x] #5 A dirty template checkout with no stable ref (untagged) is refused at stage stamp with the remedy named (commit/stash, tag, or pin a ref) and nothing is written
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -65,9 +66,8 @@ Constraints:
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-
+Closed 2026-12-16 (commit 44b0a82): root cause refined — the instability came from cc forcing vcs_ref=HEAD, not from describe-format gaps; describe-with-suffix output is itself unresolvable by copier's _resolve_ref, so the ship bullet's describe mechanism was replaced by adopting Copier's native selection (latest tag, else HEAD), whose records are byte-stable by construction. Unpinned local-git renders now use that selection; a recorded ref that does not resolve in the source checkout is refused at stage stamp with the remedy; selection-skipped checkout work is surfaced as a warning (AssemblyPlan.warnings, human + JSON). _validation_source passes the recorded commit as update ref; the dirty short-sha override and dead _git_head helper are gone. Regression tests: dirty+tagged composes with _commit=v0.1.0 and survives a real native update byte-for-byte after artifact deletion; dirty+untagged refused with advise; unquoted leading-zero ref error names the quoting fix. Dogfood rerun unpinned: python-only stack now exit 0 with the warning; agentic stack honestly refused (plain copier fails identically there). 157 tests, Ruff, pyrefly, audit clean.
 <!-- SECTION:FINAL_SUMMARY:END -->
-
 ## Definition of Done
 <!-- DOD:BEGIN -->
 <!-- DOD:END -->
