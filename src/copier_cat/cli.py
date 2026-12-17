@@ -511,6 +511,7 @@ def _assembly_payload(plan: Any, *, wrote: bool) -> dict[str, Any]:
         "native_updates": list(plan.update_commands),
         "stack_artifact": stack_artifact_name(plan.stack.name),
         "validation": list(plan.checks),
+        "warnings": list(plan.warnings),
         "preview": str(plan.preview) if plan.retained else None,
         "preview_cleanup": f"rm -rf {plan.preview.parent}"
         if plan.retained
@@ -589,6 +590,7 @@ def copy(
         if json_output:
             typer.echo(json.dumps(_assembly_payload(plan, wrote=write), indent=2))
         else:
+            _emit_warnings(plan.warnings)
             typer.echo(
                 f"{'Created' if write else 'Preview validated'}: {destination} "
                 f"({stack}); {len(plan.checks)} checks passed"
