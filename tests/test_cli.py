@@ -233,3 +233,23 @@ def test_mergers_human_output() -> None:
     result = runner.invoke(app, ["mergers"])
     assert result.exit_code == 0
     assert "toml" in result.output and "fallback: git-merge-file" in result.output
+
+
+def test_workflow_command_prints_the_documented_map() -> None:
+    result = runner.invoke(app, ["workflow"])
+    assert result.exit_code == 0, result.output
+    # The three verbs and the no-lock-in boundary, in one picture.
+    for marker in ("ccc copy", "ccc adopt", "copier update", "ESCAPE HATCH"):
+        assert marker in result.output, marker
+
+
+def test_workflow_doc_embeds_the_cli_map_verbatim() -> None:
+    """CCC-49: the repo doc and the in-terminal map are one rendering."""
+    from pathlib import Path
+
+    from copier_cat.cli import _WORKFLOW_MAP
+
+    doc = (Path(__file__).parent.parent / "docs" / "workflow.md").read_text(
+        encoding="utf-8"
+    )
+    assert _WORKFLOW_MAP.strip() in doc, "docs/workflow.md drifted from the CLI map"

@@ -607,6 +607,56 @@ def copy(
         _assembly_failure(error, json_output)
 
 
+_WORKFLOW_MAP = """\
+     author templates + catalog.yml
+                  |
+                  v
+     ccc stack list / ccc stack show                 (inspect)
+                  |
+        +----------+-----------+
+        v                      v
+  ccc copy DEST --stack S      ccc adopt TPL PROJECT
+  new project from a stack     existing project under a template
+        |                      |
+        | catalog -> resolve   | render -> classify -> review
+        | render each template | -> apply with per-file consent
+        | (copier's own        | -> back up .ccc-backup/ first
+        |  version selection)  | -> stamp once; a second stamp is
+        | compose disjoint +   |    refused and points at copier
+        | shared files         |
+        | validate + native    |
+        | update check         |
+        | approve -> write     |
+        v                      v
+  new project                stamped project
+  answers files +            answers file
+  <stack>.stack.yml          (.copier-answers*.yml)
+        |                      |
+        +----------+-----------+
+                   v
+     THE ESCAPE HATCH - no lock-in
+     rm <stack>.stack.yml          (copy projects only)
+     copier update --defaults -a <answers>   per template
+                   |
+                   v
+     updated project - cc never needed again
+"""
+
+_WORKFLOW_EPILOG = """\
+Copier equivalent: none — this map is cc-only orientation. The verbs it
+teaches map to native Copier: copy -> `copier copy`, adopt -> copier#2486
+(does not exist upstream), upgrade -> `copier update -a ANSWERS_FILE`.
+
+Exit codes: 0. The command is read-only: no catalog, no arguments, no writes.
+"""
+
+
+@app.command(epilog=_WORKFLOW_EPILOG)
+def workflow() -> None:
+    """Show the documented workflow: copy, adopt, and the escape hatch."""
+    typer.echo(_WORKFLOW_MAP, nl=False)
+
+
 stack_app = typer.Typer(
     help="Inspect the local template and stack catalog.", epilog=_STACK_EPILOG
 )
