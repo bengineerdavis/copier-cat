@@ -8,6 +8,11 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- `ccc` is now a real console script alongside `copier-cat` (`pyproject.toml`
+  `[project.scripts]`), making the documented built-in alias installable:
+  `uv tool install --editable <repo>` exposes both entrypoints in
+  `~/.local/bin`, and `mise run ccc-sync` (global mise task) refreshes the
+  install from the working copy in any directory.
 - The CLI verb for new-project creation is `ccc copy`; `assemble` is retired
   as a CLI verb ([decision-11](backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md),
   [CCC-37](backlog/tasks/ccc-37%20-%20Migrate-the-CLI-verb-from-assemble-to-copy.md)).

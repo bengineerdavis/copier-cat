@@ -30,6 +30,7 @@ classifiers = [
 
 [project.scripts]
 copier-cat = "copier_cat.cli:app"
+ccc = "copier_cat.cli:app"
 
 [dependency-groups]
 dev = [
