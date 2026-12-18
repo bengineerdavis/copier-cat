@@ -56,7 +56,7 @@ original ticket text and native-task mapping as audit evidence. CCC-29 is an
 independent distribution-design task outside the assembly MVP.
 
 The synthetic assembly UX evidence is preserved at commit `bf924fd` on
-[`prototype/cc-assembly-ux`](https://github.com/bengineerdavis/copier-cat/tree/prototype/cc-assembly-ux/prototype/cc-assembly-ux).
+[`prototype/cc-assembly-ux`](https://github.com/bengineerdavis/copier-cat/tree/bf924fd/prototype/cc-assembly-ux) (branch since retired to tag `evidence/cc-assembly-ux`; see [DOC-14](prototype-cc-assembly-ux.md)).
 Its README explains how to run its simulated interface and read-only smoke
 checks. It does not invoke Copier or validate a generated project; production
 behavior remains unimplemented. The older HTML/JS prototype remains on
