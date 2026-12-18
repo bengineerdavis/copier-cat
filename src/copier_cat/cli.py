@@ -703,7 +703,7 @@ _STACK_WORKFLOW_LINES: list[tuple[str, str]] = [
 _WORKFLOW_MAP = "\n".join(text for _, text in _WORKFLOW_LINES) + "\n"
 _STACK_WORKFLOW_MAP = "\n".join(text for _, text in _STACK_WORKFLOW_LINES) + "\n"
 
-_MAP_STYLES = {
+_MAP_STYLES: dict[str, dict[str, Any]] = {
     "header": {"fg": typer.colors.CYAN, "bold": True},
     "boundary": {"fg": typer.colors.YELLOW, "bold": True},
     "escape": {"fg": typer.colors.GREEN, "bold": True},
