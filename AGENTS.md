@@ -49,7 +49,8 @@ escalate conflicts, and never let a diff carry a governance change.
 - Before merging any branch: `mise run quality` passes on the merged
   result AND the branch review has a recorded disposition. Tests passing
   alone is not a merge signal. Run gates on a committed tree — gates on a
-  dirty tree prove nothing. After every push to main, check
+  dirty tree prove nothing — and unpiped: piping a gate through `tail`
+  masks its exit code. After every push to main, check
   `gh run list --limit 1` and fix any red run before further work: a red
   run means the pushed commit is broken regardless of local gates.
 - Backlog records live on the branch that created them. Before editing a
