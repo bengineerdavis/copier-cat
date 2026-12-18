@@ -1,9 +1,9 @@
 ---
-id: CCC-51
+id: CCC-52
 title: Move the workflow maps under ccc help and render them with typer colors
 status: Done
 created_date: 2026-12-18 15:57
-updated_date: 2026-12-18 16:04
+updated_date: 2026-12-18 16:07
 ---
 
 ## Description
@@ -60,6 +60,7 @@ Constraints:
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
 Closed 2026-12-18 (with the maintainer's placement correction mid-flight): the stack lifecycle map lives under ccc stack workflow (listed in ccc stack --help), not the generic help menu; the project lifecycle map lives under ccc help workflow. Maps restructured as style-tagged line data in src/copier_cat/cli.py with derived plain strings (single source; docs embeds pinned by sync tests). Colors via typer.secho: headers bold cyan, boundary bold yellow, escape bold green, shipped green, designed magenta; click strips ANSI when piped (proven by a color=True vs default invocation test). --help epilogs point at both maps. One E501 banner trimmed and the secho kwargs unpacking replaced with explicit args for pyrefly. 163 tests, all gates clean.
+Task id renumbered CCC-51 to CCC-52 (2026-12-18): CCC-51 was already claimed on another branch (prototype/cc-assembly-ux retirement) and the post-create refs audit was skipped at creation — caught by the quality gate, exactly what the retro rule added it for.
 <!-- SECTION:FINAL_SUMMARY:END -->
 ## Definition of Done
 <!-- DOD:BEGIN -->
