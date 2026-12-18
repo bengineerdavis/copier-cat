@@ -8,6 +8,13 @@ All notable changes to this project are documented here. The format follows
 
 ### Changed
 
+- The workflow maps moved under the help surface and render with typer
+  colors: `ccc help workflow` (project lifecycle) and `ccc stack workflow`
+  (stack lifecycle, listed in the stack command's help). Headers are bold
+  cyan, the workflow boundary bold yellow, the escape hatch bold green,
+  shipped stages green, designed-not-built stages magenta — and click
+  strips ANSI when output is piped. The maps remain single-source in the
+  package with docs embeds pinned by sync tests.
 - `ccc` is now a real console script alongside `copier-cat` (`pyproject.toml`
   `[project.scripts]`), making the documented built-in alias installable:
   `uv tool install --editable <repo>` exposes both entrypoints in

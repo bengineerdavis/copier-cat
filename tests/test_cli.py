@@ -235,8 +235,8 @@ def test_mergers_human_output() -> None:
     assert "toml" in result.output and "fallback: git-merge-file" in result.output
 
 
-def test_workflow_command_prints_the_documented_map() -> None:
-    result = runner.invoke(app, ["workflow"])
+def test_help_workflow_prints_the_documented_map() -> None:
+    result = runner.invoke(app, ["help", "workflow"])
     assert result.exit_code == 0, result.output
     # The three verbs, the no-lock-in boundary, and the boundary with the
     # separate stack workflow (CCC-50), in one picture.
@@ -250,7 +250,7 @@ def test_workflow_command_prints_the_documented_map() -> None:
         assert marker in result.output, marker
 
 
-def test_stack_workflow_command_prints_the_lifecycle_map() -> None:
+def test_stack_workflow_prints_the_lifecycle_map() -> None:
     result = runner.invoke(app, ["stack", "workflow"])
     assert result.exit_code == 0, result.output
     # Built stages, designed stages, and the interaction point.
@@ -262,6 +262,26 @@ def test_stack_workflow_command_prints_the_lifecycle_map() -> None:
         "ccc copy",
     ):
         assert marker in result.output, marker
+
+
+def test_help_maps_render_typer_colors_on_a_terminal_and_plain_when_piped() -> None:
+    """CCC-51: typer colors on a tty; click strips ANSI when piped."""
+    from copier_cat.cli import _WORKFLOW_LINES
+
+    assert any(style != "plain" for style, _ in _WORKFLOW_LINES), (
+        "the map carries no color structure"
+    )
+    colored = runner.invoke(app, ["help", "workflow"], color=True)
+    assert colored.exit_code == 0
+    assert "\x1b[" in colored.output, "expected ANSI escapes with color enabled"
+    plain = runner.invoke(app, ["help", "workflow"])
+    assert "\x1b[" not in plain.output, "piped output must be plain"
+
+
+def test_top_level_help_points_at_the_maps() -> None:
+    result = runner.invoke(app, ["--help"])
+    assert result.exit_code == 0
+    assert "ccc help workflow" in result.output
 
 
 def test_workflow_doc_embeds_the_cli_map_verbatim() -> None:

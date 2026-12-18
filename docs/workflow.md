@@ -1,14 +1,14 @@
 # Workflow map
 
-The documented project lifecycle in one picture. `ccc workflow` prints
+The documented project lifecycle in one picture. `ccc help workflow` prints
 this map in any directory; this page is the repo copy, kept
 byte-identical to the CLI rendering by [a sync test](../tests/test_cli.py).
 
 ```
-  ====== STACK WORKFLOW - a separate lifecycle (see: ccc stack workflow) ======
+  ===== STACK WORKFLOW - a separate lifecycle (see: ccc stack workflow) =====
   produces and maintains catalog.yml (today: hand-authored;
   stack new / stack edit are designed, not built)
-  ================ interaction point: catalog.yml ============================
+  ================ interaction point: catalog.yml ===========================
                   |
                   v
      ccc stack list / ccc stack show                 (inspect)
@@ -71,7 +71,7 @@ lifecycle consumes it.
 
 | Stage | State |
 | --- | --- |
-| copy, adopt, stack list/show, merge, mergers, workflow | Shipped |
+| copy, adopt, stack list/show, merge, mergers, help workflow | Shipped |
 | stack new / stack edit | Designed, not built — see the [stack workflow map](stack-workflow.md) |
 | upgrade | Designed, not built |
 

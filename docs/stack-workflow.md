@@ -7,7 +7,7 @@ page is the repo copy, kept byte-identical to the CLI rendering by
 
 ```
   STACK WORKFLOW LIFECYCLE - definitions, not projects
-  (the project lifecycle that consumes stacks: ccc workflow)
+  (the project lifecycle that consumes stacks: ccc help workflow)
 
   SHIPPED today:
     hand-author catalog.yml
@@ -50,7 +50,7 @@ Exactly one artifact crosses the boundary: **`catalog.yml`**.
   hand; `stack new` / `stack edit` will own that once built
   ([ROADMAP](../ROADMAP.md)).
 - The **project workflow** ([workflow](workflow.md), printable with
-  `ccc workflow`) consumes it: `ccc copy --stack NAME` resolves the named
+  `ccc help workflow`) consumes it: `ccc copy --stack NAME` resolves the named
   stack from the catalog
   ([spec C8](../spec.md)).
 

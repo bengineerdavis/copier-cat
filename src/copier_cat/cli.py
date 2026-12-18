@@ -51,7 +51,9 @@ app = typer.Typer(
         "templates (adopt), routes template-worthy fixes back upstream\n"
         "(contribute, planned), and manages template collections. Nothing\n"
         "cc produces requires cc: every command documents its copier-native\n"
-        "equivalent and leaves you with plain copier."
+        "equivalent and leaves you with plain copier.\n"
+        "Orientation maps: `ccc help workflow` (project lifecycle),\n"
+        "`ccc stack workflow` (stack definitions)."
     ),
     no_args_is_help=True,
 )
@@ -485,6 +487,8 @@ Copier equivalent: `copier copy` accepts a template source directly.
 The local catalog gives that source a reusable identity, role, ref, and
 answers without depending on another project's answers file.
 
+Lifecycle map: `ccc stack workflow`.
+
 Exit codes: 0 inspection; 2 unknown stack or catalog error.
 """
 
@@ -607,79 +611,128 @@ def copy(
         _assembly_failure(error, json_output)
 
 
-_WORKFLOW_MAP = """\
-  ====== STACK WORKFLOW - a separate lifecycle (see: ccc stack workflow) ======
-  produces and maintains catalog.yml (today: hand-authored;
-  stack new / stack edit are designed, not built)
-  ================ interaction point: catalog.yml ============================
-                  |
-                  v
-     ccc stack list / ccc stack show                 (inspect)
-                  |
-        +----------+-----------+
-        v                      v
-  ccc copy DEST --stack S      ccc adopt TPL PROJECT
-  new project from a stack     existing project under a template
-        |                      |
-        | catalog -> resolve   | render -> classify -> review
-        | render each template | -> apply with per-file consent
-        | (copier's own        | -> back up .ccc-backup/ first
-        |  version selection)  | -> stamp once; a second stamp is
-        | compose disjoint +   |    refused and points at copier
-        | shared files         |
-        | validate + native    |
-        | update check         |
-        | approve -> write     |
-        v                      v
-  new project                stamped project
-  answers files +            answers file
-  <stack>.stack.yml          (.copier-answers*.yml)
-        |                      |
-        +----------+-----------+
-                   v
-     THE ESCAPE HATCH - no lock-in
-     rm <stack>.stack.yml          (copy projects only)
-     copier update --defaults -a <answers>   per template
-                   |
-                   v
-     updated project - cc never needed again
-"""
+_WORKFLOW_LINES: list[tuple[str, str]] = [
+    (
+        "boundary",
+        "  ===== STACK WORKFLOW - a separate lifecycle (see: ccc stack workflow) =====",
+    ),
+    ("boundary", "  produces and maintains catalog.yml (today: hand-authored;"),
+    ("boundary", "  stack new / stack edit are designed, not built)"),
+    (
+        "boundary",
+        "  ================ interaction point: catalog.yml ===========================",
+    ),
+    ("plain", "                  |"),
+    ("plain", "                  v"),
+    ("verb", "     ccc stack list / ccc stack show                 (inspect)"),
+    ("plain", "                  |"),
+    ("plain", "        +----------+-----------+"),
+    ("plain", "        v                      v"),
+    ("verb", "  ccc copy DEST --stack S      ccc adopt TPL PROJECT"),
+    ("plain", "  new project from a stack     existing project under a template"),
+    ("plain", "        |                      |"),
+    ("plain", "        | catalog -> resolve   | render -> classify -> review"),
+    ("plain", "        | render each template | -> apply with per-file consent"),
+    ("plain", "        | (copier's own        | -> back up .ccc-backup/ first"),
+    ("plain", "        |  version selection)  | -> stamp once; a second stamp is"),
+    ("plain", "        | compose disjoint +   |    refused and points at copier"),
+    ("plain", "        | shared files         |"),
+    ("plain", "        | validate + native    |"),
+    ("plain", "        | update check         |"),
+    ("plain", "        | approve -> write     |"),
+    ("plain", "        v                      v"),
+    ("plain", "  new project                stamped project"),
+    ("plain", "  answers files +            answers file"),
+    ("plain", "  <stack>.stack.yml          (.copier-answers*.yml)"),
+    ("plain", "        |                      |"),
+    ("plain", "        +----------+-----------+"),
+    ("plain", "                   v"),
+    ("escape", "     THE ESCAPE HATCH - no lock-in"),
+    ("escape", "     rm <stack>.stack.yml          (copy projects only)"),
+    ("escape", "     copier update --defaults -a <answers>   per template"),
+    ("plain", "                   |"),
+    ("plain", "                   v"),
+    ("plain", "     updated project - cc never needed again"),
+]
 
-_STACK_WORKFLOW_MAP = """\
-  STACK WORKFLOW LIFECYCLE - definitions, not projects
-  (the project lifecycle that consumes stacks: ccc workflow)
+_STACK_WORKFLOW_LINES: list[tuple[str, str]] = [
+    ("header", "  STACK WORKFLOW LIFECYCLE - definitions, not projects"),
+    ("plain", "  (the project lifecycle that consumes stacks: ccc help workflow)"),
+    ("plain", ""),
+    ("shipped", "  SHIPPED today:"),
+    ("shipped", "    hand-author catalog.yml"),
+    ("shipped", "        -> ccc stack list / ccc stack show   (inspect, verify)"),
+    (
+        "shipped",
+        "        -> ccc copy DEST --stack NAME        (project workflow consumes it)",
+    ),
+    ("plain", ""),
+    ("designed", "  DESIGNED, NOT BUILT:"),
+    (
+        "designed",
+        "    ccc stack new NAME    scaffold a stack definition into the catalog",
+    ),
+    ("designed", "    ccc stack edit NAME   modify an existing definition"),
+    ("plain", ""),
+    ("plain", "  lifecycle once stack new / stack edit land:"),
+    ("plain", ""),
+    ("plain", "      ccc stack new NAME"),
+    ("plain", "            |  define members: template ids, roles, sources,"),
+    ("plain", "            |  refs, answers"),
+    ("plain", "            v"),
+    ("plain", "      ccc stack edit NAME <--------- iterate as templates evolve"),
+    ("plain", "            |                       |"),
+    ("plain", "            v                       |"),
+    ("plain", "      ccc stack list / show --------+  (verify resolution, metadata)"),
+    ("plain", "            |"),
+    ("plain", "            v"),
+    ("boundary", "      INTERACTION POINT: catalog.yml is the contract between"),
+    ("boundary", "      the two workflows - the stack workflow produces and"),
+    ("boundary", "      maintains it, the project workflow consumes it"),
+    ("plain", "            |"),
+    ("plain", "            v"),
+    ("shipped", "      ccc copy DEST --stack NAME"),
+    ("plain", ""),
+    ("plain", "  the stack artifact (<stack>.stack.yml) that ccc copy writes is a"),
+    ("plain", "  disposable record of ONE application - never a definition source;"),
+    ("plain", "  native updates never read it"),
+]
 
-  SHIPPED today:
-    hand-author catalog.yml
-        -> ccc stack list / ccc stack show   (inspect, verify)
-        -> ccc copy DEST --stack NAME        (project workflow consumes it)
+# The docs-embedded renderings: the maps' plain text, derived from the
+# structured lines so the colored and plain outputs cannot diverge.
+_WORKFLOW_MAP = "\n".join(text for _, text in _WORKFLOW_LINES) + "\n"
+_STACK_WORKFLOW_MAP = "\n".join(text for _, text in _STACK_WORKFLOW_LINES) + "\n"
 
-  DESIGNED, NOT BUILT:
-    ccc stack new NAME    scaffold a stack definition into the catalog
-    ccc stack edit NAME   modify an existing definition
+_MAP_STYLES = {
+    "header": {"fg": typer.colors.CYAN, "bold": True},
+    "boundary": {"fg": typer.colors.YELLOW, "bold": True},
+    "escape": {"fg": typer.colors.GREEN, "bold": True},
+    "verb": {"bold": True},
+    "shipped": {"fg": typer.colors.GREEN},
+    "designed": {"fg": typer.colors.MAGENTA},
+}
 
-  lifecycle once stack new / stack edit land:
 
-      ccc stack new NAME
-            |  define members: template ids, roles, sources,
-            |  refs, answers
-            v
-      ccc stack edit NAME <--------- iterate as templates evolve
-            |                       |
-            v                       |
-      ccc stack list / show --------+  (verify resolution, metadata)
-            |
-            v
-      INTERACTION POINT: catalog.yml is the contract between
-      the two workflows - the stack workflow produces and
-      maintains it, the project workflow consumes it
-            |
-            v
-      ccc copy DEST --stack NAME
+def _echo_map(lines: list[tuple[str, str]]) -> None:
+    """Render a map with typer colors; click strips ANSI when piped."""
+    for style, line in lines:
+        if style == "plain":
+            typer.echo(line)
+            continue
+        options: dict[str, Any] = _MAP_STYLES[style]
+        typer.secho(
+            line,
+            fg=options["fg"] if "fg" in options else None,
+            bold=bool(options["bold"]) if "bold" in options else False,
+        )
 
-  the stack artifact (<stack>.stack.yml) that ccc copy writes is a
-  disposable record of ONE application - never a definition source;
-  native updates never read it
+
+_WORKFLOW_EPILOG = """\
+Copier equivalent: none — this map is cc-only orientation. The verbs it
+teaches map to native Copier: copy -> `copier copy`, adopt -> copier#2486
+(does not exist upstream), upgrade -> `copier update -a ANSWERS_FILE`.
+
+Exit codes: 0. The command is read-only: no catalog, no arguments, no writes.
 """
 
 _STACK_WORKFLOW_EPILOG = """\
@@ -698,22 +751,35 @@ Exit codes: 0. The command is read-only: no catalog, no arguments, no writes.
 """
 
 
-@app.command(epilog=_WORKFLOW_EPILOG)
-def workflow() -> None:
-    """Show the documented workflow: copy, adopt, and the escape hatch."""
-    typer.echo(_WORKFLOW_MAP, nl=False)
-
-
 stack_app = typer.Typer(
     help="Inspect the local template and stack catalog.", epilog=_STACK_EPILOG
 )
 app.add_typer(stack_app, name="stack")
 
 
+help_app = typer.Typer(
+    help="Orientation maps: the documented workflows.",
+    epilog=(
+        "Copier equivalent: none — these maps are cc-only orientation. The\n"
+        "verbs they teach map to native Copier: copy -> `copier copy`,\n"
+        "adopt -> copier#2486 (does not exist upstream), upgrade ->\n"
+        "`copier update -a ANSWERS_FILE`.\n"
+        "Exit codes: 0. Read-only: no arguments, no writes."
+    ),
+)
+app.add_typer(help_app, name="help")
+
+
+@help_app.command("workflow", epilog=_WORKFLOW_EPILOG)
+def help_workflow() -> None:
+    """Show the documented project lifecycle: copy, adopt, the escape hatch."""
+    _echo_map(_WORKFLOW_LINES)
+
+
 @stack_app.command("workflow", epilog=_STACK_WORKFLOW_EPILOG)
 def stack_workflow() -> None:
     """Show the stack definition lifecycle and its interaction with projects."""
-    typer.echo(_STACK_WORKFLOW_MAP, nl=False)
+    _echo_map(_STACK_WORKFLOW_LINES)
 
 
 @stack_app.command("list")
