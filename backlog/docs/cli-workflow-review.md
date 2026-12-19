@@ -21,7 +21,7 @@ parallel agent-only product.
 ## Current status
 
 The design and prototype are exploratory, not a released CLI. The preserved
-prototype is [`prototype.py` on `prototype/cc-assembly-ux`](https://github.com/bengineerdavis/copier-cat/blob/bf924fd/prototype/cc-assembly-ux/prototype.py).
+prototype is [`prototype.py` at `bf924fd`](https://github.com/bengineerdavis/copier-cat/blob/bf924fd/prototype/cc-assembly-ux/prototype.py).
 It simulates rendering, configuration writes, downloads, and project tests.
 
 A 2026-11-14 smoke run passed 17 configured/automation cases, including init,
