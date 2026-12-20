@@ -10,6 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history of refs: the backlog audit checks task-id
+          # collisions across every branch and remote.
+          fetch-depth: 0
 
       - uses: astral-sh/setup-uv@v5
         with:
@@ -18,14 +22,15 @@ jobs:
       - name: Sync dependencies
         run: uv sync --all-groups
 
-      - name: Lint
-        run: uv run ruff check src tests
+      # The remote gate IS the local gate: prek runs the repo's own
+      # .prek.toml (ruff, format, pyrefly, tombi, file hygiene). No
+      # hand-mirrored second copy to drift — that drift is how mypy
+      # survived here after the pyrefly migration.
+      - name: Quality gates (prek)
+        run: uvx prek@0.5.5 run --all-files
 
-      - name: Format check
-        run: uv run ruff format --check src tests
-
-      - name: Type check
-        run: uv run mypy src
+      - name: Backlog audit
+        run: uv run python scripts/audit_backlog.py --refs
 
       - name: Test
         run: uv run pytest

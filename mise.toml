@@ -13,8 +13,8 @@ description = "Unit tests"
 run = "uv run pytest tests/ -x -q"
 
 [tasks.lint]
-description = "Lint and type-check (non-mutating)"
-run = "uv run ruff check src tests && uv run pyrefly check src tests && uv run scripts/audit_backlog.py --refs"
+description = "Lint and backlog audit (non-mutating)"
+run = "uv run ruff check src tests && uv run scripts/audit_backlog.py --refs"
 
 [tasks.lint-fix]
 description = "Apply lint fixes"
@@ -29,8 +29,8 @@ description = "Verify formatting and lint cleanliness"
 run = "#!/usr/bin/env bash\nset -euo pipefail\nuv run ruff format --check src tests\nuv run ruff check src tests\n"
 
 [tasks.type-check]
-description = "Mypy over src"
-run = "uv run mypy src"
+description = "Type check (pyrefly — the checker prek runs)"
+run = "uv run pyrefly check src tests"
 
 [tasks.quality]
 description = "All code-quality gates (tests, lint, format, types)"

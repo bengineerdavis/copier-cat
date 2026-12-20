@@ -38,7 +38,6 @@ dev = [
     "ruff>=0.14",
     "pyrefly>=0.5",
     "tombi>=1.5.5,<2",
-    "mypy>=1",
 ]
 
 [build-system]
