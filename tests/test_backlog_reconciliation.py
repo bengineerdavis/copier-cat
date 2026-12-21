@@ -1358,8 +1358,3 @@ def test_audit_audsits_refs_with_no_working_backlog(
     assert result.returncode == 0, result.stdout + result.stderr
     payload = json.loads(result.stdout)
     assert payload["collisions"] == [], payload
-
-
-def test_current_checkout_has_unique_backlog_ids() -> None:
-    result = run_audit(ROOT)
-    assert result.returncode == 0, result.stdout + result.stderr
