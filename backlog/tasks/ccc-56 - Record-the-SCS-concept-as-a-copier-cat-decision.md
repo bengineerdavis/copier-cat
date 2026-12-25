@@ -20,7 +20,7 @@ Ship:
 Constraints:
 
 - Record-only: no implementation here; the concrete need is a separate linked task that depends on this record and on the llocal-labs research outcome.
-- decision-5 status is proposed; record the concept, do not promote the lineage mechanism itself.
+- The new SCS decision record gets a fresh decision ID via `backlog-py decision create` with status `proposed`; the existing accepted decision-5 ("marked-region preservation is a merger provider") is a different, unrelated record — it is not reopened, overwritten, or superseded by this task.
 
 Decision record: maintainer routed SCS recording to copier-cat with the decision record as a separate task and a ROADMAP ref-link in chezmoi, 2026-12-24.
 <!-- SECTION:DESCRIPTION:END -->

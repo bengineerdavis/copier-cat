@@ -3,7 +3,9 @@ id: CCC-57
 title: Meaning-aware merge for agent-instruction files under template updates
 status: To Do
 created_date: 2026-12-25 01:19
-updated_date: 2026-12-25 01:19
+updated_date: 2026-12-25 04:53
+dependencies:
+- CCC-56
 ---
 
 ## Description
@@ -28,7 +30,9 @@ Decision record: routed here by the maintainer from the DOT-494 grilling, 2026-1
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 The design exists, consumes the CCC-56 record and the llocal-labs research outcome, and names the merge primitives it needs
-- [ ] #2 A first implementation path is scoped in this repo's flow
+- [ ] #2 The design states the boundary between semantic conflicts the merge resolves itself and those it surfaces to a human, with the rationale for each side
+- [ ] #3 The design states how project-specific adjustments stamped from a common parent survive a parent-template update
+- [ ] #4 A first implementation path is scoped in this repo's flow
 <!-- AC:END -->
 
 ## Implementation Notes
