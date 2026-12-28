@@ -1,11 +1,11 @@
 ---
-id: CCC-56
+id: CCC-60
 title: Apply a stack to an existing project with adopt --stack
 status: To Do
 created_date: 2026-12-22 06:27
 dependencies:
-- CCC-54
-- CCC-55
+- CCC-58
+- CCC-59
 - CCC-47
 labels:
 - adopt
@@ -52,7 +52,7 @@ Reproduction (2026-12-21, copier-cat main 54f4d95, agentic-project-template HEAD
   git clone ~/code/personal/templates/copier-cat "$S/cc" && cd "$S/cc"
   uv run --project <copier-cat> copier-cat adopt --stack agentic-python .
 Observed: 'No such option: --stack'.
-Blocked by: CCC-54 (adopt's exit status is untrustworthy), CCC-55 (overlay adopt needs answer reuse), CCC-47 (dirty-template stamps). CCC-44 (upgrade) follows this task.
+Blocked by: CCC-58 (adopt's exit status is untrustworthy), CCC-59 (overlay adopt needs answer reuse), CCC-47 (dirty-template stamps). CCC-44 (upgrade) follows this task.
 Not verified: catalog location for a stack applied to an existing project; behaviour when the project has local edits to shared files.
 Suggested skills: tdd, codebase-design, grilling (for the open catalog question before building).
 Handoff: every claim above was true on 2026-12-21 and may have moved; re-run the reproduction before acting. Source: copier-cat session applying the template stack to copier-cat itself (dogfood); full context in this task and its references, not in chat.

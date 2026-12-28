@@ -1,5 +1,5 @@
 ---
-id: CCC-55
+id: CCC-59
 title: Reuse a project's existing answers when adopting another template
 status: To Do
 created_date: 2026-12-22 06:27

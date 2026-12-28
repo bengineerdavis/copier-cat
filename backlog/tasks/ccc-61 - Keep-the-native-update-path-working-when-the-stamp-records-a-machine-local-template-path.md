@@ -1,5 +1,5 @@
 ---
-id: CCC-57
+id: CCC-61
 title: Keep the native update path working when the stamp records a machine-local
   template path
 status: To Do

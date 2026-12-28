@@ -1,5 +1,5 @@
 ---
-id: CCC-54
+id: CCC-58
 title: Diagnose adopt exiting 1 after a fully reported, rejected-only run
 status: To Do
 created_date: 2026-12-22 06:27
