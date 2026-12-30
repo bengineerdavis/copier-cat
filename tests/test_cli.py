@@ -26,6 +26,20 @@ def test_every_command_documents_its_copier_equivalent() -> None:
         assert result.exit_code == 0, name
         assert "Copier equivalent:" in result.output, name
         assert "Exit codes:" in result.output, name
+    # Sub-app commands (stack, help) carry the same contract — CCC-53's
+    # gate hole: moving a command under a group hid it from this walk.
+    for group_info in app.registered_groups:
+        group_name = group_info.name or ""
+        sub_app = group_info.typer_instance
+        if sub_app is None:
+            continue
+        for command in sub_app.registered_commands:
+            assert command.callback is not None
+            name = command.name or command.callback.__name__.replace("_", "-")
+            result = runner.invoke(app, [group_name, name, "--help"])
+            assert result.exit_code == 0, f"{group_name} {name}"
+            assert "Copier equivalent:" in result.output, f"{group_name} {name}"
+            assert "Exit codes:" in result.output, f"{group_name} {name}"
 
 
 def test_top_level_help_carries_the_graduation_promise() -> None:
@@ -265,7 +279,8 @@ def test_stack_workflow_prints_the_lifecycle_map() -> None:
 
 
 def test_help_maps_render_typer_colors_on_a_terminal_and_plain_when_piped() -> None:
-    """CCC-51: typer colors on a tty; click strips ANSI when piped."""
+    """CCC-52 (archived): maps render typer colors on a tty; click strips
+    ANSI when piped."""
     from copier_cat.cli import _WORKFLOW_LINES
 
     assert any(style != "plain" for style, _ in _WORKFLOW_LINES), (

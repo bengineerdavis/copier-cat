@@ -66,7 +66,7 @@ Accepted in grill round 1 (2026-11-08) and carried into the design:
 ## Where the findings fed
 
 - The answers-file stamp contract and the disposable stack artifact:
-  [spec C8](../spec.md), [decision-14](decision-14%20-%20Composing-stamps-Copier-s-native-version-selection-and-refuses-unresolvable-stamps.md),
+  [spec C8](../../spec.md), [decision-14](../decisions/decision-14%20-%20Composing-stamps-Copier-s-native-version-selection-and-refuses-unresolvable-stamps.md),
   CCC-25.
 - The adopt-centered extension model and its open verb-dilution question:
   [draft-4](../drafts/draft-4%20-%20Composition-and-phone-home-CLI-prototype.md)

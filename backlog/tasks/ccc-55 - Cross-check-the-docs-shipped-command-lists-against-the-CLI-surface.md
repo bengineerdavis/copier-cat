@@ -8,6 +8,7 @@ created_date: 2026-12-21 03:01
 ## Description
 
 <!-- SECTION:DESCRIPTION:BEGIN -->
+
 The `ccc` built-in alias was documented in docs/copier-cat-vs-copier.md long
 before it existed as an executable; the gap surfaced only when the global
 install test ran the documented command (2026-12-17). The docs' "Shipped
@@ -19,7 +20,7 @@ Ship:
 - A test that parses the shipped-command lists from the docs that declare
   them (docs/copier-cat-vs-copier.md, docs/workflow.md status table,
   docs/stack-workflow.md) and asserts each named command exists in the CLI
-  surface (`ccc --help` / `stack --help` output) — and that the CLI's
+  surface (`ccc --help` / `ccc stack --help` output) — and that the CLI's
   commands are not claimed as designed-not-built anywhere.
 
 Constraints:
@@ -27,10 +28,13 @@ Constraints:
 - The docs remain the source of truth for intent; the test only catches
   contradiction, not omission of undocumented commands.
 - Failure messages name the doc file and the drifting command.
+
 <!-- SECTION:DESCRIPTION:END -->
 
 ## Acceptance Criteria
+
 <!-- AC:BEGIN -->
+
 <!-- AC:END -->
 
 ## Implementation Notes
@@ -46,5 +50,7 @@ Constraints:
 <!-- SECTION:FINAL_SUMMARY:END -->
 
 ## Definition of Done
+
 <!-- DOD:BEGIN -->
+
 <!-- DOD:END -->

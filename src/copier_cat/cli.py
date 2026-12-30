@@ -492,6 +492,23 @@ Lifecycle map: `ccc stack workflow`.
 Exit codes: 0 inspection; 2 unknown stack or catalog error.
 """
 
+_STACK_LIST_EPILOG = """\
+Copier equivalent: none — Copier has no named-stack catalog. Listing the
+catalog's stacks and their member templates is cc-only state.
+
+Exit codes: 0. The command is read-only: no arguments, no writes.
+"""
+
+_STACK_SHOW_EPILOG = """\
+Copier equivalent: none — `copier copy` takes one template source and has
+no named composition to inspect. Showing a stack's resolved member order,
+roles, refs, and answers is cc-only state.
+
+Exit codes: 0 show; 2 unknown stack or unreadable catalog.
+
+Lifecycle map: `ccc stack workflow`.
+"""
+
 
 def _assembly_failure(error: AssemblyError, json_output: bool) -> None:
     if json_output:
@@ -742,14 +759,6 @@ definition lifecycle; Copier has no stack concept.
 Exit codes: 0. The command is read-only: no arguments, no writes.
 """
 
-_WORKFLOW_EPILOG = """\
-Copier equivalent: none — this map is cc-only orientation. The verbs it
-teaches map to native Copier: copy -> `copier copy`, adopt -> copier#2486
-(does not exist upstream), upgrade -> `copier update -a ANSWERS_FILE`.
-
-Exit codes: 0. The command is read-only: no catalog, no arguments, no writes.
-"""
-
 
 stack_app = typer.Typer(
     help="Inspect the local template and stack catalog.", epilog=_STACK_EPILOG
@@ -782,8 +791,10 @@ def stack_workflow() -> None:
     _echo_map(_STACK_WORKFLOW_LINES)
 
 
-@stack_app.command("list")
-def stack_list(catalog: Path = typer.Option(Path("catalog.yml"), "--catalog")) -> None:
+@stack_app.command("list", epilog=_STACK_LIST_EPILOG)
+def stack_list(
+    catalog: Path = typer.Option(Path("catalog.yml"), "--catalog"),
+) -> None:
     """List named stacks in the local catalog."""
     import yaml
 
@@ -795,7 +806,7 @@ def stack_list(catalog: Path = typer.Option(Path("catalog.yml"), "--catalog")) -
         _fail(f"catalog: {error}")
 
 
-@stack_app.command("show")
+@stack_app.command("show", epilog=_STACK_SHOW_EPILOG)
 def stack_show(
     name: str = typer.Argument(..., help="Named stack to inspect"),
     catalog: Path = typer.Option(Path("catalog.yml"), "--catalog"),
