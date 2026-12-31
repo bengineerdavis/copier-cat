@@ -1,0 +1,40 @@
+schemas/overlay.schema.json
+  s_b040f214f96725::t_2595b8ae3a6939 1-89
+schemas/examples/subtemplate/invalid-missing-template-root.yaml
+  s_b040f214f96725::t_2595b8ae3a6939 1-13
+ROADMAP.md
+  s_b040f214f96725::t_49e94ff02b5cc9 90-92,136-138
+"backlog/tasks/ccc-73 - Integrate-alint-structure-validation-into-copier-cat-and-every-project-and-meta-template.md"
+  s_b040f214f96725::t_ee4ee9799dd017 1-53
+"backlog/tasks/ccc-74 - Evaluate-whether-templates-may-customize-generated-output-types.md"
+  s_b040f214f96725::t_ee4ee9799dd017 1-48
+"backlog/tasks/ccc-72 - Scope-native-YAML-TOML-JSON-Schema-migration-and-merge-plan.md"
+  s_b040f214f96725::t_60da3b83443502 1-50
+docs/project-types.md
+  s_b040f214f96725::t_97e4cd358ac225 168
+  s_b040f214f96725::t_7971088d447e10 138-149,152,165-166,169-172
+schemas/examples/subproject/invalid-template-root.yaml
+  s_b040f214f96725::t_2595b8ae3a6939 1-13
+schemas/defs.schema.json
+  s_b040f214f96725::t_2595b8ae3a6939 109-276
+schemas/subproject.schema.json
+  s_b040f214f96725::t_2595b8ae3a6939 1-39
+schemas/subtemplate.schema.json
+  s_b040f214f96725::t_2595b8ae3a6939 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4f28dfa8d4bae045ddbec0a5327fdec86f49c514",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
