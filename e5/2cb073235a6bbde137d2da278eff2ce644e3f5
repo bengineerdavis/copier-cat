@@ -1,0 +1,22 @@
+docs/project-types.md
+  s_b040f214f96725::t_0efd5db031a78a 56-73,76-78,80-83,85-89,99,108-114
+  s_b040f214f96725::t_6d5eb8e37ef26b 115
+GLOSSARY.md
+  s_b040f214f96725::t_05a846db939e6d 98-100
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e52cb073235a6bbde137d2da278eff2ce644e3f5",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
