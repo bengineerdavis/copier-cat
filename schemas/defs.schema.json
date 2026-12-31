@@ -106,6 +106,174 @@
         "subtemplate"
       ],
       "description": "Output type of a rendered project. 'subproject': an ordinary generated project. 'subtemplate': a subproject that is itself a project template (a template repository is also a project). A metatemplate is a template kind whose product is a subtemplate; it is not an output type."
+    },
+    "manifest": {
+      "type": "object",
+      "required": [
+        "path",
+        "format",
+        "purpose"
+      ],
+      "additionalProperties": false,
+      "description": "One project-root declaration file and the role it fills.",
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path relative to the project root."
+        },
+        "format": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Adapter name for this manifest, for example toml, json, yaml, or text. A format without a registered adapter is still validated by presence and path."
+        },
+        "purpose": {
+          "enum": [
+            "project",
+            "dependencies",
+            "template",
+            "lock"
+          ],
+          "description": "project: main project declaration. dependencies: separate dependency declaration file. template: a subtemplate's template declaration. lock: resolved dependency lock file."
+        }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "required": [
+        "name",
+        "constraint",
+        "scope",
+        "manifest"
+      ],
+      "additionalProperties": false,
+      "description": "One normalized external requirement.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Dependency name."
+        },
+        "constraint": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Version range or requirement text; null when unconstrained."
+        },
+        "scope": {
+          "enum": [
+            "runtime",
+            "development",
+            "build",
+            "system"
+          ],
+          "description": "When the dependency is needed."
+        },
+        "manifest": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path of the manifest that declares this dependency."
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "description": "Universal project floor shared by subproject and subtemplate output objects, language-agnostic and runner-neutral. concrete schemas add the type-specific deltas and close the object with unevaluatedProperties: false.",
+      "required": [
+        "type",
+        "name",
+        "root",
+        "vcs",
+        "readme",
+        "docs",
+        "license",
+        "manifests",
+        "dependencies",
+        "structure_rules",
+        "provenance"
+      ],
+      "properties": {
+        "type": {
+          "$ref": "defs.schema.json#/$defs/projectType",
+          "description": "Output type: subproject or subtemplate."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable project identity, matching the root directory identity."
+        },
+        "root": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Project directory; the project boundary and VCS repository root."
+        },
+        "vcs": {
+          "type": "object",
+          "required": [
+            "kind",
+            "root"
+          ],
+          "additionalProperties": false,
+          "description": "Version control present for the project.",
+          "properties": {
+            "kind": {
+              "enum": [
+                "git"
+              ],
+              "description": "VCS implementation. git is required."
+            },
+            "root": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Repository root path, equal to the project root."
+            }
+          }
+        },
+        "readme": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path to README.md at the project root. Minimum documentation: explains what the project is, what was generated, and how to start."
+        },
+        "docs": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path to the documentation directory, default docs/ and separate from README.md. The structure rules decide what must be inside."
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path to LICENSE at the project root. States license terms or an explicit 'All rights reserved' notice."
+        },
+        "manifests": {
+          "type": "array",
+          "description": "Project-root declaration files by role. May be empty for a language-agnostic plain project; language bases require entries through their structure rules.",
+          "items": {
+            "$ref": "#/$defs/manifest"
+          }
+        },
+        "dependencies": {
+          "type": "array",
+          "description": "Normalized external requirements with scope, constraint, and declaring manifest. May be empty when there are none or when no adapter exists for a manifest format.",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
+        },
+        "structure_rules": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path to the expected-structure contract, for example .alint.yml. Validation runs these rules against the output."
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Paths to the records of template identity, resolved versions, and answers that produced the project; one per applied member."
+        }
+      }
     }
   }
 }

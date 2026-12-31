@@ -135,10 +135,21 @@ next consumer how to stamp it and what output type it makes. For an overlay,
 the contribution object states its purpose, targets, files/tasks, and structure
 rules; it has no project identity of its own.
 
-### Typed output object
+### Output schemas
+
+The typed objects live in `schemas/`:
+
+- `schemas/subproject.schema.json` — the universal project floor; excludes
+  `template_root` and template-purpose manifests.
+- `schemas/subtemplate.schema.json` — the universal project floor plus
+  `template_root` and a manifest with `purpose: template`; excludes
+  `type: subproject`.
+- `schemas/overlay.schema.json` — `type: overlay`, `purpose`, `applies_to`, at
+  least one of `files` or `tasks`, `structure_rules`, and `provenance`; excludes
+  project identity, root, VCS, README, docs, and LICENSE.
 
 ```text
-ProjectOutput
+ProjectOutput (common floor)
   type:            subproject | subtemplate
   name:            string
   root:            path
@@ -150,15 +161,15 @@ ProjectOutput
   dependencies:    [Dependency, ...]
   structure_rules: path
   provenance:      [path, ...]
-  template_root:   path              # subtemplates only
+
+Subtemplate adds:  template_root: path
 ```
 
-For a subtemplate, `manifests` must include an entry with `purpose: template`
-and `template_root` is required. For a subproject, `template_root` is absent.
-
-Overlay contributions use their own typed object: `type` (`overlay`), `purpose`,
-`applies_to`, at least one of `files` or `tasks`, `structure_rules`, and
-`provenance`.
+**Extension rule:** the three output schemas are closed (`unevaluatedProperties: false`). Template-specific requirements extend through the template's
+manifest fields and alint structure rules, not by adding arbitrary fields to the
+output object. If a new common field is needed later, add it once to the shared
+project definition in `defs.schema.json`. Custom output types are deferred
+(CCC-74, with fixed types as the safe default).
 
 Validation compares the declared template/stack output type with this object
 and runs the template's alint rules. A mismatch fails loudly; copier-cat never

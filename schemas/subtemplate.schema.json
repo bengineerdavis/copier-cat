@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bengineerdavis/copier-cat/schemas/subtemplate.schema.json",
+  "title": "Subtemplate",
+  "description": "Validated output object for a subtemplate: a project that is itself a project template and produces subprojects. Carries the universal project floor plus its template contract: a template-purpose manifest and template_root.",
+  "$ref": "defs.schema.json#/$defs/project",
+  "allOf": [
+    {
+      "properties": {
+        "type": {
+          "const": "subtemplate"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    {
+      "properties": {
+        "manifests": {
+          "contains": {
+            "required": [
+              "purpose"
+            ],
+            "properties": {
+              "purpose": {
+                "const": "template"
+              }
+            }
+          },
+          "description": "A subtemplate must declare its template contract through a manifest with purpose template."
+        }
+      },
+      "required": [
+        "manifests"
+      ]
+    },
+    {
+      "properties": {
+        "template_root": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Path to the subtemplate's template content root. Required for subtemplate; absent for subproject."
+        }
+      },
+      "required": [
+        "template_root"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

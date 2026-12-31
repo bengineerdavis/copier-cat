@@ -87,6 +87,9 @@ a specific command is named.
   host adapters follow the CLI contract; they do not own composition.
 - Verify independent native updates. Add stack-wide forward-update orchestration
   only after real ordering and attribution evidence.
+- Integrate alint structure validation: every project template and metatemplate
+  ships expected-structure rules, and ccc validates rendered output against them
+  without controlling user content (CCC-73, high priority).
 - Later: language-independent overlay deduction, standalone template generation,
   agent-assisted adaptation, and template collections. These are not hidden in
   the first assembly slice.
@@ -130,6 +133,9 @@ Not committed to a phase; revisit in this order when their dependencies land.
   subtemplates (CCC-69).
 - Multiple meta-templates in one subtemplate stack; currently capped at one
   (CCC-70, low priority).
+- Evaluate whether templates may customize generated output types; fixed
+  subproject, subtemplate, and overlay types are the current default (CCC-74,
+  low priority).
 - Specialization overlays that transform a given base and declare base
   dependencies (CCC-71, low priority; deferred until current project templates
   and metatemplates are in use).

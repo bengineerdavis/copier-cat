@@ -1,0 +1,13 @@
+# MUST FAIL: subproject has no template_root
+type: subproject
+name: mytool
+root: /home/you/code/mytool
+vcs: {kind: git, root: /home/you/code/mytool}
+readme: README.md
+docs: docs/
+license: LICENSE
+manifests: []
+dependencies: []
+structure_rules: .alint.yml
+provenance: [.copier-answers.python-template.yml]
+template_root: template/

@@ -1,0 +1,13 @@
+# MUST FAIL: subtemplate needs template_root
+type: subtemplate
+name: rust-cli-template
+root: /home/you/code/rust-cli-template
+vcs: {kind: git, root: /home/you/code/rust-cli-template}
+readme: README.md
+docs: docs/
+license: LICENSE
+manifests:
+  - {path: copier.yml, format: yaml, purpose: template}
+dependencies: []
+structure_rules: .alint.yml
+provenance: [.copier-answers.template-forge.yml]

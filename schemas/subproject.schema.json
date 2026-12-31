@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bengineerdavis/copier-cat/schemas/subproject.schema.json",
+  "title": "Subproject",
+  "description": "Validated output object for a subproject. Carries the universal project floor. Excludes template_root and template-purpose manifests, which belong only to a subtemplate.",
+  "$ref": "defs.schema.json#/$defs/project",
+  "allOf": [
+    {
+      "properties": {
+        "type": {
+          "const": "subproject"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    {
+      "properties": {
+        "manifests": {
+          "not": {
+            "contains": {
+              "required": [
+                "purpose"
+              ],
+              "properties": {
+                "purpose": {
+                  "const": "template"
+                }
+              }
+            }
+          },
+          "description": "A subproject may not declare a template-purpose manifest; that belongs to a subtemplate."
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

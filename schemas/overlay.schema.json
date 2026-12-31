@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/bengineerdavis/copier-cat/schemas/overlay-contribution.schema.json",
-  "title": "Overlay contribution",
+  "$id": "https://github.com/bengineerdavis/copier-cat/schemas/overlay.schema.json",
+  "title": "Overlay",
   "description": "The typed validation object for what an overlay adds to a target project. An overlay is not a project: it has no root, VCS, README, or project identity of its own. It contributes files and/or tasks scoped to one purpose or responsibility, and never changes the target's output type.",
   "type": "object",
   "required": [
@@ -23,7 +23,11 @@
       "description": "The purpose or responsibility this overlay owns, for example docs, ci, or agentic tooling."
     },
     "applies_to": {
-      "enum": ["subproject", "subtemplate", "any"],
+      "enum": [
+        "subproject",
+        "subtemplate",
+        "any"
+      ],
       "description": "Which target project types this overlay can attach to."
     },
     "files": {
@@ -62,7 +66,9 @@
   },
   "anyOf": [
     {
-      "required": ["files"],
+      "required": [
+        "files"
+      ],
       "properties": {
         "files": {
           "minItems": 1
@@ -70,7 +76,9 @@
       }
     },
     {
-      "required": ["tasks"],
+      "required": [
+        "tasks"
+      ],
       "properties": {
         "tasks": {
           "minItems": 1
