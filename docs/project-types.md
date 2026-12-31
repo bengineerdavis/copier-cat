@@ -57,15 +57,17 @@ Every generated (sub)project must validate as a single typed object. The
 universal floor is language-agnostic; language-specific bases add their own
 manifests and layout through structure rules.
 
-| Attribute         | Requirement                                       | Tool-neutral meaning                                                                      |
-| ----------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `type`            | `subproject` or `subtemplate`                     | Declared by the producing template/stack and confirmed on the rendered output             |
-| `name`            | stable project identity                           | Matches the root directory identity                                                       |
-| `root`            | one project directory                             | The project boundary, also a VCS repository root                                          |
-| `vcs`             | version control present                           | Git is required; the repository is the project's history anchor                           |
-| `readme`          | `README.md` at the project root                   | Minimum documentation: explains what the project is, what was generated, and how to start |
-| `structure_rules` | expected-structure contract, e.g. `.alint.yml`    | Every template ships rules for what its output must contain; validation runs them         |
-| `provenance`      | template identity, resolved versions, and answers | Makes the project updatable without copier-cat; one record per applied member             |
+| Attribute         | Requirement                                       | Tool-neutral meaning                                                                                     |
+| ----------------- | ------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `type`            | `subproject` or `subtemplate`                     | Declared by the producing template/stack and confirmed on the rendered output                            |
+| `name`            | stable project identity                           | Matches the root directory identity                                                                      |
+| `root`            | one project directory                             | The project boundary, also a VCS repository root                                                         |
+| `vcs`             | version control present                           | Git is required; the repository is the project's history anchor                                          |
+| `readme`          | `README.md` at the project root                   | Minimum documentation: explains what the project is, what was generated, and how to start                |
+| `docs`            | `docs/` directory at the project root             | Documentation home separate from the README; may be overridden only by an explicit `docs` path attribute |
+| `license`         | `LICENSE` file at the project root                | States the license terms or an explicit "All rights reserved" notice                                     |
+| `structure_rules` | expected-structure contract, e.g. `.alint.yml`    | Every template ships rules for what its output must contain; validation runs them                        |
+| `provenance`      | template identity, resolved versions, and answers | Makes the project updatable without copier-cat; one record per applied member                            |
 
 A **manifest** is not universal: each base template's structure rules name and
 require one when its ecosystem has one (`pyproject.toml`, `package.json`, or for
@@ -73,20 +75,37 @@ a subtemplate `copier.yml`). Language bases own their manifests; the
 language-agnostic floor owns only the attributes above.
 
 A minimal subproject example (base `python-project-template`): root directory,
-`README.md`, `pyproject.toml` required by its structure rules, `.alint.yml`,
-`.copier-answers.python-template.yml`, git repository, source and tests as
-required by that template's alint rules.
+`README.md`, `docs/`, `LICENSE`, `pyproject.toml` required by its structure
+rules, `.alint.yml`, `.copier-answers.python-template.yml`, git repository,
+source and tests as required by that template's alint rules.
 
 A minimal subtemplate example (metatemplate output): root directory,
-`README.md`, generated `copier.yml` template declaration, template source tree
-(`template/` or `_subdirectory` root), generated `.alint.yml` rules for the
-future subproject, and the metatemplate's answers/provenance record.
+`README.md`, `docs/`, `LICENSE`, generated `copier.yml` template declaration,
+template source tree (`template/` or `_subdirectory` root), generated
+`.alint.yml` rules for the future subproject, and the metatemplate's
+answers/provenance record.
 
-**Conditional, not universal:** a `LICENSE` file is required when a project is
-shared or open source; private local projects may omit it. `.gitignore` and
-language manifests are supplied by the base template's structure rules.
-CONTRIBUTING, CODE_OF_CONDUCT, and CITATION are public-project community files,
-not minimum requirements.
+`.gitignore` and language manifests are supplied by the base template's
+structure rules. CONTRIBUTING, CODE_OF_CONDUCT, and CITATION are public-project
+community files, not minimum requirements.
+
+### What a consumer needs
+
+A user consuming a generated project or template they did not create needs to
+answer five questions from the output itself:
+
+| Consumer question                                     | Where the output answers it                                                                                                              |
+| ----------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| What is this, and how do I start?                     | `README.md` names the project, what generated it, what to review first, and the quick-start pointer                                      |
+| Where are the deeper docs?                            | `docs/` directory; the template's expected-structure rules decide what must be inside                                                    |
+| May I use, change, or share it?                       | `LICENSE` states the license or "All rights reserved"                                                                                    |
+| What made it, and how do I update it?                 | `provenance` records the template identity, versions, and answers; native answers files give the update path                             |
+| How do I check it is intact and what does it require? | `structure_rules` (alint) define and validate expected structure; a subtemplate also declares its template contract so it can be stamped |
+
+For a subtemplate, the template contract and its README/docs must also tell the
+next consumer how to stamp it and what output type it makes. For an overlay,
+the contribution object states its purpose, targets, files/tasks, and structure
+rules; it has no project identity of its own.
 
 ### Typed output object
 
@@ -97,6 +116,8 @@ ProjectOutput
   root:            path
   vcs:             { kind: git, root: path }
   readme:          path
+  docs:            path
+  license:         path
   structure_rules: path
   provenance:      [path, ...]
 ```
@@ -108,8 +129,9 @@ reclassifies a result silently.
 Research basis: GitHub's repository best-practices page recommends a README for
 every repository and lists license and community files alongside it. The
 OpenSSF OSPS Baseline requires documentation and a license at maturity.
-Practitioner repository standards add `.gitignore`. Rejected as universal:
-manifest (language-specific), license (conditional on sharing), `.gitignore`
+Practitioner repository standards add `.gitignore`. LICENSE is required here
+even for private projects: an explicit "All rights reserved" notice is the
+minimum. Rejected as universal: manifest (language-specific), `.gitignore`
 (ecosystem-specific; template rules), CONTRIBUTING/CODE_OF_CONDUCT/CITATION
 (public-project extras).
 
