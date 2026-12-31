@@ -15,20 +15,20 @@ The authoritative shipped-versus-planned surface. Documentation links here
 rather than inventing its own status claims; inline status belongs only where
 a specific command is named.
 
-| Command or capability | Status |
-| --- | --- |
-| `ccc merge`, `ccc mergers` | Shipped |
-| `ccc adopt` | Shipped (single template) |
-| `ccc copy` | Shipped (single-member named stacks); refuses existing destinations and points at adopt ([decision-11](backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md), [CCC-37](backlog/tasks/ccc-37%20-%20Migrate-the-CLI-verb-from-assemble-to-copy.md)) |
-| `ccc stack list`, `ccc stack show` | Shipped |
-| `ccc upgrade` | **Designed, not built** |
-| `ccc stack new`, `ccc stack edit` | **Designed, not built** |
-| Multi-member stack composition | Shipped ([CCC-25](backlog/completed/ccc-25%20-%20Compose-the-independent-agentic-overlay.md)) |
-| Stack specification and protocol | Draft, unverified — [specification](docs/stack-specification.md), [protocol](docs/stack-protocol.md) |
-| No-lock-in boundary promises | Requirements under test ([CCC-38](backlog/tasks/ccc-38%20-%20Prove-the-no-lock-in-boundary-on-dummy-projects.md)) |
-| Idempotent re-runs | Principle, not yet enforced by tests ([CCC-35 on the idempotency branch](https://github.com/bengineerdavis/copier-cat/blob/docs/idempotency-immutability-principle/backlog/tasks/ccc-35%20-%20Test-that-repeated-operations-converge.md)) |
-| Reset, backup, quarantine, restore | Requirements being specified ([CCC-34 on the idempotency branch](https://github.com/bengineerdavis/copier-cat/blob/docs/idempotency-immutability-principle/backlog/tasks/ccc-34%20-%20Specify-reset-with-restorable-backup-and-quarantine.md)) |
-| `ccc contribute` | Designed, not built (Phase 3) |
+| Command or capability              | Status                                                                                                                                                                                                                                                                                                |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ccc merge`, `ccc mergers`         | Shipped                                                                                                                                                                                                                                                                                               |
+| `ccc adopt`                        | Shipped (single template)                                                                                                                                                                                                                                                                             |
+| `ccc copy`                         | Shipped (single-member named stacks); refuses existing destinations and points at adopt ([decision-11](backlog/decisions/decision-11%20-%20Copy-names-new-project-creation-assemble-is-retired-as-a-CLI-verb.md), [CCC-37](backlog/tasks/ccc-37%20-%20Migrate-the-CLI-verb-from-assemble-to-copy.md)) |
+| `ccc stack list`, `ccc stack show` | Shipped                                                                                                                                                                                                                                                                                               |
+| `ccc upgrade`                      | **Designed, not built**                                                                                                                                                                                                                                                                               |
+| `ccc stack new`, `ccc stack edit`  | **Designed, not built**                                                                                                                                                                                                                                                                               |
+| Multi-member stack composition     | Shipped ([CCC-25](backlog/completed/ccc-25%20-%20Compose-the-independent-agentic-overlay.md))                                                                                                                                                                                                         |
+| Stack specification and protocol   | Draft, unverified — [specification](docs/stack-specification.md), [protocol](docs/stack-protocol.md)                                                                                                                                                                                                  |
+| No-lock-in boundary promises       | Requirements under test ([CCC-38](backlog/tasks/ccc-38%20-%20Prove-the-no-lock-in-boundary-on-dummy-projects.md))                                                                                                                                                                                     |
+| Idempotent re-runs                 | Principle, not yet enforced by tests ([CCC-35 on the idempotency branch](https://github.com/bengineerdavis/copier-cat/blob/docs/idempotency-immutability-principle/backlog/tasks/ccc-35%20-%20Test-that-repeated-operations-converge.md))                                                             |
+| Reset, backup, quarantine, restore | Requirements being specified ([CCC-34 on the idempotency branch](https://github.com/bengineerdavis/copier-cat/blob/docs/idempotency-immutability-principle/backlog/tasks/ccc-34%20-%20Specify-reset-with-restorable-backup-and-quarantine.md))                                                        |
+| `ccc contribute`                   | Designed, not built (Phase 3)                                                                                                                                                                                                                                                                         |
 
 ## Phase 0 — Ground and design (complete)
 
@@ -115,3 +115,22 @@ a specific command is named.
 ## Phase 5 — templating templates (C4)
 
 - `new-template` scaffolding with house conventions pre-wired.
+
+## Future considerations
+
+Not committed to a phase; revisit in this order when their dependencies land.
+
+- Receipt retention and progressive thinning in app settings (CCC-65).
+- VCS-backed app-state sync with a selectable git or jujutsu backend, plus a
+  state index for saving and reverting renders (CCC-66).
+- Versioned app-state layout with migrations and one subdirectory per rendered
+  entity (CCC-67).
+- Preflight checks for the rendering engine and git (CCC-68).
+- A plain starter template and git-repository seeding for new subprojects and
+  subtemplates (CCC-69).
+- Multiple meta-templates in one subtemplate stack; currently capped at one
+  (CCC-70, low priority).
+- Shareable composition rule sets: define a rule once and apply it across
+  stacks (distant roadmap item).
+- Undoing a promoted release: out of scope for copier-cat for now, left to the
+  project's own version control as a draft for future consideration.

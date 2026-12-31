@@ -1,0 +1,34 @@
+schema_version: 1
+id: 01JH5N6P7Q8R9S0T1V2W3X4Y5Z
+copier_cat_version: 0.4.0
+runner_versions:
+  copier: 9.19.1
+operation: copy
+created_at: '2027-01-06T15:10:00Z'
+status: applied
+target:
+  kind: subtemplate
+  path: /home/you/code/rust-cli-template
+stack:
+  name: template-factory
+  produces: subtemplate
+members:
+- id: template-forge
+  source: gh:you/template-forge
+  requested_ref: v0.4.0
+  resolved:
+    commit: 5e6f7a8b
+  role: base
+  produces: subtemplate
+  answers:
+    template_name: rust-cli-template
+    language: rust
+  status: applied
+- id: ci-overlay
+  source: ../ci-overlay
+  resolved:
+    content_digest: sha256:9f8e11aa
+  role: overlay
+  produces: subproject
+  answers: {}
+  status: applied

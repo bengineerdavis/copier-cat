@@ -1,0 +1,55 @@
+# MUST FAIL: a 'selected' outcome must name the winner
+schema_version: 1
+id: 01JH2K8Q4M3V9X7T5R1N6B2C0D
+copier_cat_version: 0.4.0
+runner_versions:
+  copier: 9.19.1
+operation: copy
+created_at: '2026-12-31T14:02:00Z'
+status: applied
+target:
+  kind: subproject
+  path: /home/you/code/mytool
+stack:
+  name: python-service
+  produces: subproject
+  definition_digest: sha256:3b9a11
+members:
+- id: python-base
+  source: gh:you/python-base-template
+  requested_ref: v2.3.1
+  resolved:
+    commit: a1b2c3d4
+  role: base
+  produces: subproject
+  answers:
+    package_manager: uv
+    license: MIT
+    project_name: mytool
+  native:
+    answers_file: .copier-answers.python-base.yml
+    update_command: copier update --defaults -a .copier-answers.python-base.yml
+  status: applied
+- id: docs-overlay
+  source: gh:you/docs-overlay
+  requested_ref: v0.9.0
+  resolved:
+    commit: 9f8e7d6c
+  role: overlay
+  produces: subproject
+  answers:
+    site_title: Mytool Docs
+  native:
+    answers_file: .copier-answers.docs-overlay.yml
+    update_command: copier update --defaults -a .copier-answers.docs-overlay.yml
+  status: applied
+report: reports/01JH2K8Q4M3V9X7T5R1N6B2C0D.md
+composition:
+  rules_applied:
+  - file: pyproject.toml
+    identity: tool.ruff.line-length
+    contributors:
+    - python-base
+    - docs-overlay
+    outcome: selected
+    source: declared

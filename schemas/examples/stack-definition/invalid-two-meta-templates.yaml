@@ -1,0 +1,6 @@
+# MUST FAIL: one meta-template per stack for now
+name: two-forges
+produces: subtemplate
+members:
+  - {id: forge-a, source: gh:you/template-forge-a, role: base, produces: subtemplate}
+  - {id: forge-b, source: gh:you/template-forge-b, role: base, produces: subtemplate}

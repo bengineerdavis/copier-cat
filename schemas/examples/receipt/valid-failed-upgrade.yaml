@@ -1,0 +1,43 @@
+schema_version: 1
+id: 01JH3ZB7E2W4Y6A8C0D2F4H6J8
+previous: 01JH2K8Q4M3V9X7T5R1N6B2C0D
+copier_cat_version: 0.4.0
+runner_versions:
+  copier: 9.19.1
+operation: upgrade
+created_at: '2027-01-04T09:30:00Z'
+status: failed
+rolled_back: true
+failures:
+- stage: render
+  member: docs-overlay
+  message: template question 'theme' has no default and no answer
+  detail: 'copier: ValueError: Question ''theme'' is required'
+target:
+  kind: subproject
+  path: /home/you/code/mytool
+stack:
+  name: python-service
+  produces: subproject
+  definition_digest: sha256:7c2e40
+members:
+- id: python-base
+  source: gh:you/python-base-template
+  requested_ref: v2.3.1
+  resolved:
+    commit: a1b2c3d4
+  role: base
+  native:
+    answers_file: .copier-answers.python-base.yml
+    update_command: copier update --defaults -a .copier-answers.python-base.yml
+  status: previewed
+- id: docs-overlay
+  source: gh:you/docs-overlay
+  requested_ref: v1.0.0
+  resolved:
+    commit: 4d5e6f70
+  role: overlay
+  native:
+    answers_file: .copier-answers.docs-overlay.yml
+    update_command: copier update --defaults -a .copier-answers.docs-overlay.yml
+  status: failed

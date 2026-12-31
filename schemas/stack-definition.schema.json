@@ -2,9 +2,12 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bengineerdavis/copier-cat/schemas/stack-definition.schema.json",
   "title": "Stack definition",
-  "description": "The expanded, ordered input for applying one or more project templates, as stored in a project's stack artifact: what the NEXT application should do. It holds policy only. Each member's current version and applied answers belong to that member's native answers file and are never copied here. The output-type rules are enforced by this schema: a subproject stack may not contain a subtemplate-producing member, and a subtemplate stack needs a subtemplate-producing base.",
+  "description": "The expanded, ordered input for applying one or more project templates, as stored in a project's stack artifact: what the NEXT application should do. It holds policy only. Each member's current version and applied answers belong to that member's native answers file and are never copied here. The output-type rules are enforced by this schema: a subproject stack may not contain a subtemplate-producing member, and a subtemplate stack has exactly one subtemplate-producing base (one meta-template per stack for now).",
   "type": "object",
-  "required": ["produces", "members"],
+  "required": [
+    "produces",
+    "members"
+  ],
   "additionalProperties": false,
   "properties": {
     "name": {
@@ -20,7 +23,9 @@
       "type": "array",
       "minItems": 1,
       "description": "Ordered list of members. List order is the composition order.",
-      "items": { "$ref": "#/$defs/member" }
+      "items": {
+        "$ref": "#/$defs/member"
+      }
     },
     "composition": {
       "$ref": "#/$defs/composition",
@@ -34,15 +39,25 @@
   "allOf": [
     {
       "if": {
-        "properties": { "produces": { "const": "subproject" } }
+        "properties": {
+          "produces": {
+            "const": "subproject"
+          }
+        }
       },
       "then": {
         "properties": {
           "members": {
             "not": {
               "contains": {
-                "required": ["produces"],
-                "properties": { "produces": { "const": "subtemplate" } }
+                "required": [
+                  "produces"
+                ],
+                "properties": {
+                  "produces": {
+                    "const": "subtemplate"
+                  }
+                }
               }
             }
           }
@@ -51,18 +66,49 @@
     },
     {
       "if": {
-        "properties": { "produces": { "const": "subtemplate" } }
+        "properties": {
+          "produces": {
+            "const": "subtemplate"
+          }
+        }
       },
       "then": {
         "properties": {
           "members": {
-            "contains": {
-              "required": ["produces", "role"],
-              "properties": {
-                "produces": { "const": "subtemplate" },
-                "role": { "const": "base" }
+            "allOf": [
+              {
+                "contains": {
+                  "required": [
+                    "produces"
+                  ],
+                  "properties": {
+                    "produces": {
+                      "const": "subtemplate"
+                    }
+                  },
+                  "description": "A subtemplate-producing member (a meta-template)."
+                },
+                "minContains": 1,
+                "maxContains": 1
+              },
+              {
+                "contains": {
+                  "required": [
+                    "produces",
+                    "role"
+                  ],
+                  "properties": {
+                    "produces": {
+                      "const": "subtemplate"
+                    },
+                    "role": {
+                      "const": "base"
+                    }
+                  }
+                },
+                "description": "The one subtemplate-producing member must be a base; ordinary members such as overlays may accompany it."
               }
-            }
+            ]
           }
         }
       }
@@ -71,7 +117,11 @@
   "$defs": {
     "member": {
       "type": "object",
-      "required": ["id", "source", "role"],
+      "required": [
+        "id",
+        "source",
+        "role"
+      ],
       "additionalProperties": false,
       "description": "One ordered entry in the stack.",
       "properties": {
@@ -89,7 +139,9 @@
           "type": "string",
           "description": "Requested version. It changes only by an explicit, reviewable definition edit: copier-cat reports newer versions and never applies them on its own."
         },
-        "role": { "$ref": "defs.schema.json#/$defs/role" },
+        "role": {
+          "$ref": "defs.schema.json#/$defs/role"
+        },
         "produces": {
           "$ref": "defs.schema.json#/$defs/produces",
           "default": "subproject",
@@ -97,7 +149,10 @@
         },
         "capabilities": {
           "type": "array",
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "Declared capabilities this member contributes."
         },
         "trust": {
@@ -117,7 +172,11 @@
           "description": "Rules that decide same-identity collisions in shared files.",
           "items": {
             "type": "object",
-            "required": ["file", "identity", "precedence"],
+            "required": [
+              "file",
+              "identity",
+              "precedence"
+            ],
             "additionalProperties": false,
             "description": "One rule for one contribution identity in one shared file.",
             "properties": {
@@ -138,7 +197,10 @@
               "precedence": {
                 "type": "array",
                 "minItems": 1,
-                "items": { "type": "string", "minLength": 1 },
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
                 "description": "Member ids, winner first."
               }
             }
