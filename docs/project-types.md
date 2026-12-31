@@ -53,31 +53,40 @@ produces the foundation's product; overlays never change the output type.
 
 ## Minimal complete project skeleton
 
-Every generated (sub)project must validate as a single typed object. These
-attributes are universal; everything else is required by the template's
-structure rules, not by the output type.
+Every generated (sub)project must validate as a single typed object. The
+universal floor is language-agnostic; language-specific bases add their own
+manifests and layout through structure rules.
 
-| Attribute         | Requirement                                                            | Tool-neutral meaning                                                                   |
-| ----------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| `type`            | `subproject` or `subtemplate`                                          | Declared by the producing template/stack and confirmed on the rendered output          |
-| `name`            | stable project identity                                                | Matches the root directory and manifest identity                                       |
-| `root`            | one project directory                                                  | The project boundary, also a VCS repository root                                       |
-| `vcs`             | version control present                                                | Git is required; the repository is the project's history anchor                        |
-| `manifest`        | at least one manifest at root, named by the template's structure rules | Declares what the project is; for a subtemplate this includes the template declaration |
-| `structure_rules` | expected-structure contract, e.g. `.alint.yml`                         | Every template ships rules for what its output must contain; validation runs them      |
-| `provenance`      | template identity, resolved versions, and answers                      | Makes the project updatable without copier-cat; one record per applied member          |
+| Attribute         | Requirement                                       | Tool-neutral meaning                                                                      |
+| ----------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `type`            | `subproject` or `subtemplate`                     | Declared by the producing template/stack and confirmed on the rendered output             |
+| `name`            | stable project identity                           | Matches the root directory identity                                                       |
+| `root`            | one project directory                             | The project boundary, also a VCS repository root                                          |
+| `vcs`             | version control present                           | Git is required; the repository is the project's history anchor                           |
+| `readme`          | `README.md` at the project root                   | Minimum documentation: explains what the project is, what was generated, and how to start |
+| `structure_rules` | expected-structure contract, e.g. `.alint.yml`    | Every template ships rules for what its output must contain; validation runs them         |
+| `provenance`      | template identity, resolved versions, and answers | Makes the project updatable without copier-cat; one record per applied member             |
+
+A **manifest** is not universal: each base template's structure rules name and
+require one when its ecosystem has one (`pyproject.toml`, `package.json`, or for
+a subtemplate `copier.yml`). Language bases own their manifests; the
+language-agnostic floor owns only the attributes above.
 
 A minimal subproject example (base `python-project-template`): root directory,
-`pyproject.toml` manifest, `.alint.yml`, `.copier-answers.python-template.yml`,
-git repository, source and tests as required by that template's alint rules.
+`README.md`, `pyproject.toml` required by its structure rules, `.alint.yml`,
+`.copier-answers.python-template.yml`, git repository, source and tests as
+required by that template's alint rules.
 
-A minimal subtemplate example (metatemplate output): root directory, generated
-`copier.yml` template declaration, template source tree (`template/` or
-`_subdirectory` root), generated `.alint.yml` rules for the future subproject,
-and the metatemplate's answers/provenance record.
+A minimal subtemplate example (metatemplate output): root directory,
+`README.md`, generated `copier.yml` template declaration, template source tree
+(`template/` or `_subdirectory` root), generated `.alint.yml` rules for the
+future subproject, and the metatemplate's answers/provenance record.
 
-Not universal: README, license, source layout, tests, and version files are
-required only when a template's alint rules say so.
+**Conditional, not universal:** a `LICENSE` file is required when a project is
+shared or open source; private local projects may omit it. `.gitignore` and
+language manifests are supplied by the base template's structure rules.
+CONTRIBUTING, CODE_OF_CONDUCT, and CITATION are public-project community files,
+not minimum requirements.
 
 ### Typed output object
 
@@ -87,7 +96,7 @@ ProjectOutput
   name:            string
   root:            path
   vcs:             { kind: git, root: path }
-  manifest:        path
+  readme:          path
   structure_rules: path
   provenance:      [path, ...]
 ```
@@ -95,6 +104,14 @@ ProjectOutput
 Validation compares the declared template/stack output type with this object
 and runs the template's alint rules. A mismatch fails loudly; copier-cat never
 reclassifies a result silently.
+
+Research basis: GitHub's repository best-practices page recommends a README for
+every repository and lists license and community files alongside it. The
+OpenSSF OSPS Baseline requires documentation and a license at maturity.
+Practitioner repository standards add `.gitignore`. Rejected as universal:
+manifest (language-specific), license (conditional on sharing), `.gitignore`
+(ecosystem-specific; template rules), CONTRIBUTING/CODE_OF_CONDUCT/CITATION
+(public-project extras).
 
 ## Present / not present by template type
 
