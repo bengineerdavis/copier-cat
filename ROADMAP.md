@@ -130,6 +130,9 @@ Not committed to a phase; revisit in this order when their dependencies land.
   subtemplates (CCC-69).
 - Multiple meta-templates in one subtemplate stack; currently capped at one
   (CCC-70, low priority).
+- Specialization overlays that transform a given base and declare base
+  dependencies (CCC-71, low priority; deferred until current project templates
+  and metatemplates are in use).
 - Shareable composition rule sets: define a rule once and apply it across
   stacks (distant roadmap item).
 - Undoing a promoted release: out of scope for copier-cat for now, left to the
