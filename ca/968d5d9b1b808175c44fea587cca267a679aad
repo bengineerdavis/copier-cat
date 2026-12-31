@@ -1,0 +1,66 @@
+schemas/examples/stack-definition/invalid-no-foundation.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-4
+schemas/overlay-contribution.schema.json
+  s_b040f214f96725::t_aac60ed316b0cd 1-81
+schemas/examples/overlay-contribution/valid-docs-overlay.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-10
+schemas/examples/stack-definition/invalid-two-meta-templates.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1,4-5
+docs/stack-specification.md
+  s_b040f214f96725::t_2eddc8608f03e8 143-145
+  s_b040f214f96725::t_98095e16623177 146
+schemas/template-entry.schema.json
+  s_b040f214f96725::t_8b7567a20dbf18 5,7-9,24,33-36
+schemas/examples/stack-definition/valid-subtemplate.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-2,5
+schemas/examples/overlay-contribution/invalid-empty-overlay.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-6
+schemas/examples/catalog/valid-catalog.yaml
+  s_b040f214f96725::t_a4e2e58216901d 13,16
+schemas/examples/project-output/invalid-subtemplate-no-template-manifest.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-13
+schemas/receipt.schema.json
+  s_b040f214f96725::t_adf2fdc1f784f7 95
+schemas/catalog.schema.json
+  s_b040f214f96725::t_8b7567a20dbf18 12-17,22-27,33-35,37,42-45,54
+schemas/defs.schema.json
+  s_b040f214f96725::t_8b7567a20dbf18 8-13,33-42,48-50,65-73,78-81,85-87,102-108
+schemas/examples/project-output/valid-subtemplate.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-14
+schemas/examples/project-output/valid-subproject.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-13
+docs/project-types.md
+  s_b040f214f96725::t_7c0fc10daa21f4 153,156-161
+  s_b040f214f96725::t_31f15ae13f8875 162
+schemas/examples/template-entry/valid-meta-template.yaml
+  s_b040f214f96725::t_a4e2e58216901d 3
+schemas/examples/project-output/invalid-missing-license.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-11
+schemas/examples/project-output/invalid-missing-readme.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-11
+schemas/project-output.schema.json
+  s_b040f214f96725::t_3a1e3ede2b4b3b 1-195
+schemas/stack-definition.schema.json
+  s_b040f214f96725::t_adf2fdc1f784f7 114-115
+  s_b040f214f96725::t_8b7567a20dbf18 5,36-38,43,46-47,49-50,59,62,68-113,116-117,146-147,215,218
+schemas/examples/receipt/valid-subtemplate.yaml
+  s_b040f214f96725::t_a4e2e58216901d 20
+schemas/examples/stack-definition/invalid-mixed-foundations.yaml
+  s_b040f214f96725::t_a4e2e58216901d 1-5
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca968d5d9b1b808175c44fea587cca267a679aad",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
