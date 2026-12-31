@@ -1,0 +1,21 @@
+"backlog/tasks/ccc-75 - Scope-Python-runtime-type-enforcement-and-Copier-typing-overlay.md"
+  s_b040f214f96725::t_f86259591dc380 1-52
+ROADMAP.md
+  s_b040f214f96725::t_cb3c97b8b5fc62 142-146
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "acc8b041a78969805c5fd4c52ccdb0c42539f7eb",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
