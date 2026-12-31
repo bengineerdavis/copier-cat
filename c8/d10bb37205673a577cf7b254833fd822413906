@@ -1,0 +1,19 @@
+"backlog/tasks/ccc-31 - Design-a-ccc-driven-project-template-specification.md"
+  s_b040f214f96725::t_6904213bdaf762 11,57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c8d10bb37205673a577cf7b254833fd822413906",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
