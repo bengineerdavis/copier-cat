@@ -1,0 +1,21 @@
+"backlog/tasks/ccc-71 - Design-specialization-overlays-with-base-dependencies.md"
+  s_b040f214f96725::t_708c9d67851d39 1-50
+ROADMAP.md
+  s_b040f214f96725::t_a84f394a003667 133-135
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7ee86a62432dfba91a23e44f18bd4d55f5644ae0",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
