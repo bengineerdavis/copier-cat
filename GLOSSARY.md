@@ -97,7 +97,7 @@ A version-controlled directory tree with its own identity and history; a git
 repository (working tree plus `.git`) is the canonical form. The unit
 copier-cat renders, updates, and validates. Every project has the minimal
 complete skeleton: type, name, root, VCS, README, docs directory, LICENSE,
-structure rules, and provenance. → [project](docs/project-types.md#project), [minimal complete project](docs/project-types.md#minimal-complete-project-skeleton)
+manifests and dependencies, structure rules, and provenance. → [project](docs/project-types.md#project), [minimal complete project](docs/project-types.md#minimal-complete-project-skeleton)
 
 **Subproject**:
 A project produced by rendering a project template. Includes an ordinary

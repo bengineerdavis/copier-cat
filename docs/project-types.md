@@ -66,13 +66,41 @@ manifests and layout through structure rules.
 | `readme`          | `README.md` at the project root                   | Minimum documentation: explains what the project is, what was generated, and how to start                |
 | `docs`            | `docs/` directory at the project root             | Documentation home separate from the README; may be overridden only by an explicit `docs` path attribute |
 | `license`         | `LICENSE` file at the project root                | States the license terms or an explicit "All rights reserved" notice                                     |
+| `manifests`       | `Manifest` list; may be empty                     | Language-specific declaration files by role; structure rules name them when required                     |
+| `dependencies`    | `Dependency` list; may be empty                   | Normalized external requirements with scope, constraint, and declaring manifest                          |
 | `structure_rules` | expected-structure contract, e.g. `.alint.yml`    | Every template ships rules for what its output must contain; validation runs them                        |
 | `provenance`      | template identity, resolved versions, and answers | Makes the project updatable without copier-cat; one record per applied member                            |
 
-A **manifest** is not universal: each base template's structure rules name and
-require one when its ecosystem has one (`pyproject.toml`, `package.json`, or for
-a subtemplate `copier.yml`). Language bases own their manifests; the
-language-agnostic floor owns only the attributes above.
+A **manifest** is a project-root declaration file; its filename and syntax are
+language-specific (`pyproject.toml`, `package.json`, `Cargo.toml`, or for a
+subtemplate `copier.yml`). The typed object always carries `manifests` and
+`dependencies`, even as empty lists. Each base template's structure rules
+declare which files fill those roles, so changing a language's manifest file
+or format changes the mapping, not the object shape.
+
+### Manifests and dependencies
+
+```text
+Manifest
+  path:     path relative to project root
+  format:   adapter name, e.g. toml, json, yaml, text
+  purpose:  project | dependencies | template | lock
+
+Dependency
+  name:      string
+  constraint: string | null       # version range, or null when unconstrained
+  scope:     runtime | development | build | system
+  manifest:  path                 # Manifest.path that declares it
+```
+
+- `purpose: project` is the main project declaration; `purpose: template` is a
+  subtemplate's template declaration; `dependencies` and `lock` are separate
+  dependency and lock files when an ecosystem splits them.
+- `manifests` may contain multiple entries. A language-agnostic plain project
+  may have `manifests: []` and `dependencies: []`; a language base's structure
+  rules require its manifest and adapter.
+- A manifest format with no registered adapter still validates by presence and
+  path; its normalized `dependencies` list may be empty until an adapter exists.
 
 A minimal subproject example (base `python-project-template`): root directory,
 `README.md`, `docs/`, `LICENSE`, `pyproject.toml` required by its structure
@@ -118,6 +146,8 @@ ProjectOutput
   readme:          path
   docs:            path
   license:         path
+  manifests:       [Manifest, ...]
+  dependencies:    [Dependency, ...]
   structure_rules: path
   provenance:      [path, ...]
 ```
