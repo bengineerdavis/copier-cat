@@ -139,6 +139,11 @@ Not committed to a phase; revisit in this order when their dependencies land.
 - Specialization overlays that transform a given base and declare base
   dependencies (CCC-71, low priority; deferred until current project templates
   and metatemplates are in use).
+- Python runtime type enforcement and Copier typing overlay: scope the
+  overlay-versus-base architecture and type_enforced policy (CCC-75), pilot in
+  one Python repo, then extract the validated typing profile into an overlay
+  Copier template. The default recommendation is a dedicated overlay so base
+  repos stay zero-dependency.
 - Shareable composition rule sets: define a rule once and apply it across
   stacks (distant roadmap item).
 - Undoing a promoted release: out of scope for copier-cat for now, left to the
