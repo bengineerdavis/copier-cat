@@ -1,0 +1,3 @@
+source: gh:you/template-forge
+ref: v0.4.0
+produces: subtemplate        # this is what makes it a meta-template

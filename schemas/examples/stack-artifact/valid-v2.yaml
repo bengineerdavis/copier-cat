@@ -1,0 +1,16 @@
+# mytool/python-service.stack.yml (written from now on)
+schema_version: 2
+definition:
+  name: python-service
+  produces: subproject
+  members:
+    - {id: python-base, source: gh:you/python-base-template, ref: v2.3.1, role: base}
+    - {id: docs-overlay, source: gh:you/docs-overlay, ref: v0.9.0, role: overlay}
+  composition:
+    rules:
+      - {file: pyproject.toml, adapter: toml, identity: tool.ruff.line-length,
+         precedence: [docs-overlay, python-base]}
+native:                      # member -> the answers file Copier owns
+  python-base: .copier-answers.python-base.yml
+  docs-overlay: .copier-answers.docs-overlay.yml
+last_receipt: 01JH2K8Q4M3V9X7T5R1N6B2C0D

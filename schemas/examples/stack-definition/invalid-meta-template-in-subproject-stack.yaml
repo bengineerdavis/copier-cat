@@ -1,0 +1,6 @@
+# MUST FAIL: a subtemplate-producing member would turn the output into a template.
+name: broken
+produces: subproject
+members:
+  - {id: python-base, source: gh:you/python-base-template, role: base}
+  - {id: template-forge, source: gh:you/template-forge, role: overlay, produces: subtemplate}

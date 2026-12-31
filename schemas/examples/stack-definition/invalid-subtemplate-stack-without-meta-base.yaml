@@ -1,0 +1,5 @@
+# MUST FAIL: nothing in this stack produces a template.
+name: broken
+produces: subtemplate
+members:
+  - {id: python-base, source: gh:you/python-base-template, role: base}

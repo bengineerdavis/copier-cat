@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bengineerdavis/copier-cat/schemas/template-entry.schema.json",
+  "title": "Template entry",
+  "description": "One project template in a copier-cat catalog, stored under its id in the catalog's 'templates' map. 'produces' declares the output type: a template entry that produces 'subtemplate' is a meta-template. The declaration is checked before rendering, and a receipt records what was actually produced.",
+  "type": "object",
+  "required": ["source"],
+  "additionalProperties": false,
+  "properties": {
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Where the template comes from: a git URL or a local path, in a form the rendering runner accepts."
+    },
+    "ref": {
+      "type": "string",
+      "description": "Requested version: a tag, commit, or mutable reference. Absent means the runner's default (Copier: latest tag, else HEAD). Quote commits that start with zeros."
+    },
+    "role": {
+      "$ref": "defs.schema.json#/$defs/role",
+      "default": "base",
+      "description": "The template's intended contribution when used as a stack member. Defaults to base."
+    },
+    "produces": {
+      "$ref": "defs.schema.json#/$defs/produces",
+      "default": "subproject",
+      "description": "Output type of stamping this template. 'subtemplate' makes this entry a meta-template. Defaults to subproject."
+    },
+    "answers": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Default answers for this template's questions, used for new stamps. Each answer must name a question the template asks."
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Declared capabilities this template contributes, for example 'agent-guidance'."
+    },
+    "trust": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow the runner to execute this template's tasks and extensions (Copier: --trust). Defaults to false."
+    }
+  }
+}

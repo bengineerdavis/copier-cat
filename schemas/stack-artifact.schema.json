@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bengineerdavis/copier-cat/schemas/stack-artifact.schema.json",
+  "title": "Stack artifact (<stack name>.stack.yml)",
+  "description": "The project-local file that records which stack manages this project. Disposable: deleting it loses copier-cat's orchestration data, never native updates. schema_version 2 holds only what the runner cannot express (membership, order, roles, requested refs, composition policy, and the member-to-answers-file binding) and copies nothing the native answers files own. schema_version 1 is the format shipped today. copier-cat reads it but writes version 2.",
+  "oneOf": [
+    { "$ref": "#/$defs/v2" },
+    { "$ref": "#/$defs/v1" }
+  ],
+  "$defs": {
+    "v2": {
+      "type": "object",
+      "required": ["schema_version", "definition", "native"],
+      "additionalProperties": false,
+      "description": "Current format. Each fact has one owner: the native answers files own every member's current version, source, and answers. This file owns only what the runner cannot express.",
+      "properties": {
+        "schema_version": {
+          "const": 2,
+          "description": "Format version of this document."
+        },
+        "definition": {
+          "$ref": "stack-definition.schema.json",
+          "description": "This project's stack definition: what the next application should do. It may differ from the catalog definition it came from, and copier-cat reports the difference without acting on it."
+        },
+        "native": {
+          "type": "object",
+          "description": "Member id → path, relative to the project root, of that member's native answers file. copier-cat reads current versions and answers from these files and never copies them. The plain update command for each member is derived from this path.",
+          "propertyNames": { "minLength": 1 },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "last_receipt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Id of the receipt for the most recent copier-cat operation on this project. It describes copier-cat's last action, not the project's current state, so a plain runner update does not make it wrong. The receipt itself lives in the receipt store, which may not exist on another machine until receipt storage is synced. Proposed, pending the Q13 ruling."
+        }
+      }
+    },
+    "v1": {
+      "type": "object",
+      "required": ["schema_version", "definition"],
+      "additionalProperties": false,
+      "description": "The format shipped today. The application section copies source, resolved commit, and answers from each member's native answers file. Those copies go stale after a plain runner update, which is why version 2 removes them.",
+      "properties": {
+        "schema_version": {
+          "const": 1,
+          "description": "Format version of this document."
+        },
+        "definition": {
+          "type": "object",
+          "required": ["members"],
+          "additionalProperties": false,
+          "description": "What was asked for, at the time of stamping.",
+          "properties": {
+            "name": {
+              "type": ["string", "null"],
+              "description": "Stack name. Null for an anonymous stack."
+            },
+            "members": {
+              "type": "array",
+              "minItems": 1,
+              "description": "Ordered list of members. List order is the composition order.",
+              "items": {
+                "type": "object",
+                "required": ["id", "source"],
+                "additionalProperties": false,
+                "description": "One requested member.",
+                "properties": {
+                  "id": { "type": "string", "minLength": 1, "description": "Stable identity for this member within the stack." },
+                  "source": { "type": "string", "minLength": 1, "description": "Where the template comes from." },
+                  "ref": { "type": ["string", "null"], "description": "Requested version. Null means the runner's default." },
+                  "role": { "$ref": "defs.schema.json#/$defs/role" },
+                  "capabilities": { "type": "array", "items": { "type": "string" }, "description": "Declared capabilities this member contributes." }
+                }
+              }
+            }
+          }
+        },
+        "application": {
+          "type": "object",
+          "required": ["status", "members"],
+          "additionalProperties": false,
+          "description": "What was applied at stamping time. Copied from native answers files, so it can go stale.",
+          "properties": {
+            "status": {
+              "enum": ["preview", "applied", "partial", "superseded"],
+              "description": "Outcome of the stamping operation."
+            },
+            "members": {
+              "type": "array",
+              "minItems": 1,
+              "description": "One entry per member, in composition order.",
+              "items": {
+                "type": "object",
+                "required": ["id", "source"],
+                "additionalProperties": false,
+                "description": "One applied member.",
+                "properties": {
+                  "id": { "type": "string", "minLength": 1, "description": "Stable identity for this member within the stack." },
+                  "source": { "type": "string", "minLength": 1, "description": "Copy of the answers file's _src_path." },
+                  "ref": { "type": ["string", "null"], "description": "Copy of the answers file's _commit. Goes stale after a plain runner update." },
+                  "answers": { "type": "object", "additionalProperties": true, "description": "Copy of the answers recorded in the answers file. Goes stale after a plain runner update." },
+                  "native": { "$ref": "defs.schema.json#/$defs/native" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

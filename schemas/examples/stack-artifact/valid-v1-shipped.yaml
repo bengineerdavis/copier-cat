@@ -1,0 +1,16 @@
+# mytool/python-service.stack.yml (what ccc writes today; still readable)
+schema_version: 1
+definition:
+  name: python-service
+  members:
+    - {id: python-base, role: base, source: gh:you/python-base-template, ref: v2.3.1, capabilities: []}
+application:
+  status: applied
+  members:
+    - id: python-base
+      source: gh:you/python-base-template
+      ref: a1b2c3d4
+      answers: {package_manager: uv}
+      native:
+        answers_file: .copier-answers.python-base.yml
+        update_command: copier update --defaults -a .copier-answers.python-base.yml

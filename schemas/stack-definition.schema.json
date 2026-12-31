@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bengineerdavis/copier-cat/schemas/stack-definition.schema.json",
+  "title": "Stack definition",
+  "description": "The expanded, ordered input for applying one or more project templates, as stored in a project's stack artifact: what the NEXT application should do. It holds policy only. Each member's current version and applied answers belong to that member's native answers file and are never copied here. The output-type rules are enforced by this schema: a subproject stack may not contain a subtemplate-producing member, and a subtemplate stack needs a subtemplate-producing base.",
+  "type": "object",
+  "required": ["produces", "members"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Stable stack name, matching its catalog entry when it came from a catalog. An anonymous stack omits it."
+    },
+    "produces": {
+      "$ref": "defs.schema.json#/$defs/produces",
+      "description": "Declared output type of this stack. Checked against members before rendering and against the rendered result after."
+    },
+    "members": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Ordered list of members. List order is the composition order.",
+      "items": { "$ref": "#/$defs/member" }
+    },
+    "composition": {
+      "$ref": "#/$defs/composition",
+      "description": "Rules for resolutions that must always apply. Collisions without a rule always go to review."
+    },
+    "requirements": {
+      "$ref": "#/$defs/requirements",
+      "description": "Constraints a consumer must validate, such as at least one base member."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "produces": { "const": "subproject" } }
+      },
+      "then": {
+        "properties": {
+          "members": {
+            "not": {
+              "contains": {
+                "required": ["produces"],
+                "properties": { "produces": { "const": "subtemplate" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": { "produces": { "const": "subtemplate" } }
+      },
+      "then": {
+        "properties": {
+          "members": {
+            "contains": {
+              "required": ["produces", "role"],
+              "properties": {
+                "produces": { "const": "subtemplate" },
+                "role": { "const": "base" }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "member": {
+      "type": "object",
+      "required": ["id", "source", "role"],
+      "additionalProperties": false,
+      "description": "One ordered entry in the stack.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identity for this member within the stack. Receipts, reports, and diffs use it to refer to the member."
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the template comes from: a git URL or a local path, in a form the rendering runner accepts."
+        },
+        "ref": {
+          "type": "string",
+          "description": "Requested version. It changes only by an explicit, reviewable definition edit: copier-cat reports newer versions and never applies them on its own."
+        },
+        "role": { "$ref": "defs.schema.json#/$defs/role" },
+        "produces": {
+          "$ref": "defs.schema.json#/$defs/produces",
+          "default": "subproject",
+          "description": "Output type of this member. Defaults to subproject. A subtemplate-producing member is a meta-template."
+        },
+        "capabilities": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "Declared capabilities this member contributes."
+        },
+        "trust": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow the runner to execute this member's tasks and extensions (Copier: --trust)."
+        }
+      }
+    },
+    "composition": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Declared composition policy. Only resolutions that must always apply belong here. copier-cat may propose a resolution, but by default every proposal still goes to review and approval.",
+      "properties": {
+        "rules": {
+          "type": "array",
+          "description": "Rules that decide same-identity collisions in shared files.",
+          "items": {
+            "type": "object",
+            "required": ["file", "identity", "precedence"],
+            "additionalProperties": false,
+            "description": "One rule for one contribution identity in one shared file.",
+            "properties": {
+              "file": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Path of the shared file this rule governs, relative to the project root."
+              },
+              "adapter": {
+                "type": "string",
+                "description": "Format adapter that composes the file: toml, yaml, gitignore, marked-region, or another registered merger."
+              },
+              "identity": {
+                "type": "string",
+                "minLength": 1,
+                "description": "The contribution identity this rule governs: a TOML key, YAML path, named region, or explicit text span."
+              },
+              "precedence": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 },
+                "description": "Member ids, winner first."
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Constraints a consumer must validate before applying the stack.",
+      "properties": {
+        "at_least_one_base": {
+          "type": "boolean",
+          "default": true,
+          "description": "Require at least one member with role base. Defaults to true."
+        }
+      }
+    }
+  }
+}
