@@ -8,7 +8,7 @@ references:
 - GLOSSARY.md
 - https://github.com/bengineerdavis/agentic-project-template/tree/main
 - https://github.com/bengineerdavis/agentic-project-template/blob/main/backlog/tasks/apt-53%20-%20Refactor-the-agentic-template-into-readable-project-template-artifacts.md
-updated_date: 2026-11-15 16:29
+updated_date: 2026-12-31 19:13
 ---
 
 ## Description
@@ -54,8 +54,8 @@ Research inputs added 2026-11-15: agentic-template artifact ownership belongs in
 Reusable case-study resources: copier-cat DOC-9; tag `evidence/cc-assembly-ux` (`bf924fd`; summary in DOC-14); prototype/cc-composition-evidence at 5d0d5ad; the original stamping/readability observations through c16c279de6a4d1a4d4bd40f97bb2671897c048a8. APL-26 also records a worktree-claim reconciliation lesson from this project for the agentic backlog-workflow adapter.
 
 Glossary review inputs: compare artifact ownership, stamped artifact, provenance, rendering runner, composition runner, template interface, declarative specification, composition data, imperative composition, merge intent, and compatibility contract against existing terms. Reuse established community vocabulary where it fits. Do not introduce a term merely to rename an existing one; the grilling and domain-modeling phase owns final definitions.
+Alint structure rules (2026-12-31): every project template and meta-template must ship an .alint.yml that declares its expected output structure (bundled profiles plus template-specific rules). The project-template specification must require those rules for every template kind, and ccc validates rendered subprojects and subtemplates against them. Alint is the structure-linting contract for template outputs, not optional hygiene.
 <!-- SECTION:IMPLEMENTATION_NOTES:END -->
-
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
