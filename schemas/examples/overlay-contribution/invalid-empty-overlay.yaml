@@ -1,0 +1,6 @@
+# MUST FAIL: an overlay contributes at least one file or task
+type: overlay
+purpose: docs
+applies_to: any
+structure_rules: .alint.yml
+provenance: [.copier-answers.docs-overlay.yml]

@@ -1,5 +1,4 @@
 source: gh:you/python-base-template
 ref: v2.3.1
 role: base
-produces: subproject
 answers: {package_manager: uv}

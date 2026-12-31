@@ -1,0 +1,13 @@
+type: subproject
+name: mytool
+root: /home/you/code/mytool
+vcs: {kind: git, root: /home/you/code/mytool}
+readme: README.md
+docs: docs/
+license: LICENSE
+manifests:
+  - {path: pyproject.toml, format: toml, purpose: project}
+dependencies:
+  - {name: python, constraint: ">=3.12", scope: runtime, manifest: pyproject.toml}
+structure_rules: .alint.yml
+provenance: [.copier-answers.python-template.yml]

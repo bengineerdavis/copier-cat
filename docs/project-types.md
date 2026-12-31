@@ -150,7 +150,15 @@ ProjectOutput
   dependencies:    [Dependency, ...]
   structure_rules: path
   provenance:      [path, ...]
+  template_root:   path              # subtemplates only
 ```
+
+For a subtemplate, `manifests` must include an entry with `purpose: template`
+and `template_root` is required. For a subproject, `template_root` is absent.
+
+Overlay contributions use their own typed object: `type` (`overlay`), `purpose`,
+`applies_to`, at least one of `files` or `tasks`, `structure_rules`, and
+`provenance`.
 
 Validation compares the declared template/stack output type with this object
 and runs the template's alint rules. A mismatch fails loudly; copier-cat never

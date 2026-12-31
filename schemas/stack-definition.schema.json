@@ -2,10 +2,9 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bengineerdavis/copier-cat/schemas/stack-definition.schema.json",
   "title": "Stack definition",
-  "description": "The expanded, ordered input for applying one or more project templates, as stored in a project's stack artifact: what the NEXT application should do. It holds policy only. Each member's current version and applied answers belong to that member's native answers file and are never copied here. The output-type rules are enforced by this schema: a subproject stack may not contain a subtemplate-producing member, and a subtemplate stack has exactly one subtemplate-producing base (one meta-template per stack for now).",
+  "description": "The expanded, ordered input for applying one or more project templates, as stored in a project's stack artifact: what the NEXT application should do. It holds policy only. Each member's current version and applied answers belong to that member's native answers file and are never copied here. Template type is named by what it makes: base -> subproject, metatemplate -> subtemplate, overlay -> files and tasks. A stack has at least one foundation member (base or metatemplate) and may have overlays; base and metatemplate foundations cannot be mixed, and at most one metatemplate is allowed per stack for now. The output type is the foundation's product.",
   "type": "object",
   "required": [
-    "produces",
     "members"
   ],
   "additionalProperties": false,
@@ -14,10 +13,6 @@
       "type": "string",
       "minLength": 1,
       "description": "Stable stack name, matching its catalog entry when it came from a catalog. An anonymous stack omits it."
-    },
-    "produces": {
-      "$ref": "defs.schema.json#/$defs/produces",
-      "description": "Declared output type of this stack. Checked against members before rendering and against the rendered result after."
     },
     "members": {
       "type": "array",
@@ -38,78 +33,86 @@
   },
   "allOf": [
     {
-      "if": {
-        "properties": {
-          "produces": {
-            "const": "subproject"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "members": {
-            "not": {
-              "contains": {
-                "required": [
-                  "produces"
-                ],
-                "properties": {
-                  "produces": {
-                    "const": "subtemplate"
+      "properties": {
+        "members": {
+          "not": {
+            "allOf": [
+              {
+                "contains": {
+                  "required": [
+                    "role"
+                  ],
+                  "properties": {
+                    "role": {
+                      "const": "base"
+                    }
+                  }
+                }
+              },
+              {
+                "contains": {
+                  "required": [
+                    "role"
+                  ],
+                  "properties": {
+                    "role": {
+                      "const": "metatemplate"
+                    }
                   }
                 }
               }
-            }
+            ]
           }
         }
       }
     },
     {
-      "if": {
-        "properties": {
-          "produces": {
-            "const": "subtemplate"
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "members": {
-            "allOf": [
-              {
-                "contains": {
-                  "required": [
-                    "produces"
-                  ],
-                  "properties": {
-                    "produces": {
-                      "const": "subtemplate"
-                    }
-                  },
-                  "description": "A subtemplate-producing member (a meta-template)."
-                },
-                "minContains": 1,
-                "maxContains": 1
-              },
-              {
-                "contains": {
-                  "required": [
-                    "produces",
-                    "role"
-                  ],
-                  "properties": {
-                    "produces": {
-                      "const": "subtemplate"
-                    },
-                    "role": {
-                      "const": "base"
-                    }
+      "properties": {
+        "members": {
+          "anyOf": [
+            {
+              "contains": {
+                "required": [
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "const": "base"
                   }
-                },
-                "description": "The one subtemplate-producing member must be a base; ordinary members such as overlays may accompany it."
+                }
               }
-            ]
-          }
+            },
+            {
+              "contains": {
+                "required": [
+                  "role"
+                ],
+                "properties": {
+                  "role": {
+                    "const": "metatemplate"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "members": {
+          "contains": {
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "const": "metatemplate"
+              }
+            }
+          },
+          "maxContains": 1,
+          "minContains": 0
         }
       }
     }
@@ -140,12 +143,8 @@
           "description": "Requested version. It changes only by an explicit, reviewable definition edit: copier-cat reports newer versions and never applies them on its own."
         },
         "role": {
-          "$ref": "defs.schema.json#/$defs/role"
-        },
-        "produces": {
-          "$ref": "defs.schema.json#/$defs/produces",
-          "default": "subproject",
-          "description": "Output type of this member. Defaults to subproject. A subtemplate-producing member is a meta-template."
+          "$ref": "defs.schema.json#/$defs/role",
+          "description": "Template type for this member: base -> subproject, metatemplate -> subtemplate, overlay -> files and tasks."
         },
         "capabilities": {
           "type": "array",
@@ -213,10 +212,10 @@
       "additionalProperties": false,
       "description": "Constraints a consumer must validate before applying the stack.",
       "properties": {
-        "at_least_one_base": {
+        "at_least_one_foundation": {
           "type": "boolean",
           "default": true,
-          "description": "Require at least one member with role base. Defaults to true."
+          "description": "Require at least one foundation member (role base or metatemplate). Defaults to true."
         }
       }
     }

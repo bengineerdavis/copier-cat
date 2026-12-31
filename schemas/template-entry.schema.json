@@ -2,9 +2,11 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bengineerdavis/copier-cat/schemas/template-entry.schema.json",
   "title": "Template entry",
-  "description": "One project template in a copier-cat catalog, stored under its id in the catalog's 'templates' map. 'produces' declares the output type: a template entry that produces 'subtemplate' is a meta-template. The declaration is checked before rendering, and a receipt records what was actually produced.",
+  "description": "One project template in a copier-cat catalog, stored under its id in the catalog's 'templates' map. The template's 'role' is its template type and names what it makes: base -> subproject, metatemplate -> subtemplate, overlay -> scoped files and tasks. The declared type is checked before rendering, and a receipt records what was actually produced.",
   "type": "object",
-  "required": ["source"],
+  "required": [
+    "source"
+  ],
   "additionalProperties": false,
   "properties": {
     "source": {
@@ -19,12 +21,7 @@
     "role": {
       "$ref": "defs.schema.json#/$defs/role",
       "default": "base",
-      "description": "The template's intended contribution when used as a stack member. Defaults to base."
-    },
-    "produces": {
-      "$ref": "defs.schema.json#/$defs/produces",
-      "default": "subproject",
-      "description": "Output type of stamping this template. 'subtemplate' makes this entry a meta-template. Defaults to subproject."
+      "description": "Template type: what this template makes. base -> subproject; metatemplate -> subtemplate; overlay -> files and tasks. Defaults to base."
     },
     "answers": {
       "type": "object",
@@ -33,7 +30,10 @@
     },
     "capabilities": {
       "type": "array",
-      "items": { "type": "string", "minLength": 1 },
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
       "description": "Declared capabilities this template contributes, for example 'agent-guidance'."
     },
     "trust": {

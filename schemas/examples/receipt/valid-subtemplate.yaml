@@ -11,15 +11,13 @@ target:
   path: /home/you/code/rust-cli-template
 stack:
   name: template-factory
-  produces: subtemplate
 members:
 - id: template-forge
   source: gh:you/template-forge
   requested_ref: v0.4.0
   resolved:
     commit: 5e6f7a8b
-  role: base
-  produces: subtemplate
+  role: metatemplate
   answers:
     template_name: rust-cli-template
     language: rust
@@ -29,6 +27,5 @@ members:
   resolved:
     content_digest: sha256:9f8e11aa
   role: overlay
-  produces: subproject
   answers: {}
   status: applied

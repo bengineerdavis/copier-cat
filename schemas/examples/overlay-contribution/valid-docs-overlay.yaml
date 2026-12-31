@@ -1,0 +1,10 @@
+type: overlay
+purpose: docs
+applies_to: any
+files:
+  - docs/
+  - mkdocs.yml
+tasks:
+  - build-docs
+structure_rules: .alint.yml
+provenance: [.copier-answers.docs-overlay.yml]

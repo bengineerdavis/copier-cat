@@ -9,32 +9,41 @@
     "templates": {
       "type": "object",
       "description": "Templates keyed by id. The id is how stacks, receipts, and reports refer to the template.",
-      "propertyNames": { "minLength": 1 },
-      "additionalProperties": { "$ref": "template-entry.schema.json" }
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "template-entry.schema.json"
+      }
     },
     "stacks": {
       "type": "object",
       "description": "Reusable stack definitions keyed by stack name.",
-      "propertyNames": { "minLength": 1 },
-      "additionalProperties": { "$ref": "#/$defs/stack" }
+      "propertyNames": {
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/stack"
+      }
     }
   },
   "$defs": {
     "stack": {
       "type": "object",
-      "required": ["templates", "produces"],
+      "required": [
+        "templates"
+      ],
       "additionalProperties": false,
-      "description": "A reusable stack definition in its catalog form: an ordered list of template ids plus the declared output type.",
+      "description": "A reusable stack definition in its catalog form: an ordered list of template ids. The stack's output type is the product of its foundation template (base -> subproject, metatemplate -> subtemplate); copier-cat resolves the referenced entries and validates the composition.",
       "properties": {
         "templates": {
           "type": "array",
           "minItems": 1,
-          "items": { "type": "string", "minLength": 1 },
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
           "description": "Template ids, in composition order. Each id must exist in the catalog's 'templates' map. Overlays usually come last."
-        },
-        "produces": {
-          "$ref": "defs.schema.json#/$defs/produces",
-          "description": "Declared output type of this stack. Required, so the type is explicit and checkable before rendering. Shipped catalogs that predate this field are read as 'subproject'."
         },
         "composition": {
           "$ref": "stack-definition.schema.json#/$defs/composition",
@@ -42,7 +51,7 @@
         },
         "requirements": {
           "$ref": "stack-definition.schema.json#/$defs/requirements",
-          "description": "Constraints a consumer must validate, such as at least one base member."
+          "description": "Constraints a consumer must validate, such as at least one foundation member (base or metatemplate)."
         }
       }
     }

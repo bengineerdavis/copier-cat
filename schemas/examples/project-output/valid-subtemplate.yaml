@@ -1,0 +1,14 @@
+type: subtemplate
+name: rust-cli-template
+root: /home/you/code/rust-cli-template
+vcs: {kind: git, root: /home/you/code/rust-cli-template}
+readme: README.md
+docs: docs/
+license: LICENSE
+manifests:
+  - {path: copier.yml, format: yaml, purpose: template}
+dependencies:
+  - {name: copier, constraint: ">=9.19.1", scope: system, manifest: copier.yml}
+structure_rules: .alint.yml
+provenance: [.copier-answers.template-forge.yml]
+template_root: template/

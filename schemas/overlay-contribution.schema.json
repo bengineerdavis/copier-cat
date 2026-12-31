@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bengineerdavis/copier-cat/schemas/overlay-contribution.schema.json",
+  "title": "Overlay contribution",
+  "description": "The typed validation object for what an overlay adds to a target project. An overlay is not a project: it has no root, VCS, README, or project identity of its own. It contributes files and/or tasks scoped to one purpose or responsibility, and never changes the target's output type.",
+  "type": "object",
+  "required": [
+    "type",
+    "purpose",
+    "applies_to",
+    "structure_rules",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "type": {
+      "const": "overlay",
+      "description": "Outcome kind: an overlay contribution."
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The purpose or responsibility this overlay owns, for example docs, ci, or agentic tooling."
+    },
+    "applies_to": {
+      "enum": ["subproject", "subtemplate", "any"],
+      "description": "Which target project types this overlay can attach to."
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Paths the overlay contributes or owns, relative to the target project root."
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Tasks the overlay contributes."
+    },
+    "structure_rules": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Path to the expected-structure contract for the files this overlay contributes."
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "Paths to records of the overlay template identity, resolved version, and answers."
+    }
+  },
+  "anyOf": [
+    {
+      "required": ["files"],
+      "properties": {
+        "files": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": ["tasks"],
+      "properties": {
+        "tasks": {
+          "minItems": 1
+        }
+      }
+    }
+  ]
+}

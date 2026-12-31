@@ -18,7 +18,6 @@ target:
   path: /home/you/code/mytool
 stack:
   name: python-service
-  produces: subproject
   definition_digest: sha256:7c2e40
 members:
 - id: python-base

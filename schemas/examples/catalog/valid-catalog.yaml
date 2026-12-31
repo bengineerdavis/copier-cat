@@ -10,18 +10,15 @@ templates:
     ref: v0.9.0
     role: overlay
     capabilities: [docs]
-  template-forge:            # a meta-template: stamping it produces a template
+  template-forge:            # a metatemplate: stamping it produces a template
     source: gh:you/template-forge
     ref: v0.4.0
-    role: base
-    produces: subtemplate
+    role: metatemplate
   ci-overlay:                # adds CI files to whatever project it lands in
     source: gh:you/ci-overlay
     role: overlay
 stacks:
   python-service:
     templates: [python-base, docs-overlay]     # order = composition order
-    produces: subproject
   template-factory:
     templates: [template-forge, ci-overlay]
-    produces: subtemplate

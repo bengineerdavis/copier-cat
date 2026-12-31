@@ -11,7 +11,6 @@ target:
   path: /home/you/code/mytool
 stack:
   name: python-service
-  produces: subproject
   definition_digest: sha256:3b9a11
 members:
 - id: python-base
@@ -20,7 +19,6 @@ members:
   resolved:
     commit: a1b2c3d4
   role: base
-  produces: subproject
   answers:
     package_manager: uv
     license: MIT
@@ -35,7 +33,6 @@ members:
   resolved:
     commit: 9f8e7d6c
   role: overlay
-  produces: subproject
   answers:
     site_title: Mytool Docs
   native:

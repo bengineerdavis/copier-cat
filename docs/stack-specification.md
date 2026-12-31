@@ -140,6 +140,10 @@ Each member carries:
 | `answers` | no       | Literal answers, or references to named answer inputs.                                                                                                                                                |
 | `runner`  | no       | Runner-specific settings, namespaced by runner name.                                                                                                                                                  |
 
+The stack's output type is derived from its foundation member: a base makes a
+subproject, a metatemplate makes a subtemplate. Base and metatemplate
+foundations cannot be mixed, and at most one metatemplate is allowed for now.
+
 A stack definition never contains another project's answers. Fresh
 application does not depend on the state of any previously stamped project.
 

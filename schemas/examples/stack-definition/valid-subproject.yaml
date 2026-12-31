@@ -1,5 +1,4 @@
 name: python-service
-produces: subproject
 members:
   - {id: python-base, source: gh:you/python-base-template, ref: v2.3.1, role: base}
   - {id: docs-overlay, source: gh:you/docs-overlay, ref: v0.9.0, role: overlay}

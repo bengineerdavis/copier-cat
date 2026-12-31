@@ -1,0 +1,4 @@
+# MUST FAIL: a stack needs at least one foundation member
+name: broken
+members:
+  - {id: docs-overlay, source: gh:you/docs-overlay, role: overlay}

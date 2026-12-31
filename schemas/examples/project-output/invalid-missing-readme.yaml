@@ -1,0 +1,11 @@
+# MUST FAIL: readme is required
+type: subproject
+name: mytool
+root: /home/you/code/mytool
+vcs: {kind: git, root: /home/you/code/mytool}
+docs: docs/
+license: LICENSE
+manifests: []
+dependencies: []
+structure_rules: .alint.yml
+provenance: [.copier-answers.python-template.yml]

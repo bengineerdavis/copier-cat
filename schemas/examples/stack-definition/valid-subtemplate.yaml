@@ -1,7 +1,6 @@
-# A subtemplate is also a project, so a subproject-producing overlay
-# can add the generated template repo's own CI files.
+# A subtemplate is also a project, so an overlay can add the generated
+# template repo's own CI files.
 name: template-factory
-produces: subtemplate
 members:
-  - {id: template-forge, source: gh:you/template-forge, ref: v0.4.0, role: base, produces: subtemplate}
+  - {id: template-forge, source: gh:you/template-forge, ref: v0.4.0, role: metatemplate}
   - {id: ci-overlay, source: gh:you/ci-overlay, role: overlay}
