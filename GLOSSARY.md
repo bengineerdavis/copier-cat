@@ -4,10 +4,10 @@ The language copier-cat uses. Three groups, by where a term is owned:
 
 1. **[Borrowed from Copier](#borrowed-from-copier)** — cited, unmodified.
    These follow upstream; if Copier redefines one, we follow.
-2. **[Stack vocabulary](#stack-vocabulary)** — owned by the
+1. **[Stack vocabulary](#stack-vocabulary)** — owned by the
    [stack specification](docs/stack-specification.md) and portable with it.
    Definitions live there; this file gists and links rather than restating.
-3. **[copier-cat application vocabulary](#copier-cat-application-vocabulary)**
+1. **[copier-cat application vocabulary](#copier-cat-application-vocabulary)**
    — specific to `copier-cat`, not portable with the stack spec.
 
 `copier-cat` is the package and full executable name; `ccc` is its built-in
@@ -24,7 +24,7 @@ contradicted it. Adopted here 2026-11-22: **member** names a stack entry,
 **subproject** names the generated result. Parent/child language is avoided
 for stack relationships because it suggests inheritance.
 
----
+______________________________________________________________________
 
 ## Borrowed from Copier
 
@@ -78,21 +78,38 @@ names applying multiple templates to the same subproject, and requires a
 different answers file per independently updated template. copier-cat builds
 on that requirement rather than replacing it.
 
----
+______________________________________________________________________
 
 ## Stack vocabulary
 
 A **stack** is structure for applying one or more project templates, ordered
-and composed. Either a project template or a stack produces a subproject; a
-single project template is a valid one-member stack.
+and composed. A stack produces a **subproject** or a **subtemplate**, depending
+on its foundation template; a single project template is a valid one-member
+stack.
 
 Full definitions and field schemas:
+[docs/project-types.md](docs/project-types.md) and
 [docs/stack-specification.md](docs/stack-specification.md). Terms below are
 gists with links to the defining sections.
 
+**Project**:
+A version-controlled directory tree with its own identity and history; a git
+repository (working tree plus `.git`) is the canonical form. The unit
+copier-cat renders, updates, and validates. → [project](docs/project-types.md#project)
+
+**Subproject**:
+A project produced by rendering a project template. Includes an ordinary
+working project and a subtemplate. → [output types](docs/project-types.md#output-types)
+
+**Subtemplate**:
+A subproject that is itself a project template; stamping it produces a
+subproject. The product of a metatemplate.
+
 **Stack**:
-An ordered composition of project templates that can produce a subproject.
-Not template inheritance.
+A project template composed of at least one foundation member (a base or a
+metatemplate) plus zero or more overlays. It produces the foundation's product:
+a subproject from a base, a subtemplate from a metatemplate. Not template
+inheritance.
 
 **Stack definition**:
 The reusable, ordered input — what was *asked for*. Stored in the `definition`
@@ -109,14 +126,32 @@ A stack definition with no name and no catalog entry, constructed at the
 point of use. Same data type as a named stack; anonymity affects reusability,
 not persistence. Single-template use needs no named stack.
 
-**Role**:
-A project template's intended contribution: `base`, `specialization`, or
-`overlay`. Metadata about intent, not a different template technology, and
-never by itself evidence of incompatibility.
+**Template type**:
+What a template makes. A **base** makes a subproject; a **metatemplate** makes
+a subtemplate; an **overlay** makes files and tasks scoped to a purpose or
+responsibility. A template type is named by its product, not by compatibility.
+A **specialization** is a deferred overlay type (CCC-71).
+→ [template types](docs/project-types.md#template-types)
 
-**Base** / **Specialization** / **Overlay**:
-The foundation; a project shape that may presuppose a foundation; and an
-additive, cross-cutting concern independent of a particular language base.
+**Base**:
+A self-sufficient project template that always produces a subproject. It can
+render a complete project alone and serves as the foundation of a subproject
+stack.
+
+**Metatemplate**:
+A self-sufficient project template whose product is a subtemplate. A template
+kind, not an output type and not a subtype of subtemplate. It serves as the
+foundation of a subtemplate stack.
+
+**Overlay**:
+A project template that does not produce a project on its own. It adds or owns
+files and tasks scoped to a purpose or responsibility (for example docs, CI, or
+agentic tooling) and can attach to a subproject or a subtemplate without
+changing its output type.
+
+**Specialization**:
+A deferred type of overlay that transforms a given base and expects one or
+more bases as a dependency. Not part of the current model.
 
 **Application state**:
 The per-subproject record of what was *actually applied* — resolved sources,
@@ -160,7 +195,7 @@ templates and macros. **Not** a stack position — use **member**.
 An internal concern within one project template, such as environment setup or
 task management. Not an independently rendered stack member.
 
----
+______________________________________________________________________
 
 ## copier-cat application vocabulary
 

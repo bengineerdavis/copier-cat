@@ -1,0 +1,139 @@
+# Project and template types
+
+Status: draft, version 0.1. Owner: bdavis. Last reviewed 2026-12-31.
+
+This document defines projects, generated outputs, template types, and the
+minimal complete project skeleton. It is tool-neutral: Copier is an adapter,
+not part of the definitions. The [Copier mapping](#copier-mapping) at the end
+names the concrete files and settings that let copier-cat validate the
+definitions today.
+
+## Project
+
+A **project** is a version-controlled directory tree with its own identity and
+history. A git repository (working tree plus `.git`) is the canonical form.
+The project is the unit copier-cat renders, updates, and validates; a
+repository is its storage, and a working tree alone is not yet a project.
+
+Rejected definitions: any directory (no identity or history), the VCS object
+store alone (no files to work in), and "project = template" (the template is
+the reusable source; the project is the generated instance).
+
+## Output types
+
+Every project produced by copier-cat is one of two output types:
+
+- **Subproject** — a project produced by rendering a project template. An
+  ordinary working project unless it is also a subtemplate.
+- **Subtemplate** — a subproject that is itself a project template. Stamping a
+  subtemplate produces a subproject. It is the product of a metatemplate.
+
+A subtemplate is a subtype of subproject: every subtemplate is a project and
+answers to the same minimal project attributes.
+
+## Template types
+
+A template type is named by what it makes. Roles describe the part a template
+plays in a stack; product type is separate.
+
+| Template type                         | Makes                                                       | Self-sufficient?                              | Foundation of a stack?       |
+| ------------------------------------- | ----------------------------------------------------------- | --------------------------------------------- | ---------------------------- |
+| **Base** (project template)           | **subproject**                                              | Yes: renders a complete project alone         | Yes, for a subproject stack  |
+| **Metatemplate**                      | **subtemplate**                                             | Yes: renders a complete template alone        | Yes, for a subtemplate stack |
+| **Overlay**                           | **files and tasks** scoped to one purpose or responsibility | No: needs a target project                    | No                           |
+| **Specialization** (deferred, CCC-71) | transforms a given base                                     | No: expects one or more bases as a dependency | No                           |
+
+A metatemplate is a template kind, not an output type. Its product is a
+subtemplate; it is not a subtype of subtemplate.
+
+A **stack** is a project template composed of at least one foundation member —
+a base (making a subproject) or a metatemplate (making a subtemplate) — plus
+zero or more overlays. All foundation members must have the same kind. A stack
+produces the foundation's product; overlays never change the output type.
+
+## Minimal complete project skeleton
+
+Every generated (sub)project must validate as a single typed object. These
+attributes are universal; everything else is required by the template's
+structure rules, not by the output type.
+
+| Attribute         | Requirement                                                            | Tool-neutral meaning                                                                   |
+| ----------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `type`            | `subproject` or `subtemplate`                                          | Declared by the producing template/stack and confirmed on the rendered output          |
+| `name`            | stable project identity                                                | Matches the root directory and manifest identity                                       |
+| `root`            | one project directory                                                  | The project boundary, also a VCS repository root                                       |
+| `vcs`             | version control present                                                | Git is required; the repository is the project's history anchor                        |
+| `manifest`        | at least one manifest at root, named by the template's structure rules | Declares what the project is; for a subtemplate this includes the template declaration |
+| `structure_rules` | expected-structure contract, e.g. `.alint.yml`                         | Every template ships rules for what its output must contain; validation runs them      |
+| `provenance`      | template identity, resolved versions, and answers                      | Makes the project updatable without copier-cat; one record per applied member          |
+
+A minimal subproject example (base `python-project-template`): root directory,
+`pyproject.toml` manifest, `.alint.yml`, `.copier-answers.python-template.yml`,
+git repository, source and tests as required by that template's alint rules.
+
+A minimal subtemplate example (metatemplate output): root directory, generated
+`copier.yml` template declaration, template source tree (`template/` or
+`_subdirectory` root), generated `.alint.yml` rules for the future subproject,
+and the metatemplate's answers/provenance record.
+
+Not universal: README, license, source layout, tests, and version files are
+required only when a template's alint rules say so.
+
+### Typed output object
+
+```text
+ProjectOutput
+  type:            subproject | subtemplate
+  name:            string
+  root:            path
+  vcs:             { kind: git, root: path }
+  manifest:        path
+  structure_rules: path
+  provenance:      [path, ...]
+```
+
+Validation compares the declared template/stack output type with this object
+and runs the template's alint rules. A mismatch fails loudly; copier-cat never
+reclassifies a result silently.
+
+## Present / not present by template type
+
+|                          | Base                                                   | Overlay                                                                  | Metatemplate                                                                                  |
+| ------------------------ | ------------------------------------------------------ | ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| **Product**              | Complete subproject                                    | Scoped files and tasks                                                   | Complete subtemplate                                                                          |
+| **Self-sufficient**      | Yes                                                    | No; needs a target                                                       | Yes                                                                                           |
+| **Template declaration** | Own questions and settings                             | Own questions and settings for its concern                               | Own authoring questions; produces a template's declaration                                    |
+| **Template tree**        | Full project skeleton                                  | Only the files it owns or contributes                                    | Template declaration, template tree, tests, and structure rules for the generated subtemplate |
+| **Tasks**                | Project setup/update tasks                             | Tasks for its responsibility                                             | Tasks for the generated template repository                                                   |
+| **Not present**          | No dependency on another template; no required overlay | No complete project skeleton, no project identity, no output-type change | No generated application code; no base/overlay required for validity                          |
+
+## How metatemplates are generated
+
+- **Authored directly** as a project template whose output is a template. The
+  existing `copier-template-copier-template` uses a template subdirectory and
+  suffix so the generated template's Jinja stays literal, then emits a
+  `copier.yml`, template tree, docs, tests, and `.alint.yml` rules.
+- **Composed as a stack**: a metatemplate foundation plus overlays (for
+  example CI) produces a subtemplate. By product that stack is a composite
+  metatemplate.
+- **Generated by another metatemplate** (a metatemplate producing a
+  metatemplate) is a later roadmap item, not part of this definition.
+
+## Copier mapping
+
+The definitions above are runner-neutral. Copier supplies these concrete
+attributes for validation:
+
+| Tool-neutral attribute       | Copier mechanism                                                                                |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| Template declaration         | `copier.yml` at the template root; for a subtemplate, the generated template's own `copier.yml` |
+| Template content root        | `_subdirectory` (defaults to the repository root)                                               |
+| Template suffix and escaping | `_templates_suffix`, `_envops`                                                                  |
+| Questions                    | Questions in `copier.yml`                                                                       |
+| Provenance and native update | `.copier-answers.<name>.yml` per member; `copier update -a <answers_file>`                      |
+| Tasks and migrations         | `_tasks`, `_migrations`                                                                         |
+| Expected structure rules     | `.alint.yml` (extends alint bundles) run by `alint`                                             |
+| Version control              | Git repository at the project root                                                              |
+
+These are adapter fields, not the definitions. A different rendering runner
+supplies its own equivalents at the same seam.

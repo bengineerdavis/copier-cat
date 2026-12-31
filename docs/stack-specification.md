@@ -7,7 +7,9 @@ its application to a project. It is the authoritative source for those
 structures. The [protocol](stack-protocol.md) defines the operations over
 them; [copier-cat vs copier](copier-cat-vs-copier.md) explains them to users
 and is derived from this document and the protocol, never written
-independently.
+independently. [Project and template types](project-types.md) defines the
+output types, template types, and minimal complete project skeleton that a
+stack's rendered proposal must validate against.
 
 ## Goals and non-goals
 
@@ -36,10 +38,10 @@ Three rules keep the seam honest:
 1. Every runner-specific concept is confined to a `runner` object, never
    promoted to a top-level field. A stack definition with no Copier-specific
    keys must remain meaningful to a reader who has never used Copier.
-2. The neutral terms are **source**, **ref**, **answers**, and
+1. The neutral terms are **source**, **ref**, **answers**, and
    **application state**. Copier's `_src_path`, `_commit`, answers file,
    and update command are one runner's *projection* of those terms.
-3. A runner may decline an operation it cannot express. Unsupported is a
+1. A runner may decline an operation it cannot express. Unsupported is a
    reported outcome, never a silent downgrade.
 
 Future candidates named by the maintainer 2026-11-22 — Cookiecutter, cruft,
@@ -119,24 +121,24 @@ The `definition` section contains the complete, ordered input for applying
 templates. One template is a valid one-member stack and needs no
 composition-specific configuration.
 
-| Field | Required | Meaning |
-| --- | --- | --- |
-| `schema_version` | yes | Integer. Consumers must reject a major version they do not understand. |
-| `name` | for a named stack | Stable identifier within a catalog. An anonymous stack omits it. |
-| `members` | yes | Ordered, non-empty list of member objects. |
-| `composition` | no | Declared precedence rules and format adapters. Absence means review on collision. |
-| `requirements` | no | Explicit constraints a consumer must validate, such as at least one base. |
+| Field            | Required          | Meaning                                                                                                           |
+| ---------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `schema_version` | yes               | Integer. Consumers must reject a major version they do not understand.                                            |
+| `name`           | for a named stack | Stable identifier within a catalog. An anonymous stack omits it.                                                  |
+| `members`        | yes               | Ordered, non-empty list of member objects.                                                                        |
+| `composition`    | no                | Declared precedence rules and format adapters. Absence means review on collision.                                 |
+| `requirements`   | no                | Explicit constraints a consumer must validate, such as at least one foundation member (a base or a metatemplate). |
 
 Each member carries:
 
-| Field | Required | Meaning |
-| --- | --- | --- |
-| `id` | yes | Stable identity for this member within the stack. Used in reports and diffs. |
-| `source` | yes | A runner-compatible template source. |
-| `ref` | no | Requested version: a tag, commit, or mutable reference. |
-| `role` | yes | `base`, `specialization`, or `overlay`. A role never implies incompatibility. |
-| `answers` | no | Literal answers, or references to named answer inputs. |
-| `runner` | no | Runner-specific settings, namespaced by runner name. |
+| Field     | Required | Meaning                                                                                                                                                                                               |
+| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`      | yes      | Stable identity for this member within the stack. Used in reports and diffs.                                                                                                                          |
+| `source`  | yes      | A runner-compatible template source.                                                                                                                                                                  |
+| `ref`     | no       | Requested version: a tag, commit, or mutable reference.                                                                                                                                               |
+| `role`    | yes      | `base`, `metatemplate`, or `overlay` (specialization deferred). A template type is named by what it makes; it never implies incompatibility. See [project-types.md](project-types.md#template-types). |
+| `answers` | no       | Literal answers, or references to named answer inputs.                                                                                                                                                |
+| `runner`  | no       | Runner-specific settings, namespaced by runner name.                                                                                                                                                  |
 
 A stack definition never contains another project's answers. Fresh
 application does not depend on the state of any previously stamped project.
@@ -158,16 +160,16 @@ rewriting it (principle 7).
 Application state makes no-op detection, interrupted-run recovery, and later
 upgrades possible.
 
-| Field | Meaning |
-| --- | --- |
-| `schema_version` | Record format version. |
-| `project` | Identity and root of the subproject. |
-| `stack` | The stack `name` if named, plus the digest of the definition used. |
-| `members` | Per member: `id`, resolved `source`, resolved `ref` or content digest, resolved answers, and the runner's native stamp locator. |
-| `composition` | The composition rules and adapter versions actually used. |
-| `native` | Per member, the native update command and the native answers path. |
-| `report` | Reference to the resolution report produced at application time. |
-| `status` | `preview`, `applied`, `partial`, or `superseded`. |
+| Field            | Meaning                                                                                                                         |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `schema_version` | Record format version.                                                                                                          |
+| `project`        | Identity and root of the subproject.                                                                                            |
+| `stack`          | The stack `name` if named, plus the digest of the definition used.                                                              |
+| `members`        | Per member: `id`, resolved `source`, resolved `ref` or content digest, resolved answers, and the runner's native stamp locator. |
+| `composition`    | The composition rules and adapter versions actually used.                                                                       |
+| `native`         | Per member, the native update command and the native answers path.                                                              |
+| `report`         | Reference to the resolution report produced at application time.                                                                |
+| `status`         | `preview`, `applied`, `partial`, or `superseded`.                                                                               |
 
 `partial` is a first-class value, not an error to hide. An interrupted run
 records which members were applied so the next run can resume instead of
@@ -196,7 +198,7 @@ Two tiers, cheapest first:
 
 1. **Identity comparison.** Resolved refs and digests match. No render, no
    writes — including no rewrite of native answers files.
-2. **Content comparison.** Required when identity cannot prove equality:
+1. **Content comparison.** Required when identity cannot prove equality:
    a plain directory source, or a mutable ref whose contents may have moved.
    The runner renders into an isolated preview and the resulting
    contributions are compared read-only.
@@ -231,16 +233,16 @@ observable tests rather than documentation alone.
 
 After `ccc` has applied a stack, with `ccc` then removed:
 
-| Operation | Supported by plain Copier |
-| --- | --- |
-| Update one stamped member through its own answers file | Yes |
-| Update several stamped members | Yes, as separate user-run operations |
-| Update a member added by a later stack extension | Yes, once that extension was applied and stamped |
-| Discover and apply a new stack extension | No — requires `ccc` or a manual native equivalent |
-| Reproduce whole-stack composition, attribution, or compatibility reports | No |
-| Recover an interrupted multi-member application as one operation | No |
-| Remove a member and its contributions | No — not provided by `copier update` |
-| Resolve new cross-template conflicts automatically | No — native conflicts stop for review |
+| Operation                                                                | Supported by plain Copier                         |
+| ------------------------------------------------------------------------ | ------------------------------------------------- |
+| Update one stamped member through its own answers file                   | Yes                                               |
+| Update several stamped members                                           | Yes, as separate user-run operations              |
+| Update a member added by a later stack extension                         | Yes, once that extension was applied and stamped  |
+| Discover and apply a new stack extension                                 | No — requires `ccc` or a manual native equivalent |
+| Reproduce whole-stack composition, attribution, or compatibility reports | No                                                |
+| Recover an interrupted multi-member application as one operation         | No                                                |
+| Remove a member and its contributions                                    | No — not provided by `copier update`              |
+| Resolve new cross-template conflicts automatically                       | No — native conflicts stop for review             |
 
 The summary: `ccc` adds orchestration. Removing it loses orchestration, never
 the per-template lifecycle.
