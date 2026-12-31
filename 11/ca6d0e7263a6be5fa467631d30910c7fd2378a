@@ -1,0 +1,26 @@
+GLOSSARY.md
+  s_b040f214f96725::t_6a7773c72797a2 7,10,27,81,86-88,91,95-107,109-112,198
+  s_b040f214f96725::t_0b843690461a2f 129-154
+docs/stack-specification.md
+  s_b040f214f96725::t_bcebf650ac5b81 10-12,41,44,163-172,201,236-245
+  s_b040f214f96725::t_cc5868400243df 124-130,139
+  s_b040f214f96725::t_502895112eae26 134-138,140-141
+docs/project-types.md
+  s_b040f214f96725::t_7ff5d5418706f3 1-139
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "11ca6d0e7263a6be5fa467631d30910c7fd2378a",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
