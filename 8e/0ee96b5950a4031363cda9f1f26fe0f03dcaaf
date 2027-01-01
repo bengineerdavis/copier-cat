@@ -1,0 +1,27 @@
+"backlog/tasks/ccc-79 - Add-path-pattern-schema-dispatch-for-optional-valid-schema-extensions.md"
+  s_b040f214f96725::t_2988cea4844398 1-51
+"backlog/tasks/ccc-78 - Evaluate-optional-schema-extensions-for-generated-output-objects.md"
+  s_b040f214f96725::t_2988cea4844398 1-48
+docs/schema-reference.md
+  s_b040f214f96725::t_54901e33817f3c 101-103
+docs/project-types.md
+  s_b040f214f96725::t_45f019c45981a1 177-180
+ROADMAP.md
+  s_b040f214f96725::t_4a29c57635fad8 139-143
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8e0ee96b5950a4031363cda9f1f26fe0f03dcaaf",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
