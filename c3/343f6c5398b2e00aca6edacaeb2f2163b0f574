@@ -1,0 +1,108 @@
+"backlog/tasks/ccc-66 - Design-VCS-backed-app-state-sync-and-state-indexing-for-save-and-revert.md"
+  s_b040f214f96725::t_2b1a8d87538302 7-8
+schemas/examples/receipt/invalid-applied-without-answers.yaml
+  s_b040f214f96725::t_365d862a21ef68 1-18
+"backlog/tasks/ccc-67 - Version-app-state-layouts-with-migrations-and-one-subdirectory-per-rendered-entity.md"
+  s_b040f214f96725::t_2b1a8d87538302 8-9
+schemas/defs.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+docs/stack-protocol.md
+  s_b040f214f96725::t_80d5d6b974c84c 20-28
+  s_b040f214f96725::t_459996a0d99470 119-121
+  s_b040f214f96725::t_81f406c0786c1c 40-45,95,125
+  s_ca345c2c4bf7f7::t_3a0321eb752d7d 3
+schemas/template-entry.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+docs/stack-specification.md
+  s_b040f214f96725::t_aa3d1ebb5d118c 55-56,59-67,70,80,89,95,99,101,106-108,112-115,118-121
+  s_b040f214f96725::t_8875cf6aba1821 3,39,42-43
+  s_b040f214f96725::t_6c788f38232098 21-23
+  s_b040f214f96725::t_2550a95cf8ca2f 201-203
+  s_b040f214f96725::t_42c99ac7624f29 136-141,145-152,158-184,187-188,237-244
+  s_ca345c2c4bf7f7::t_4958b32ecc76b0 122,245
+"backlog/tasks/ccc-70 - Allow-multiple-meta-templates-in-one-subtemplate-stack.md"
+  s_b040f214f96725::t_2b1a8d87538302 8-9
+docs/schema-reference.md
+  s_b040f214f96725::t_1bf19ed248922c 158-159
+  s_b040f214f96725::t_92c5db05c526fc 175-182
+  s_ca345c2c4bf7f7::t_444fafa5aff625 6-7
+spec.md
+  s_b040f214f96725::t_edfc46d49b5790 86-87,90-91,107-111
+schemas/receipt.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+  s_b040f214f96725::t_4a6fe657d9f199 6,239
+  s_b040f214f96725::t_d30dbe8aaecaf4 271-282
+  s_ca345c2c4bf7f7::t_10dbf855f13ea0 283-284
+"backlog/drafts/draft-7 - Align-the-Collection-definition-with-monorepo-stack-and-template-hosting.md"
+  s_b040f214f96725::t_122dd2a9b91684 1-38
+schemas/stack-artifact.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+  s_b040f214f96725::t_be7071737e495c 35
+"backlog/drafts/draft-9 - Design-attestation-export-for-receipts.md"
+  s_b040f214f96725::t_122dd2a9b91684 1-38
+schemas/stack-definition.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+"backlog/tasks/ccc-69 - Ship-a-plain-starter-template-and-seed-a-git-repository-for-new-subprojects-and-subtemplates.md"
+  s_b040f214f96725::t_2b1a8d87538302 8-9
+"backlog/tasks/ccc-71 - Design-specialization-overlays-with-base-dependencies.md"
+  s_b040f214f96725::t_2b1a8d87538302 8-9
+"backlog/tasks/ccc-65 - Configure-receipt-retention-with-progressive-archive-intervals-in-app-settings.md"
+  s_b040f214f96725::t_2b1a8d87538302 7-8
+schemas/subtemplate.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+"backlog/tasks/ccc-80 - Implement-promoted-stacks-and-explicit-release-cascades.md"
+  s_b040f214f96725::t_6bed10e12795e4 1-51
+"backlog/tasks/ccc-68 - Preflight-check-rendering-engine-and-git-with-loud-human--and-agent-readable-errors.md"
+  s_b040f214f96725::t_2b1a8d87538302 8-9
+ROADMAP.md
+  s_b040f214f96725::t_06dfc88d98cc3f 109-111,155-160,163-166
+"backlog/drafts/draft-8 - Define-unpromotion-for-promoted-stacks.md"
+  s_b040f214f96725::t_122dd2a9b91684 1-38
+schemas/subproject.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+schemas/overlay.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+"backlog/tasks/ccc-64 - Ship-JSON-Schemas-with-validated-examples-for-every-ccc-artifact.md"
+  s_b040f214f96725::t_2b1a8d87538302 7
+  s_b040f214f96725::t_82a0178e3a9bfc 8,25
+src/copier_cat/cli.py
+  s_b040f214f96725::t_f70894680ee061 698,714-715
+schemas/catalog.schema.json
+  s_b040f214f96725::t_005cf9b63fd42a 4
+docs/stack-workflow.md
+  s_b040f214f96725::t_928974cd6fd6dc 25,58-60
+  s_b040f214f96725::t_e4c566c08acd7f 41-42
+GLOSSARY.md
+  s_b040f214f96725::t_d02981c9b91e87 228
+  s_b040f214f96725::t_882c4372af4e13 119-120,123-133,136-137,174-178
+  s_b040f214f96725::t_342670381acbd0 221-227,233-234
+  s_ca345c2c4bf7f7::t_d5714f8084137a 229
+"backlog/decisions/decision-16 - Taxonomy-for-projects-templates-and-receipts.md"
+  s_b040f214f96725::t_3214e945d97d69 1-9,17,21,79,87,150
+  s_b040f214f96725::t_808955aa9e8431 111,167-168
+  s_b040f214f96725::t_4b870778180999 10-16,18-20,22-78,80-86,88-110,112-149,151-166
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c3343f6c5398b2e00aca6edacaeb2f2163b0f574",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    },
+    "s_ca345c2c4bf7f7": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da4558aa7ffe4wQkud5wI8aXc6",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
