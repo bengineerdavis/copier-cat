@@ -22,6 +22,7 @@ from typing import Any
 import copier
 import yaml
 
+from . import _copier_compat  # noqa: F401 — installs the cleanup-race shim
 from .adopt import Rendered, render
 from .merge import TomlMerger
 
