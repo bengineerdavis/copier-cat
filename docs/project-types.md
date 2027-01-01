@@ -174,8 +174,10 @@ Subtemplate adds:  template_root: path
 **Extension rule:** the three output schemas are closed (`unevaluatedProperties: false`). Template-specific requirements extend through the template's
 manifest fields and alint structure rules, not by adding arbitrary fields to the
 output object. If a new common field is needed later, add it once to the shared
-project definition in `defs.schema.json`. Custom output types are deferred
-(CCC-74, with fixed types as the safe default).
+project definition in `defs.schema.json`. Optional schema extensions (CCC-78)
+and path-pattern dispatch for optional valid extension schemas (CCC-79) are
+deferred with closed schemas as the current default. Custom output types are
+deferred separately (CCC-74, with fixed types as the safe default).
 
 Validation compares the declared template/stack output type with this object
 and runs the template's alint rules. A mismatch fails loudly; copier-cat never

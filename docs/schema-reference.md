@@ -98,6 +98,9 @@ At least one of `files` or `tasks` is required. Example:
 
 All three output schemas are closed (`unevaluatedProperties: false`).
 Template-specific requirements extend through manifests and alint rules.
+Optional schema extensions are tracked in CCC-78 (closed is the current
+default), and path-pattern schema dispatch for optional valid extension
+schemas is tracked in CCC-79.
 
 ## Template and stack schemas
 

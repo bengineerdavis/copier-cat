@@ -136,6 +136,11 @@ Not committed to a phase; revisit in this order when their dependencies land.
 - Evaluate whether templates may customize generated output types; fixed
   subproject, subtemplate, and overlay types are the current default (CCC-74,
   low priority).
+- Evaluate optional schema extensions for generated output objects; schemas
+  are closed for now (CCC-78, low priority).
+- Path-pattern schema dispatch for optional valid schema extensions, so files
+  matching a structural pattern can validate against a schema without opening
+  the core output schemas (CCC-79).
 - Specialization overlays that transform a given base and declare base
   dependencies (CCC-71, low priority; deferred until current project templates
   and metatemplates are in use).
