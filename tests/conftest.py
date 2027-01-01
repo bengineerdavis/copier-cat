@@ -5,8 +5,9 @@ templates — a git repo with a copier.yml, the answers-file jinja
 convention, and content files — rather than mocking the render.
 """
 
+import os
 import subprocess
-from collections.abc import Mapping
+from collections.abc import Iterator, Mapping
 from pathlib import Path
 
 import pytest
@@ -124,6 +125,31 @@ def project(tmp_path: Path) -> Path:
     (root / "notes.txt").write_text("project note\n")
     (root / "keep.txt").write_text("project only\n")
     return root
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _copier_shim_for_subprocess_runs(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> Iterator[None]:
+    """Subprocess copier runs (`python -m copier update`) never import
+    copier_cat, so the cleanup-race shim (_copier_compat) never installs
+    there — and the machine's git-ai daemon races their temp-repo cleanup
+    (CCC-48's residual). A sitecustomize module on PYTHONPATH installs the
+    shim at every such interpreter's startup.
+    """
+    shim_dir = tmp_path_factory.mktemp("copier-shim")
+    (shim_dir / "sitecustomize.py").write_text(
+        "try:\n"
+        "    import copier_cat._copier_compat  # noqa: F401\n"
+        "except Exception:  # the shim must never break a copier run\n"
+        "    pass\n",
+        encoding="utf-8",
+    )
+    existing = os.environ.get("PYTHONPATH", "")
+    os.environ["PYTHONPATH"] = (
+        f"{shim_dir}{os.pathsep}{existing}" if existing else str(shim_dir)
+    )
+    yield
 
 
 @pytest.fixture(autouse=True)

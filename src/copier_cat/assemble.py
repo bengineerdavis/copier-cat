@@ -549,6 +549,23 @@ def _validate(
     )
 
 
+_VALIDATION_CACHE_NAMES = frozenset(
+    {".pytest_cache", "__pycache__", ".mypy_cache", ".ruff_cache", ".cache"}
+)
+
+
+def _validation_cache_ignore(directory: str, names: list[str]) -> list[str]:
+    """Drop test-runner and interpreter caches at the destination write.
+
+    Validation runs the generated suite inside the preview, and that run
+    leaves caches (.pytest_cache, __pycache__, ...) behind. The preview is
+    the working area; the destination is the shipped project — the write
+    step is the boundary, per CCC-63, and validation caches are never
+    shipped regardless of what validation did.
+    """
+    return [name for name in names if name in _VALIDATION_CACHE_NAMES]
+
+
 def _gitignore_lines(text: str) -> list[str]:
     """Retain ordered rules and comments; deduplicate only exact lines."""
     lines = text.splitlines()
@@ -926,7 +943,11 @@ def assemble(
             _write_stack_artifact(
                 final_preview, stack, renders, answers, status="applied"
             )
-            shutil.copytree(final_preview, destination)
+            shutil.copytree(
+                final_preview,
+                destination,
+                ignore=_validation_cache_ignore,
+            )
         commands = _native_update_commands(renders)
         return AssemblyPlan(
             stack=stack,

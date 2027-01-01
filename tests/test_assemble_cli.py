@@ -665,3 +665,19 @@ def test_unquoted_leading_zero_ref_names_the_quoting_fix(
     payload = json_payload(result)
     assert payload["stage"] == "catalog"
     assert "quote" in payload["error"]
+
+
+def test_written_project_carries_no_validation_caches(
+    catalog, python_template, destination
+):
+    """CCC-63: validation runs the suite inside the preview; the caches that
+    run creates (.pytest_cache, __pycache__) must not reach the destination."""
+    result = invoke(catalog, destination, "--yes", "--json")
+    assert result.exit_code == 0, result.output + result.stderr
+    # The boundary is the write step: whatever validation left in the
+    # preview, the destination carries none of it.
+    assert not (destination / ".pytest_cache").exists()
+    assert list(destination.rglob("__pycache__")) == []
+    assert list(destination.rglob("*.pyc")) == []
+    assert list(destination.rglob(".mypy_cache")) == []
+    assert list(destination.rglob(".ruff_cache")) == []
