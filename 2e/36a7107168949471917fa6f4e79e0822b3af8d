@@ -1,0 +1,23 @@
+docs/schema-reference.md
+  s_b040f214f96725::t_8b73350445a97d 1-188
+docs/project-types.md
+  s_b040f214f96725::t_c07eb90587b370 140-141
+"backlog/tasks/ccc-76 - Automate-Markdown-schema-reference-updates-from-JSON-Schema-sources.md"
+  s_b040f214f96725::t_c44dcf1d1a91ca 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2e36a7107168949471917fa6f4e79e0822b3af8d",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
