@@ -1,0 +1,19 @@
+"backlog/tasks/ccc-64 - Ship-JSON-Schemas-with-validated-examples-for-every-ccc-artifact.md"
+  s_b040f214f96725::t_65206491adaa8a 8,36,40,46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4da1a46f3659e83357afdf2a74837336c5b6a28e",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
