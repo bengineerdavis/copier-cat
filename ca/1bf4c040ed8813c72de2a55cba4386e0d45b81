@@ -1,0 +1,20 @@
+"backlog/completed/ccc-48 - Identify-and-stabilize-the-flaky-suite-test.md"
+  s_342f5fd21cf5d1::t_76f5f8b618d344 6,51
+  s_342f5fd21cf5d1::t_baa76408b09e48 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ca1bf4c040ed8813c72de2a55cba4386e0d45b81",
+  "prompts": {},
+  "sessions": {
+    "s_342f5fd21cf5d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e4e889261ffe462WBmdcQd2Bz7",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
