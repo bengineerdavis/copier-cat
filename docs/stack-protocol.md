@@ -1,6 +1,6 @@
 # Stack protocol
 
-Status: draft, version 0.1. Owner: bdavis. Last reviewed 2026-11-22.
+Status: draft, version 0.1. Owner: bdavis. Last reviewed 2026-12-31.
 
 The operations over the artifacts in the
 [stack specification](stack-specification.md). Read that document first; this
@@ -17,15 +17,15 @@ marks it shipped. The verified baseline: `copy`, `adopt`, `merge`,
 Seven operations, all available to humans and agents with identical
 semantics. None of them commits, pushes, or opens a pull request.
 
-| Operation | Reads | Writes | Consent |
-| --- | --- | --- | --- |
-| `resolve` | Stack definition, catalog, runner metadata | Nothing | None; may require separate approval to download an unknown source |
-| `validate` | Resolved plan, rendered preview | Preview only | None beyond preview creation |
-| `preview` | Same as validate, plus composition | Preview only | Never writes the destination |
-| `apply` | Approved plan | Exactly the approved write scope | Explicit, at the moment of the write |
-| `diff` | Stack artifact, current resolved inputs | Nothing | None |
-| `upgrade` | Stack artifact's definition and application sections | One subproject | Explicit, project scope only |
-| `inspect` | Definitions, records, reports | Nothing | None |
+| Operation  | Reads                                                 | Writes                           | Consent                                                           |
+| ---------- | ----------------------------------------------------- | -------------------------------- | ----------------------------------------------------------------- |
+| `resolve`  | Stack definition, catalog, runner metadata            | Nothing                          | None; may require separate approval to download an unknown source |
+| `validate` | Resolved plan, rendered preview                       | Preview only                     | None beyond preview creation                                      |
+| `preview`  | Same as validate, plus composition                    | Preview only                     | Never writes the destination                                      |
+| `apply`    | Approved plan                                         | Exactly the approved write scope | Explicit, at the moment of the write                              |
+| `diff`     | Stack artifact, current resolved inputs               | Nothing                          | None                                                              |
+| `upgrade`  | Stack artifact definition and native answers bindings | One subproject                   | Explicit, project scope only                                      |
+| `inspect`  | Definitions, records, reports                         | Nothing                          | None                                                              |
 
 `resolve`, `validate`, `preview`, `diff`, and `inspect` are read-only with
 respect to the user's project. They must never prompt for project writes,
@@ -37,12 +37,12 @@ approval.
 `copier-cat` is the package and unambiguous executable; `ccc` is the built-in
 local alias. `cc` is never used — it is the system C compiler.
 
-| Command | Target | Native equivalent | Status |
-| --- | --- | --- | --- |
-| `ccc copy DESTINATION (--template SOURCE \| --stack STACK)` | A **new** project | `copier copy` | Shipped (`--stack`); `--template` designed |
-| `ccc adopt [PROJECT] (--template SOURCE \| --stack STACK)` | Existing project, first stamp | copier#2486 (does not exist upstream) | `adopt` shipped; `--stack` designed |
-| `ccc upgrade [PROJECT] [--stack STACK]` | One already-stamped subproject | `copier update -a ANSWERS_FILE` | Designed |
-| `ccc stack new/edit/show/list` | Reusable definitions and catalog | None; Copier has no stack concept | `show`/`list` shipped |
+| Command                                                     | Target                           | Native equivalent                     | Status                                     |
+| ----------------------------------------------------------- | -------------------------------- | ------------------------------------- | ------------------------------------------ |
+| `ccc copy DESTINATION (--template SOURCE \| --stack STACK)` | A **new** project                | `copier copy`                         | Shipped (`--stack`); `--template` designed |
+| `ccc adopt [PROJECT] (--template SOURCE \| --stack STACK)`  | Existing project, first stamp    | copier#2486 (does not exist upstream) | `adopt` shipped; `--stack` designed        |
+| `ccc upgrade [PROJECT] [--stack STACK]`                     | One already-stamped subproject   | `copier update -a ANSWERS_FILE`       | Designed                                   |
+| `ccc stack new/edit/show/list`                              | Reusable definitions and catalog | None; Copier has no stack concept     | `show`/`list` shipped                      |
 
 Three verbs, three different acts, and the native equivalents are the
 teaching surface required by decision-6. `copy` creates, `adopt` brings an
@@ -92,7 +92,7 @@ separately reviewable stages (Q13, 2026-11-22).
 1. **Template compatibility.** Render each member in an isolated preview and
    compose contributions. Report shared-file collisions, precedence choices,
    unsupported overlaps, and the questions needed to settle them.
-2. **Project application.** Only after template composition is resolved,
+1. **Project application.** Only after template composition is resolved,
    show the changes against the existing project, including local drift and
    the backup and restore scope.
 
@@ -116,12 +116,13 @@ Principles 6 and 7 (`decision-10`) bind every operation here.
   work, not a no-op. `upgrade` exists for exactly that case.
 - `adopt` stamps a template only once. Re-invoking it for an already-stamped
   member refuses and points at `upgrade`.
-- Partial failure records `partial` and which members were applied, so the
-  next run resumes rather than re-applies.
+- Partial failure writes a new `partial` receipt naming which members were
+  applied, so the next run resumes rather than re-applies. Earlier receipts are
+  never rewritten.
 - Before any destructive project write, `ccc` takes a restorable backup.
   Removed content goes to quarantine, the only staging area, and restore is a
   first-class operation. Reset and restore requirements are owned by CCC-34 on
-   `docs/idempotency-immutability-principle`;
+  `docs/idempotency-immutability-principle`;
   this protocol does not invent them here.
 
 ## Combined stack-and-project operations

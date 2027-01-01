@@ -695,7 +695,7 @@ _STACK_WORKFLOW_LINES: list[tuple[str, str]] = [
     ("plain", ""),
     ("plain", "      ccc stack new NAME"),
     ("plain", "            |  define members: template ids, roles, sources,"),
-    ("plain", "            |  refs, answers"),
+    ("plain", "            |  refs, capabilities"),
     ("plain", "            v"),
     ("plain", "      ccc stack edit NAME <--------- iterate as templates evolve"),
     ("plain", "            |                       |"),
@@ -711,8 +711,8 @@ _STACK_WORKFLOW_LINES: list[tuple[str, str]] = [
     ("shipped", "      ccc copy DEST --stack NAME"),
     ("plain", ""),
     ("plain", "  the stack artifact (<stack>.stack.yml) that ccc copy writes is a"),
-    ("plain", "  disposable record of ONE application - never a definition source;"),
-    ("plain", "  native updates never read it"),
+    ("plain", "  disposable project record (definition + native bindings) - never a"),
+    ("plain", "  definition source; native updates never read it"),
 ]
 
 # The docs-embedded renderings: the maps' plain text, derived from the

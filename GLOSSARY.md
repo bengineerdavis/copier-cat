@@ -116,12 +116,25 @@ inheritance.
 **Stack definition**:
 The reusable, ordered input — what was *asked for*. Stored in the `definition`
 section of the subproject's `<stack name>.stack.yml`; a catalog may also hold
-reusable definitions.
+reusable definitions. A definition does not version; changed refs are reviewed
+stack edits. A **promoted stack** has its own version line.
 → [definition](docs/stack-specification.md#stack-namestackyml)
+
+**Promote**:
+Save a stack definition as its own stampable, versioned template identity.
+Ends definitionhood; an explicit release cascade follows a reviewed member-pin
+edit.
+
+**Promoted stack**:
+A composite, versioned stack identity composed by ccc from independent members,
+with their native answers files and update paths preserved. Not a standalone
+Copier template (standalone Copier templates are exports); collection hosting
+is orthogonal. See [decision-16](backlog/decisions/decision-16%20-%20Taxonomy-for-projects-templates-and-receipts.md).
 
 **Member**:
 One entry in a stack: an ordered reference to a project template, with its
-ref, role, and answers. **Not** "layer" — see the provenance note above.
+ref, role, capabilities, and trust settings. **Not** "layer" — see the
+provenance note above.
 
 **Anonymous stack**:
 A stack definition with no name and no catalog entry, constructed at the
@@ -158,10 +171,11 @@ more bases as a dependency. Not part of the current model.
 **Application state**:
 The per-subproject record of what was *actually applied* — resolved sources,
 refs or content digests, answers, composition rules, and native update paths.
-Stored in the `application` section of the same `<stack name>.stack.yml` as
-its definition; not a second stamp file. One definition yields many
-application states. Disposable without impairing native updates.
-→ [application state](docs/stack-specification.md#application-section)
+Native answers files own each member's current version and answers; receipts
+record each operation; the stack artifact binds members to their answers files
+(`native`) and may reference the latest receipt. Disposable without impairing
+native updates.
+→ [native bindings and receipts](docs/stack-specification.md#native-bindings-and-receipts)
 
 **Composition**:
 Combining identified contributions from independently rendered templates into
@@ -204,10 +218,20 @@ ______________________________________________________________________
 Specific to copier-cat. These stay behind if the stack specification is ever
 extracted.
 
+**Receipt**:
+An immutable record of one copier-cat operation on a subproject, subtemplate,
+or template, stored as one YAML file per operation. Every attempt — including
+failures and refusals — writes a new receipt; earlier receipts are never
+rewritten. Receipts record resolved commits or content digests, full applied
+answers for applied members, rules actually applied, and failures. They never
+describe current project state; native answers files own that.
+→ [schema reference](docs/schema-reference.md#receiptschemasjson), [decision-16](backlog/decisions/decision-16%20-%20Taxonomy-for-projects-templates-and-receipts.md)
+
 **Stamped project**:
 A subproject with a valid answers file and a recorded baseline, so plain
 `copier update` works on it. The per-template answers file is the native
-baseline; the stack artifact records stack-level application state.
+baseline; the stack artifact binds members to those answers files and may
+reference the latest receipt.
 _Avoid_: managed project, template-ed project
 
 **Adopt**:

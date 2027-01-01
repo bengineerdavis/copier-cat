@@ -4,8 +4,8 @@ title: Ship JSON Schemas with validated examples for every ccc artifact
 status: To Do
 created_date: 2026-12-31 18:02
 references:
-- backlog/drafts/draft-6 - Taxonomy-for-stack-templates-and-receipts.md
-updated_date: 2027-01-01 00:26
+- backlog/decisions/decision-16 - Taxonomy-for-projects-templates-and-receipts.md
+updated_date: 2027-01-01 06:29
 ---
 
 ## Description
@@ -22,7 +22,7 @@ Ship:
 
 Constraints:
 
-- The schemas follow the draft-6 taxonomy; when draft-6 becomes a decision record, the schemas cite it.
+- The schemas follow the decision-16 taxonomy; the schemas cite it.
 - Shared concepts are defined once, in defs.schema.json, and referenced everywhere else.
 - Copier-owned files (native answers files) are never given a copier-cat schema.
 - The schema is the backstop for output-type rules; ccc reports them in plain language first.
@@ -30,7 +30,6 @@ Constraints:
 
 Requested by the maintainer 2026-12-31: schemas and their examples are a copier-cat feature, used for testing, mocking, and validation by default.
 <!-- SECTION:DESCRIPTION:END -->
-
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 schemas/ holds the catalog, template-entry, stack-definition, stack-artifact, receipt, and defs schemas, each valid Draft 2020-12 with every key described

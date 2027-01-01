@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bengineerdavis/copier-cat/schemas/stack-definition.schema.json",
+  "$comment": "Implements the decision-16 taxonomy (backlog/decisions/decision-16 - Taxonomy-for-projects-templates-and-receipts.md).",
   "title": "Stack definition",
   "description": "The expanded, ordered input for applying one or more project templates, as stored in a project's stack artifact: what the NEXT application should do. It holds policy only. Each member's current version and applied answers belong to that member's native answers file and are never copied here. Template type is named by what it makes: base -> subproject, metatemplate -> subtemplate, overlay -> files and tasks. A stack has at least one foundation member (base or metatemplate) and may have overlays; base and metatemplate foundations cannot be mixed, and at most one metatemplate is allowed per stack for now. The output type is the foundation's product.",
   "type": "object",

@@ -5,7 +5,8 @@ status: To Do
 created_date: 2026-12-31 18:37
 priority: low
 references:
-- backlog/drafts/draft-6 - Taxonomy-for-stack-templates-and-receipts.md
+- backlog/decisions/decision-16 - Taxonomy-for-projects-templates-and-receipts.md
+updated_date: 2027-01-01 06:28
 ---
 
 ## Description

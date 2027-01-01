@@ -1,8 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bengineerdavis/copier-cat/schemas/receipt.schema.json",
+  "$comment": "Implements the decision-16 taxonomy (backlog/decisions/decision-16 - Taxonomy-for-projects-templates-and-receipts.md).",
   "title": "Receipt",
-  "description": "What copier-cat did: an immutable record of one copier-cat operation on a subproject, a subtemplate, or a template. Every attempt writes a new receipt, including failures and refusals. Earlier receipts are never changed, so a failed attempt can be compared directly with the last successful one through 'previous'. A receipt is an event record: it never claims to describe the target's current state, which belongs to the runner's native answers files. Unique to copier-cat. Distinct from the resolution report, which is the human-reviewable evidence of contributions and conflicts. Stored as YAML, one file per receipt.",
+  "description": "What copier-cat did: an immutable record of one copier-cat operation on a subproject, a subtemplate, or a template. Every attempt writes a new receipt, including failures and refusals. Earlier receipts are never changed, so a failed attempt can be compared directly with the last applied one through 'previous'. A receipt is an event record: it never claims to describe the target's current state, which belongs to the runner's native answers files. Unique to copier-cat. Distinct from the resolution report, which is the human-reviewable evidence of contributions and conflicts. Stored as YAML, one file per receipt.",
   "type": "object",
   "required": [
     "schema_version",
@@ -235,7 +236,7 @@
         "answers": {
           "type": "object",
           "additionalProperties": true,
-          "description": "Answers actually applied, as full values. Needed to rebuild the result."
+          "description": "Answers actually applied, as full values. Required when status is 'applied' (an empty object is allowed for templates with no questions), because a receipt is the rebuild evidence."
         },
         "native": {
           "$ref": "defs.schema.json#/$defs/native"
@@ -265,6 +266,20 @@
           "then": {
             "required": [
               "resolved"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "applied"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "answers"
             ]
           }
         }

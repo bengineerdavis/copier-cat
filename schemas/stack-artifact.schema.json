@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bengineerdavis/copier-cat/schemas/stack-artifact.schema.json",
+  "$comment": "Implements the decision-16 taxonomy (backlog/decisions/decision-16 - Taxonomy-for-projects-templates-and-receipts.md).",
   "title": "Stack artifact (<stack name>.stack.yml)",
   "description": "The project-local file that records which stack manages this project. Disposable: deleting it loses copier-cat's orchestration data, never native updates. schema_version 2 holds only what the runner cannot express (membership, order, roles, requested refs, composition policy, and the member-to-answers-file binding) and copies nothing the native answers files own. schema_version 1 is the format shipped today. copier-cat reads it but writes version 2.",
   "oneOf": [
@@ -31,7 +32,7 @@
         "last_receipt": {
           "type": "string",
           "minLength": 1,
-          "description": "Id of the receipt for the most recent copier-cat operation on this project. It describes copier-cat's last action, not the project's current state, so a plain runner update does not make it wrong. The receipt itself lives in the receipt store, which may not exist on another machine until receipt storage is synced. Proposed, pending the Q13 ruling."
+          "description": "Id of the receipt for the most recent copier-cat operation on this project. It describes copier-cat's last action, not the project's current state, so a plain runner update does not make it wrong. The receipt itself lives in the receipt store, which may not exist on another machine until receipt storage is synced."
         }
       }
     },

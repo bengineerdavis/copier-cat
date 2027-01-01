@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bengineerdavis/copier-cat/schemas/subtemplate.schema.json",
+  "$comment": "Implements the decision-16 taxonomy (backlog/decisions/decision-16 - Taxonomy-for-projects-templates-and-receipts.md).",
   "title": "Subtemplate",
   "description": "Validated output object for a subtemplate: a project that is itself a project template and produces subprojects. Carries the universal project floor plus its template contract: a template-purpose manifest and template_root.",
   "$ref": "defs.schema.json#/$defs/project",

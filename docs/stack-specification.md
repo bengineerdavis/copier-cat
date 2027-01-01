@@ -1,6 +1,6 @@
 # Stack specification
 
-Status: draft, version 0.1. Owner: bdavis. Last reviewed 2026-11-22.
+Status: draft, version 0.2. Owner: bdavis. Last reviewed 2026-12-31.
 
 This document defines the data structures `ccc` uses to describe a stack and
 its application to a project. It is the authoritative source for those
@@ -18,8 +18,9 @@ than something hidden in a session, an agent prompt, or a tool's memory.
 Two properties matter more than any field:
 
 - A stack definition is **reusable input**, stored in the subproject's
-  `<stack name>.stack.yml` alongside its own application state. A catalog may
-  additionally hold reusable definitions; no separate stamp file is required.
+  `<stack name>.stack.yml` alongside its bindings to native answers files. A
+  catalog may additionally hold reusable definitions; no separate stamp file is
+  required. Receipts record operations as immutable events.
 - A stamped project remains understandable and updatable **without `ccc`**.
 
 Non-goals for this version: template inheritance, a competing renderer, an
@@ -35,11 +36,11 @@ second runner.
 
 Three rules keep the seam honest:
 
-1. Every runner-specific concept is confined to a `runner` object, never
+1. Every runner-specific concept is confined to adapter-projected fields, never
    promoted to a top-level field. A stack definition with no Copier-specific
    keys must remain meaningful to a reader who has never used Copier.
-1. The neutral terms are **source**, **ref**, **answers**, and
-   **application state**. Copier's `_src_path`, `_commit`, answers file,
+1. The neutral terms are **source**, **ref**, **answers**, **native answers
+   binding**, and **receipt**. Copier's `_src_path`, `_commit`, answers file,
    and update command are one runner's *projection* of those terms.
 1. A runner may decline an operation it cannot express. Unsupported is a
    reported outcome, never a silent downgrade.
@@ -51,16 +52,22 @@ implementation.
 
 ## Artifacts
 
-Two artifacts, versioned independently, specified together in this one
-document so that an extracted stack specification carries both with it:
+Three artifacts, versioned independently, specified together in this one
+document so that an extracted stack specification carries them with it:
 
 - **`<stack name>.stack.yml`** — the project-local stack artifact. Its
-  `definition` section says what was requested; its `application` section
-  records what was applied to this subproject. The two sections share a file,
-  not a lifetime or an editing policy.
+  `definition` section says what was requested; its `native` map binds each
+  member to the runner-owned answers file, and optional `last_receipt` points at
+  the most recent copier-cat operation. Version 2 is current; version 1 is
+  read-only for shipped projects.
+- **Receipt** — an immutable event record of one copier-cat operation, stored as
+  one YAML file per operation in the receipt store. Receipts record resolved
+  commits or content digests, full applied answers for applied members,
+  composition rules actually applied, and failures. They never describe current
+  project state.
 - **Resolution report** — review evidence for composition and conflicts.
   Copier's native per-template answers files remain separate and authoritative
-  for native updates.
+  for native updates and current member state.
 
 ```mermaid
 flowchart LR
@@ -70,7 +77,7 @@ flowchart LR
     end
 
     subgraph defn["Reusable definition"]
-        D["members, ordered<br/>ref · role · answers"]
+        D["members, ordered<br/>ref · role"]
     end
 
     T1 --> D
@@ -79,34 +86,39 @@ flowchart LR
     D -->|"resolve + render + compose"| R["Resolution report<br/>contributions · precedence · conflicts"]
 
     subgraph sub["Subproject A"]
-        S1["python-agentic.stack.yml<br/>definition · application"]
+        S1["python-agentic.stack.yml<br/>definition · native bindings"]
         F1["Rendered files"]
         N1["Answers files, per member"]
     end
 
     subgraph sub2["Subproject B"]
-        S2["python-agentic.stack.yml<br/>its own application state"]
+        S2["python-agentic.stack.yml<br/>definition · native bindings"]
     end
 
     D -->|"stored as the definition section"| S1
-    R --> S1
-    R --> S2
+    D -->|"stored as the definition section"| S2
     S1 --> F1
-    S1 --> N1
+    S1 -->|"native map"| N1
 
     N1 -->|"copier update -a, no ccc needed"| T1
 ```
 
-One definition can be applied to many subprojects, each with its own
-application state. Native answers files keep plain Copier updates working
-after `ccc` is removed.
+One definition can be applied to many subprojects, each with its own native
+answers files and operation receipts. Native answers files keep plain Copier
+updates working after `ccc` is removed.
 
 ### `<stack name>.stack.yml`
 
-One project-local file holds the stack definition and the application state.
-A reusable catalog may also contain definitions, but importing one does not
-create a second application-state file. The per-template answers files remain
+One project-local file holds the stack definition, the `native` member-to-
+answers-file binding, and optional `last_receipt` (`schema_version: 2`). A
+reusable catalog may also contain definitions, but importing one does not
+create a second project artifact. The per-template answers files remain
 separate because Copier owns their format and native update lifecycle.
+
+Version 1 artifacts copied source, resolved commit, and answers into an
+`application` section. Those copies go stale after a plain runner update, which
+is why version 2 removes them; v1 is read-only for shipped projects and new
+writes use v2 (decision-16 supersedes decision-12's application shape).
 
 For a named stack, the filename is its stable stack name plus `.stack.yml`.
 An anonymous one-template stack uses its member id, so applying template
@@ -121,68 +133,59 @@ The `definition` section contains the complete, ordered input for applying
 templates. One template is a valid one-member stack and needs no
 composition-specific configuration.
 
-| Field            | Required          | Meaning                                                                                                           |
-| ---------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
-| `schema_version` | yes               | Integer. Consumers must reject a major version they do not understand.                                            |
-| `name`           | for a named stack | Stable identifier within a catalog. An anonymous stack omits it.                                                  |
-| `members`        | yes               | Ordered, non-empty list of member objects.                                                                        |
-| `composition`    | no                | Declared precedence rules and format adapters. Absence means review on collision.                                 |
-| `requirements`   | no                | Explicit constraints a consumer must validate, such as at least one foundation member (a base or a metatemplate). |
+| Field          | Required          | Meaning                                                                                                           |
+| -------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `name`         | for a named stack | Stable identifier within a catalog. An anonymous stack omits it.                                                  |
+| `members`      | yes               | Ordered, non-empty list of member objects.                                                                        |
+| `composition`  | no                | Declared precedence rules and format adapters. Absence means review on collision.                                 |
+| `requirements` | no                | Explicit constraints a consumer must validate, such as at least one foundation member (a base or a metatemplate). |
 
 Each member carries:
 
-| Field     | Required | Meaning                                                                                                                                                                                               |
-| --------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `id`      | yes      | Stable identity for this member within the stack. Used in reports and diffs.                                                                                                                          |
-| `source`  | yes      | A runner-compatible template source.                                                                                                                                                                  |
-| `ref`     | no       | Requested version: a tag, commit, or mutable reference.                                                                                                                                               |
-| `role`    | yes      | `base`, `metatemplate`, or `overlay` (specialization deferred). A template type is named by what it makes; it never implies incompatibility. See [project-types.md](project-types.md#template-types). |
-| `answers` | no       | Literal answers, or references to named answer inputs.                                                                                                                                                |
-| `runner`  | no       | Runner-specific settings, namespaced by runner name.                                                                                                                                                  |
+| Field          | Required | Meaning                                                                                                                                                                                               |
+| -------------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`           | yes      | Stable identity for this member within the stack. Used in reports and diffs.                                                                                                                          |
+| `source`       | yes      | A runner-compatible template source.                                                                                                                                                                  |
+| `ref`          | no       | Requested version: a tag, commit, or mutable reference.                                                                                                                                               |
+| `role`         | yes      | `base`, `metatemplate`, or `overlay` (specialization deferred). A template type is named by what it makes; it never implies incompatibility. See [project-types.md](project-types.md#template-types). |
+| `capabilities` | no       | Declared capabilities this member contributes.                                                                                                                                                        |
+| `trust`        | no       | Boolean, default false. Allow the runner to execute this member's tasks and extensions (Copier: `--trust`).                                                                                           |
 
 The stack's output type is derived from its foundation member: a base makes a
 subproject, a metatemplate makes a subtemplate. Base and metatemplate
 foundations cannot be mixed, and at most one metatemplate is allowed for now.
 
-A stack definition never contains another project's answers. Fresh
-application does not depend on the state of any previously stamped project.
+A stack definition never contains another project's applied answers. Applied
+answers live in each member's native answers file; a catalog template entry may
+hold default answers for new stamps. Fresh application does not depend on the
+state of any previously stamped project.
 
-#### Application section
+#### Native bindings and receipts
 
-The `application` section records what was actually applied to this
-subproject. Where the definition is what was *asked for*, application state
-is what *happened*.
+The `native` map binds each member id to the path of its runner-owned answers
+file. Native answers files are authoritative for current version, source, and
+answers; the stack artifact never copies them. Optional `last_receipt` names the
+most recent copier-cat operation on the project; it describes copier-cat's last
+action, not current state, so a plain runner update does not make it wrong.
 
-Several subprojects can share a definition and diverge, because each resolved
-its refs at a different time and answered its questions differently. The
-application state is therefore per-project even though it shares a file with
-the definition. Reusable definition edits are reviewed separately from
-application-state updates. Application state is append-only at the record
-level: a corrected state supersedes its predecessor rather than silently
-rewriting it (principle 7).
+| Field            | Meaning                                                                        |
+| ---------------- | ------------------------------------------------------------------------------ |
+| `schema_version` | `2` for the current format. Consumers reject a major version they cannot read. |
+| `definition`     | The stack definition section.                                                  |
+| `native`         | Map of member id to the runner-owned answers file path, relative to root.      |
+| `last_receipt`   | Optional id of the most recent copier-cat operation receipt.                   |
 
-Application state makes no-op detection, interrupted-run recovery, and later
-upgrades possible.
-
-| Field            | Meaning                                                                                                                         |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `schema_version` | Record format version.                                                                                                          |
-| `project`        | Identity and root of the subproject.                                                                                            |
-| `stack`          | The stack `name` if named, plus the digest of the definition used.                                                              |
-| `members`        | Per member: `id`, resolved `source`, resolved `ref` or content digest, resolved answers, and the runner's native stamp locator. |
-| `composition`    | The composition rules and adapter versions actually used.                                                                       |
-| `native`         | Per member, the native update command and the native answers path.                                                              |
-| `report`         | Reference to the resolution report produced at application time.                                                                |
-| `status`         | `preview`, `applied`, `partial`, or `superseded`.                                                                               |
-
-`partial` is a first-class value, not an error to hide. An interrupted run
-records which members were applied so the next run can resume instead of
-re-applying them (principle 6).
+Receipts live in the receipt store and record operations, not current state.
+Each receipt carries the operation, target, resolved commits or content
+digests, full applied answers for applied members, composition rules actually
+applied, and any failures. A failed, partial, or refused attempt writes a new
+receipt; earlier receipts are never rewritten. A partial receipt names which
+members were applied so the next run can resume instead of re-applying them
+(principle 6). The receipt's `report` field references the resolution report.
 
 The stack artifact is disposable. Deleting it must not impair any member's
-native update lifecycle, because `application.native` points at answers files
-the runner itself owns. Removing it loses orchestration history, not native
-updates.
+native update lifecycle, because `native` points at answers files the runner
+itself owns. Removing it loses orchestration history, not native updates.
 
 ### Resolution report
 
@@ -195,8 +198,9 @@ could run without `ccc`. It is not required for plain runner use.
 
 A run is a no-op when the resolved inputs are unchanged. Resolved inputs are
 the tuple of source, resolved ref or content digest, answers, ordering, and
-composition options for every member, compared against the `application`
-section.
+composition options for every member, compared against the member's native
+answers file and the stack definition. Receipts record past operations but are
+not the current-state source.
 
 Two tiers, cheapest first:
 
@@ -229,6 +233,15 @@ The maintainer asked for predictable version movement as a stack changes
 Automatic version incrementation policy — when a stack edit should move a
 ref at all — is an open question carried in `backlog/drafts/` (draft-5), not
 settled here. The safe default is that refs change only by explicit stack edit.
+
+A stack definition does not version. **Promote** saves a stack definition as
+its own versioned, stampable stack identity, composed by `ccc` from independent
+members with their native answers files preserved; standalone Copier template
+exports are separate. Upstream member releases are reported, never auto-applied.
+A promoted-stack release cascades only after a reviewed member-pin edit adopts
+new resolutions and an explicit promoted-stack release is performed, recorded
+by a receipt. Release tags live on the promoted template identity; `ccc` never
+writes tags into member repositories (decision-16).
 
 ## What plain Copier can and cannot do
 

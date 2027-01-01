@@ -3,8 +3,8 @@
 Status: draft, version 0.1. Owner: bdavis. Last reviewed 2026-12-31.
 
 The JSON Schemas in `schemas/` are the source of truth for copier-cat
-artifacts. This document is the human-readable companion. Validate schemas and
-examples with:
+artifacts and implement the decision-16 taxonomy. This document is the
+human-readable companion. Validate schemas and examples with:
 
 ```sh
 uv run --script scripts/validate_schemas.py
@@ -155,6 +155,8 @@ Project-local `<stack name>.stack.yml`. Validates two versions:
 
 - **v2 (current):** `schema_version: 2`, `definition` (a stack definition),
   `native` map of member id → Copier answers file, optional `last_receipt`.
+  Native answers files own current versions and answers; v2 has no `application`
+  section and supersedes decision-12's definition-plus-application shape.
 - **v1 (shipped, read-only):** `schema_version: 1`, `definition`, and
   `application` with `status`, per-member resolved source/ref/answers/native.
   v1 duplicates answers-file state and can go stale; new writes use v2.
@@ -170,10 +172,14 @@ Top level: `schema_version`, `id`, `operation` (`copy`, `adopt`, `upgrade`,
 `composition`, `stack`, `report`.
 
 Rules: failed/partial/refused require non-empty `failures`; preview/applied
-require at least one member. A failed/partial receipt is a new receipt; earlier
-receipts are never rewritten. Each member records `id`, `source`, `status`,
-optional `requested_ref`, `resolved` (`commit` or `content_digest`), `role`,
-`answers`, `native`.
+require at least one member. An `applied` member must carry full `answers` (an
+empty object is allowed for templates with no questions), because receipts are
+the rebuild evidence; `answers` stays optional for previewed/failed/pending
+members. `previous` points at the most recent `applied` receipt for the same
+target. A failed/partial receipt is a new receipt; earlier receipts are never
+rewritten. Each member records `id`, `source`, `status`, optional
+`requested_ref`, `resolved` (`commit` or `content_digest`), `role`, `answers`,
+and `native`.
 
 `composition.rules_applied[]`: `file`, `identity`, `contributors`, `outcome`
 (`selected`, `merged`, `edited`), `source` (`declared`, `review`); `winner`

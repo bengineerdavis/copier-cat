@@ -106,6 +106,9 @@ a specific command is named.
 ## Phase 4 — monorepo + chooser (C3)
 
 - Monorepo layout with per-template copier roots.
+- Align the Collection definition with monorepo stack and template hosting,
+  name-based member resolution, and glossary wording
+  ([draft-7](backlog/drafts/draft-7%20-%20Align-the-Collection-definition-with-monorepo-stack-and-template-hosting.md)).
 - Choosing flow (the chooser: cc-native picker or a delegated flow),
   DRY shared-data mechanism.
 - Template-authoring skill (C6): walks an agent or human through building
@@ -149,7 +152,15 @@ Not committed to a phase; revisit in this order when their dependencies land.
   one Python repo, then extract the validated typing profile into an overlay
   Copier template. The default recommendation is a dedicated overlay so base
   repos stay zero-dependency.
+- Promoted stacks and explicit release cascades: versioned stack identities
+  composed by ccc, reporting upstream member releases and releasing only after
+  a reviewed pin edit (CCC-80).
+- Attestation export for receipts: reserved, not designed; no attestation
+  format, signing, or export command until separately designed
+  ([draft-9](backlog/drafts/draft-9%20-%20Design-attestation-export-for-receipts.md)).
 - Shareable composition rule sets: define a rule once and apply it across
   stacks (distant roadmap item).
-- Undoing a promoted release: out of scope for copier-cat for now, left to the
-  project's own version control as a draft for future consideration.
+- Undoing a promoted release (unpromotion): no operation; promotion stays
+  one-way by convention and undoing is left to the project's own version
+  control
+  ([draft-8](backlog/drafts/draft-8%20-%20Define-unpromotion-for-promoted-stacks.md)).

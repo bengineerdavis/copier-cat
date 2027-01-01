@@ -83,12 +83,12 @@ Assembly MUST:
 
 - discover templates through a small local catalog and resolve a self-contained
   stack definition containing ordered template identities, Copier-compatible
-  sources, optional refs, roles, answers or answer-input references, and explicit
-  requirements;
+  sources, optional refs, roles, and explicit requirements; applied answers live
+  in native answers files, not the definition;
 - expose first-class stack creation, inspection, and editing. The user-facing
   noun is `stack`, matching the artifact being modified; a stack definition is
-  reusable input, stored with application state in one project-local stack
-  artifact;
+  reusable input stored in one project-local stack artifact with member bindings
+  to their native answers files;
 - render each ordinary template through Copier in an isolated preview, extract
   structured contributions with deterministic format adapters, and serialize one
   valid shared result. Explicit pre-render contribution contracts may optimize
@@ -104,9 +104,11 @@ Assembly MUST:
   only the displayed new destination; existing-project changes, source-template
   changes, and publication each require separate consent;
 - write independent native answers files and one disposable
-  `<stack name>.stack.yml` artifact containing the stack definition and its
-  application state, not a separate stamp file. Removing cc or that artifact
-  must not impair any template's native `copier update -a` lifecycle;
+  `<stack name>.stack.yml` artifact containing the stack definition and a map of
+  members to their native answers files (optional `last_receipt` reference), not
+  a separate stamp file. Native answers files own each member's current version
+  and answers; receipts record operations. Removing cc or that artifact must not
+  impair any template's native `copier update -a` lifecycle;
 - stamp each template with the ref Copier's own version selection records
   (latest tag, else HEAD — decision-14), never a ref cc computes itself. A
   recorded ref that does not resolve in the source checkout MUST refuse the

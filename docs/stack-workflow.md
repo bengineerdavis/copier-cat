@@ -22,7 +22,7 @@ page is the repo copy, kept byte-identical to the CLI rendering by
 
       ccc stack new NAME
             |  define members: template ids, roles, sources,
-            |  refs, answers
+            |  refs, capabilities
             v
       ccc stack edit NAME <--------- iterate as templates evolve
             |                       |
@@ -38,8 +38,8 @@ page is the repo copy, kept byte-identical to the CLI rendering by
       ccc copy DEST --stack NAME
 
   the stack artifact (<stack>.stack.yml) that ccc copy writes is a
-  disposable record of ONE application - never a definition source;
-  native updates never read it
+  disposable project record (definition + native bindings) - never a
+  definition source; native updates never read it
 ```
 
 ## Where the two workflows meet
@@ -55,9 +55,9 @@ Exactly one artifact crosses the boundary: **`catalog.yml`**.
   ([spec C8](../spec.md)).
 
 The `<stack>.stack.yml` artifact that `ccc copy` writes into a composed
-project is **not** on this boundary: it is a disposable record of one
-application, never a definition source, and native updates never read it
-([stack protocol](stack-protocol.md)).
+project is **not** on this boundary: it is a disposable project record holding
+the definition and native answers bindings, never a definition source, and
+native updates never read it ([stack protocol](stack-protocol.md)).
 
 ## Catalog format (today's authoring interface)
 

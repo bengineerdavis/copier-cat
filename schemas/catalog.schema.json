@@ -1,6 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/bengineerdavis/copier-cat/schemas/catalog.schema.json",
+  "$comment": "Implements the decision-16 taxonomy (backlog/decisions/decision-16 - Taxonomy-for-projects-templates-and-receipts.md).",
   "title": "Catalog",
   "description": "A user-level collection of named project templates and reusable stack definitions. Today the catalog is authored by hand. Template ids are map keys, and stacks refer to templates by id.",
   "type": "object",

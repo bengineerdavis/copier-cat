@@ -1,0 +1,18 @@
+schema_version: 1
+id: 01JH7M8N9P0Q1R2S3T4V5W6X7Y
+operation: copy
+created_at: '2026-12-31T14:03:00Z'
+status: applied
+target:
+  kind: subproject
+  path: /home/you/code/mytool
+members:
+- id: python-base
+  source: gh:you/python-base-template
+  requested_ref: v2.3.1
+  resolved:
+    commit: a1b2c3d4
+  role: base
+  native:
+    answers_file: .copier-answers.python-base.yml
+  status: applied
