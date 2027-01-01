@@ -5,6 +5,7 @@ status: To Do
 created_date: 2026-12-31 18:02
 references:
 - backlog/drafts/draft-6 - Taxonomy-for-stack-templates-and-receipts.md
+updated_date: 2027-01-01 00:26
 ---
 
 ## Description
@@ -32,19 +33,18 @@ Requested by the maintainer 2026-12-31: schemas and their examples are a copier-
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 schemas/ holds the catalog, template-entry, stack-definition, stack-artifact, receipt, and defs schemas, each valid Draft 2020-12 with every key described
+- [x] #1 schemas/ holds the catalog, template-entry, stack-definition, stack-artifact, receipt, and defs schemas, each valid Draft 2020-12 with every key described
 - [ ] #2 Every schema has valid and invalid examples, and the quality gate fails when an example stops behaving as its name says
 - [ ] #3 A ccc command prints any schema, prints its examples, and validates a given file, with exit code 0 on success and 1 on failure
 - [ ] #4 ccc validates the catalog, stack artifact, and receipts it reads and writes, and reports output-type rule failures in plain language
-- [ ] #5 scripts/validate_schemas.py run with no arguments exits 0
+- [x] #5 scripts/validate_schemas.py run with no arguments exits 0
 <!-- AC:END -->
 
 ## Implementation Notes
 
 <!-- SECTION:IMPLEMENTATION_NOTES:BEGIN -->
-
+2026-12-31 sync: schemas/ now includes defs, catalog, template-entry, stack-definition, stack-artifact, receipt, subproject, subtemplate, and overlay; examples exist for every schema; scripts/validate_schemas.py exits 0; docs/schema-reference.md shipped. Remaining: quality-gate wiring, ccc schema command, ccc read/write validation, and jsonschema runtime dependency.
 <!-- SECTION:IMPLEMENTATION_NOTES:END -->
-
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
