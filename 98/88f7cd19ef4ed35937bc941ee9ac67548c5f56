@@ -1,0 +1,29 @@
+"backlog/tasks/ccc-82 - Harden-copier-cat-s-release-pipeline-with-Trusted-Publishing-attestations-and-provenance.md"
+  s_b040f214f96725::t_e2e470f90d6b30 1-53
+"backlog/milestones/m-1 - supply-chain-security-hardening.md"
+  s_b040f214f96725::t_32ff4ad1c57cbe 1-8
+ROADMAP.md
+  s_b040f214f96725::t_3a661c8500bf1b 33-46
+"backlog/tasks/ccc-81 - Define-the-software-supply-chain-security-baseline-and-template-architecture.md"
+  s_b040f214f96725::t_8731df3e3f286b 7,14,29,33,35,39,55,57
+  s_b040f214f96725::t_907cd468cbf377 1-6,8-13,15-28,30-32,34,36-38,40-54,56,58
+"backlog/tasks/ccc-83 - Apply-the-supply-chain-security-baseline-to-project-templates.md"
+  s_b040f214f96725::t_e2e470f90d6b30 1-6,8,10-15,17-26,28-29,31-33,35,37-39,41-55,57,59
+  s_b040f214f96725::t_a4df6d53e5a93d 7,9,16,27,30,34,36,40,56,58
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9888f7cd19ef4ed35937bc941ee9ac67548c5f56",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
