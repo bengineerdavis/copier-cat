@@ -1,0 +1,20 @@
+"backlog/drafts/draft-6 - Taxonomy-for-stack-templates-and-receipts.md"
+  s_b040f214f96725::t_478afa881fc565 38
+  s_b040f214f96725::t_126442521a36af 1-10,15-37,39-191,197-209
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a95b239df3a5e57f79bebe905530f273b169d4fd",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
