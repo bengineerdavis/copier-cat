@@ -30,6 +30,20 @@ a specific command is named.
 | Reset, backup, quarantine, restore | Requirements being specified ([CCC-34 on the idempotency branch](https://github.com/bengineerdavis/copier-cat/blob/docs/idempotency-immutability-principle/backlog/tasks/ccc-34%20-%20Specify-reset-with-restorable-backup-and-quarantine.md))                                                        |
 | `ccc contribute`                   | Designed, not built (Phase 3)                                                                                                                                                                                                                                                                         |
 
+## Milestones
+
+### Supply chain security hardening
+
+Milestone record: [m-1](backlog/milestones/m-1%20-%20supply-chain-security-hardening.md).
+Adopt and verify industry-standard software supply-chain security practices for
+copier-cat and its templates: Trusted Publishing (OIDC), PEP 740 digital
+attestations, SLSA build provenance, Sigstore keyless signing, and protected
+release workflows.
+
+- [CCC-81](backlog/tasks/ccc-81%20-%20Define-the-software-supply-chain-security-baseline-and-template-architecture.md) — define the security baseline and template architecture (base rules, overlay, or specialization).
+- [CCC-82](backlog/tasks/ccc-82%20-%20Harden-copier-cat-s-release-pipeline-with-Trusted-Publishing-attestations-and-provenance.md) — harden copier-cat's own release pipeline.
+- [CCC-83](backlog/tasks/ccc-83%20-%20Apply-the-supply-chain-security-baseline-to-project-templates.md) — apply the baseline to project templates and existing templates.
+
 ## Phase 0 — Ground and design (complete)
 
 - Read and digest copier#2486, #955, #2005, #1738, and the closed PR #2487.
