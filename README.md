@@ -29,6 +29,14 @@ The name: verified free on PyPI, npm, and crates.io (2026-10-12). The CLI
 binary is `copier-cat`; `cc` collides with the C compiler and is left to
 personal shell configuration (chezmoi), not to the project.
 
+## Install the CLI
+
+`mise run install-cli` ships both entry points (`ccc`, `copier-cat`) as an
+editable uv tool: they land in `~/.local/bin` and track this working copy,
+so every project on the machine uses the live source. Re-run it after
+pulling changes. There is no global mise task for this — the install is
+project-specific by design.
+
 ## CLI
 
 The `copier-cat` CLI is a thin surface over the libraries (spec C5):
@@ -44,11 +52,11 @@ name; JSON output is not consent. The proposed `help --json` and
 `COMMAND --help --json` discovery contract is being designed through CCC-17;
 it is not shipped yet.
 
-| Command | What it does | Copier equivalent |
-| --- | --- | --- |
-| `merge` | Three-way merge of one file through the merger registry (TOML/YAML mergers, `git merge-file` fallback) | None — the per-file, pluggable form of copier's internal update merge (copier#2376) |
-| `mergers` | List the shipped registry composition | None — copier's merge strategy is fixed; cc's is pluggable per format |
-| `adopt` | Bring an existing project under a template: render → classify → per-file review → land → stamp | The middle ground copier lacks (copier#2486): between `copy --overwrite` (destroys) and `--skip` (starves); after adopt, plain `copier update` works |
+| Command   | What it does                                                                                           | Copier equivalent                                                                                                                                    |
+| --------- | ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `merge`   | Three-way merge of one file through the merger registry (TOML/YAML mergers, `git merge-file` fallback) | None — the per-file, pluggable form of copier's internal update merge (copier#2376)                                                                  |
+| `mergers` | List the shipped registry composition                                                                  | None — copier's merge strategy is fixed; cc's is pluggable per format                                                                                |
+| `adopt`   | Bring an existing project under a template: render → classify → per-file review → land → stamp         | The middle ground copier lacks (copier#2486): between `copy --overwrite` (destroys) and `--skip` (starves); after adopt, plain `copier update` works |
 
 Exit codes (all commands): `0` clean, `1` conflicts were presented
 (resolved or not), `2` error. `--json` emits a machine-readable result

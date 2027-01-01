@@ -40,3 +40,12 @@ depends = [
     "format-check",
     "type-check",
 ]
+
+[tasks.install-cli]
+description = "Install or refresh the ccc/copier-cat CLI as an editable uv tool"
+# Editable install: both entry points (ccc, copier-cat) land in ~/.local/bin
+# and track this working copy, so every project on the machine uses the live
+# source. Re-run after pulling changes. Pinned to the config root so the task
+# works from any subdirectory.
+dir = "{{config_root}}"
+run = "uv tool install --editable --force ."
