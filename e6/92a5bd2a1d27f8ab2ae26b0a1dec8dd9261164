@@ -1,0 +1,21 @@
+mise.toml
+  s_3046598a78c83e::t_7367d2d8aa2dfa 43-51
+README.md
+  s_3046598a78c83e::t_913acca3d6a8e2 32-39,55-59
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e692a5bd2a1d27f8ab2ae26b0a1dec8dd9261164",
+  "prompts": {},
+  "sessions": {
+    "s_3046598a78c83e": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d68f32276ffe4Xb4zrAA7P5Bss",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
