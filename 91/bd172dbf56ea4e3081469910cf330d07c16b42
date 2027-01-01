@@ -1,0 +1,23 @@
+src/copier_cat/_copier_compat.py
+  s_342f5fd21cf5d1::t_084fe6807bb463 1-42
+tests/test_copier_compat.py
+  s_342f5fd21cf5d1::t_89927c9a723e95 1-79
+src/copier_cat/assemble.py
+  s_342f5fd21cf5d1::t_04fd78488b70f5 25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "91bd172dbf56ea4e3081469910cf330d07c16b42",
+  "prompts": {},
+  "sessions": {
+    "s_342f5fd21cf5d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e4e889261ffe462WBmdcQd2Bz7",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
