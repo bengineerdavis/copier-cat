@@ -1,9 +1,9 @@
 ---
 id: CCC-48
 title: Identify and stabilize the flaky suite test
-status: To Do
+status: Done
 created_date: 2026-12-17 16:12
-updated_date: 2026-12-17 16:12
+updated_date: 2027-01-01 06:23
 ---
 
 ## Description
@@ -48,9 +48,8 @@ Constraints:
 ## Final Summary
 
 <!-- SECTION:FINAL_SUMMARY:BEGIN -->
-
+Closed 2026-01-01 (PR #21, merged): the flake was NEVER a test bug — the machine's git-ai session daemon (~/.git-ai/bin/git-ai bg run) writes .git/ai/ logs and refs/notes/ai into every repo git touches, asynchronously after git returns, racing copier's TemporaryDirectory cleanup of its update temp repos (captured survivors: .git/ai/working_logs/*, loose object .git/objects/83/). Fixes: the copier-cleanup compat shim (ignore_cleanup_errors=True — a lost race leaks a temp dir instead of failing the run) with a deterministic simulation test (os.rmdir fails once with ENOTEMPTY; tolerant class survives, plain stdlib raises), and copier 9.19.1→9.19.3 (upstream gc/maintenance race fix #2902 + submodule-filter security fix GHSA-9chr-p9rw-f6j4). 3+4 consecutive green full-suite runs on the branch. RESIDUAL handed to the maintainer: ~1-2 failures per local full run remain because the daemon's discovery is not gated by its exclude_repositories config (three glob patterns tried — tmp repos still get .git/ai); the daemon-side fix is in git-ai itself. CI runners have no daemon and are unaffected.
 <!-- SECTION:FINAL_SUMMARY:END -->
-
 ## Definition of Done
 <!-- DOD:BEGIN -->
 <!-- DOD:END -->
