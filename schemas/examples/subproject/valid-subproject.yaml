@@ -6,8 +6,13 @@ readme: README.md
 docs: docs/
 license: LICENSE
 manifests:
-  - {path: pyproject.toml, format: toml, purpose: project}
-dependencies:
-  - {name: python, constraint: ">=3.12", scope: runtime, manifest: pyproject.toml}
+  - path: pyproject.toml
+    format: toml
+    purpose: project
+    dependencies:
+      - name: python
+        constraint: ">=3.12"
+        scope: runtime
+        locator: project.requires-python
 structure_rules: .alint.yml
 provenance: [.copier-answers.python-template.yml]

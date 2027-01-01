@@ -31,23 +31,25 @@ it makes; no separate `produces` field exists.
 
 Shared by `subproject` and `subtemplate` (`defs.schema.json#/$defs/project`):
 
-| Field             | Meaning                                                                  |
-| ----------------- | ------------------------------------------------------------------------ |
-| `type`            | `subproject` or `subtemplate`                                            |
-| `name`            | Stable project identity                                                  |
-| `root`            | Project directory and VCS repository root                                |
-| `vcs`             | `{kind: git, root: path}`                                                |
-| `readme`          | Path to `README.md` at project root                                      |
-| `docs`            | Path to documentation directory, separate from README                    |
-| `license`         | Path to `LICENSE`; terms or "All rights reserved"                        |
-| `manifests`       | List of `Manifest` entries (`path`, `format`, `purpose`)                 |
-| `dependencies`    | List of `Dependency` entries (`name`, `constraint`, `scope`, `manifest`) |
-| `structure_rules` | Path to expected-structure rules, e.g. `.alint.yml`                      |
-| `provenance`      | Non-empty list of answers/update records, one per applied member         |
+| Field             | Meaning                                                           |
+| ----------------- | ----------------------------------------------------------------- |
+| `type`            | `subproject` or `subtemplate`                                     |
+| `name`            | Stable project identity                                           |
+| `root`            | Project directory and VCS repository root                         |
+| `vcs`             | `{kind: git, root: path}`                                         |
+| `readme`          | Path to `README.md` at project root                               |
+| `docs`            | Path to documentation directory, separate from README             |
+| `license`         | Path to `LICENSE`; terms or "All rights reserved"                 |
+| `manifests`       | List of `Manifest` entries; each manifest owns its `dependencies` |
+| `structure_rules` | Path to expected-structure rules, e.g. `.alint.yml`               |
+| `provenance`      | Non-empty list of answers/update records, one per applied member  |
 
-Manifest `purpose`: `project`, `dependencies`, `template`, or `lock`.
-Dependency `scope`: `runtime`, `development`, `build`, or `system`;
-`constraint` is a string or `null`.
+A `Manifest` has `path`, `format`, `purpose` (`project`, `dependencies`,
+`template`, or `lock`), and an optional `dependencies` list. Nested dependencies
+carry `name`, `scope` (`runtime`, `development`, `build`, or `system`), optional
+`constraint` (string or `null`), optional `locator` inside the owning manifest,
+and an open `options` object. The manifest path is stored once, never repeated
+on its dependencies.
 
 ### Failure vocabulary
 

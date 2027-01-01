@@ -6,9 +6,13 @@ readme: README.md
 docs: docs/
 license: LICENSE
 manifests:
-  - {path: copier.yml, format: yaml, purpose: template}
-dependencies:
-  - {name: copier, constraint: ">=9.19.1", scope: system, manifest: copier.yml}
+  - path: copier.yml
+    format: yaml
+    purpose: template
+    dependencies:
+      - name: copier
+        constraint: ">=9.19.1"
+        scope: system
 structure_rules: .alint.yml
 provenance: [.copier-answers.template-forge.yml]
 template_root: template/

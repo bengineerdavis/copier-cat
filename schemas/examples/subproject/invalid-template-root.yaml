@@ -7,7 +7,6 @@ readme: README.md
 docs: docs/
 license: LICENSE
 manifests: []
-dependencies: []
 structure_rules: .alint.yml
 provenance: [.copier-answers.python-template.yml]
 template_root: template/

@@ -135,6 +135,13 @@
             "lock"
           ],
           "description": "project: main project declaration. dependencies: separate dependency declaration file. template: a subtemplate's template declaration. lock: resolved dependency lock file."
+        },
+        "dependencies": {
+          "type": "array",
+          "description": "Dependencies declared by this manifest. Nesting them here keeps the manifest path single-sourced.",
+          "items": {
+            "$ref": "#/$defs/dependency"
+          }
         }
       }
     },
@@ -142,12 +149,10 @@
       "type": "object",
       "required": [
         "name",
-        "constraint",
-        "scope",
-        "manifest"
+        "scope"
       ],
       "additionalProperties": false,
-      "description": "One normalized external requirement.",
+      "description": "One normalized external requirement declared by the owning manifest. Flexible for now: optional constraint, locator, and open options keep unknown future dependency details without duplicating the manifest path.",
       "properties": {
         "name": {
           "type": "string",
@@ -159,7 +164,7 @@
             "string",
             "null"
           ],
-          "description": "Version range or requirement text; null when unconstrained."
+          "description": "Version range or requirement text; null or absent when unconstrained."
         },
         "scope": {
           "enum": [
@@ -170,16 +175,21 @@
           ],
           "description": "When the dependency is needed."
         },
-        "manifest": {
+        "locator": {
           "type": "string",
           "minLength": 1,
-          "description": "Path of the manifest that declares this dependency."
+          "description": "Optional pointer into the owning manifest where the dependency is declared, for example 'project.requires-python' or 'project.dependencies'."
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Open, template-defined options for this dependency. Keeps dependency structure flexible until a later design expands it."
         }
       }
     },
     "project": {
       "type": "object",
-      "description": "Universal project floor shared by subproject and subtemplate output objects, language-agnostic and runner-neutral. concrete schemas add the type-specific deltas and close the object with unevaluatedProperties: false.",
+      "description": "Universal project floor shared by subproject and subtemplate output objects, language-agnostic and runner-neutral. Concrete schemas add the type-specific deltas and close the object with unevaluatedProperties: false.",
       "required": [
         "type",
         "name",
@@ -189,7 +199,6 @@
         "docs",
         "license",
         "manifests",
-        "dependencies",
         "structure_rules",
         "provenance"
       ],
@@ -247,16 +256,9 @@
         },
         "manifests": {
           "type": "array",
-          "description": "Project-root declaration files by role. May be empty for a language-agnostic plain project; language bases require entries through their structure rules.",
+          "description": "Project-root declaration files by role. Each manifest may carry the dependencies it declares, keeping the manifest path single-sourced. May be empty for a language-agnostic plain project; language bases require entries through their structure rules.",
           "items": {
             "$ref": "#/$defs/manifest"
-          }
-        },
-        "dependencies": {
-          "type": "array",
-          "description": "Normalized external requirements with scope, constraint, and declaring manifest. May be empty when there are none or when no adapter exists for a manifest format.",
-          "items": {
-            "$ref": "#/$defs/dependency"
           }
         },
         "structure_rules": {

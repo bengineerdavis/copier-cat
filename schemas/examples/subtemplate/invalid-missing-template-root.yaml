@@ -8,6 +8,5 @@ docs: docs/
 license: LICENSE
 manifests:
   - {path: copier.yml, format: yaml, purpose: template}
-dependencies: []
 structure_rules: .alint.yml
 provenance: [.copier-answers.template-forge.yml]
