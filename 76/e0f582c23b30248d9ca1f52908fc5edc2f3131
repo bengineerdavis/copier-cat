@@ -1,0 +1,32 @@
+schemas/examples/subproject/valid-subproject.yaml
+  s_b040f214f96725::t_17445b8f7ed567 9-16
+docs/schema-reference.md
+  s_b040f214f96725::t_9d869c59e6ba1b 34-45
+  s_b040f214f96725::t_79b84d5636306d 47-52
+  s_b040f214f96725::t_bfa7803bfa0b30 46
+"backlog/tasks/ccc-77 - Expand-dependency-metadata-structure-and-manifest-references.md"
+  s_b040f214f96725::t_1ced6012bf8cf8 1-49
+schemas/examples/subtemplate/valid-subtemplate.yaml
+  s_b040f214f96725::t_17445b8f7ed567 9-15
+schemas/defs.schema.json
+  s_b040f214f96725::t_17445b8f7ed567 138-144,152,155,167,178,181-186,192,259
+docs/project-types.md
+  s_b040f214f96725::t_fdc529b908536b 69,75-78,84-87,90,92-94,97-100,105-106,108-109
+  s_b040f214f96725::t_0a644e27437654 167
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "76e0f582c23b30248d9ca1f52908fc5edc2f3131",
+  "prompts": {},
+  "sessions": {
+    "s_b040f214f96725": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d37165a76ffewDscbcLvGytwrY",
+        "model": "deepseek/deepseek-v4.1-flash-1214"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
