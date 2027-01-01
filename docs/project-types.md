@@ -137,7 +137,8 @@ rules; it has no project identity of its own.
 
 ### Output schemas
 
-The typed objects live in `schemas/`:
+The typed objects live in `schemas/`; their human-readable reference is
+[`schema-reference.md`](schema-reference.md).
 
 - `schemas/subproject.schema.json` — the universal project floor; excludes
   `template_root` and template-purpose manifests.
