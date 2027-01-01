@@ -1,0 +1,27 @@
+tests/conftest.py
+  s_342f5fd21cf5d1::t_9f7d6097a30b55 10
+  s_342f5fd21cf5d1::t_089759b8be6880 130,134-154
+  s_342f5fd21cf5d1::t_e0aa1fe8e4e52f 131-133
+  s_342f5fd21cf5d1::t_8d537084397ebf 8
+tests/test_assemble_cli.py
+  s_342f5fd21cf5d1::t_96568b8f1c824f 668-683
+src/copier_cat/assemble.py
+  s_342f5fd21cf5d1::t_2990e30209018a 552-568
+  s_342f5fd21cf5d1::t_b1072cc797e310 946-950
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1a058a950c37499d533a805f68a5623c36273099",
+  "prompts": {},
+  "sessions": {
+    "s_342f5fd21cf5d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e4e889261ffe462WBmdcQd2Bz7",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
