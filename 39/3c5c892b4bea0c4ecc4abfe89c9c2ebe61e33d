@@ -1,0 +1,19 @@
+uv.lock
+  s_342f5fd21cf5d1::t_cb38327cc5d9a7 47,64,66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "393c5c892b4bea0c4ecc4abfe89c9c2ebe61e33d",
+  "prompts": {},
+  "sessions": {
+    "s_342f5fd21cf5d1": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_e4e889261ffe462WBmdcQd2Bz7",
+        "model": "z-ai/glm-5.3-flash"
+      },
+      "human_author": "Ben Davis <bengineerdavis@gmail.com>"
+    }
+  }
+}
